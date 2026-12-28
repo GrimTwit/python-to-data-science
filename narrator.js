@@ -142,9 +142,10 @@ hand.innerHTML = '<svg viewBox="0 0 58 74"><rect x="16" y="56" width="30" height
 document.body.append(hand);
 let aim = null, tip = null, frame = 0, then0 = 0;
 function point(f) { aim = f; if (!f) { hand.classList.remove('on'); tip = null } else if (!frame) { then0 = performance.now(); frame = requestAnimationFrame(follow) } }
+const seen = p => !!p && p.x >= 0 && p.x <= innerWidth && p.y > 0 && p.y < innerHeight - bar.offsetHeight - 8;
 function follow(now) {
   if (!aim) { frame = 0; return } frame = requestAnimationFrame(follow);
-  const p = aim(), floor = innerHeight - bar.offsetHeight, on = !!p && p.x >= 0 && p.x <= innerWidth && p.y > 0 && p.y < floor - 8; hand.classList.toggle('on', on);
+  const p = aim(), on = seen(p); hand.classList.toggle('on', on);
   if (!on) { tip = null; then0 = now; return }
   const goal = { x: p.x + scrollX, y: p.y + scrollY, a: p.left ? -90 : -14 }, k = calm || !tip ? 1 : 1 - Math.exp((then0 - now) / 130); then0 = now;
   tip = tip ? { x: tip.x + (goal.x - tip.x) * k, y: tip.y + (goal.y - tip.y) * k, a: tip.a + (goal.a - tip.a) * k } : goal;
@@ -175,13 +176,16 @@ function places(s, first) {
   named.forEach(([e, i]) => put(Math.max(i, first && code.length ? .3 : 0), under(e)));
   if (!named.length) { const H = N.filter(e => e.matches('.hot,.good,.bad') && !e.matches('.lab')).slice(0, 4), from = first && code.length ? .4 : 0; H.forEach((e, k) => put(from + k * (.95 - from) / H.length, under(e))) }
   const o = document.querySelector('#out'), pr = low.search(/\bprint|\bscreen\b|\boutput\b/); if (o?.textContent.trim() && pr >= 0) put(Math.max(.6, pr / s.length), () => { const r = o.getBoundingClientRect(); return { x: r.left + Math.min(70, r.width / 2), y: Math.min(r.top + 34, r.bottom - 4) } });
-  if (!out.length && code.length) put(0, lineEnd(code[0]));
+  if (!out.length) { // nothing is highlighted yet, so show what is waiting: the pictures, or else the first line of code
+    const W = N.filter(e => !e.matches('.lab')).slice(0, first ? 4 : 1), l = code[0] || document.querySelector('.code .ln');
+    W.forEach((e, k) => put(k * .9 / W.length, under(e))); if (!W.length && l) put(0, lineEnd(l));
+  }
   return out.sort((a, b) => a.at - b.at).filter((x, i, L) => !i || x.at - L[i - 1].at > .02 || x.at !== L[i - 1].at);
 }
 // Gives the function that moves the hand while the sentence is spoken.
 function guide(s, el, first) {
   if (!el) return point(null), null;
-  if (el.matches('.player')) { const L = places(s, first); if (!L.length) return null; let now = -1; return share => { const k = Math.max(0, L.findLastIndex(x => x.at <= share)); if (k !== now) { now = k; point(L[k].spot) } } }
+  if (el.matches('.player')) { const L = places(s, first); if (!L.length) return null; let now = -1; return share => { const k = Math.max(0, L.findLastIndex(x => x.at <= share)); if (k !== now) { now = k; point(() => { for (const x of [...L.slice(k), ...L.slice(0, k)]) { const p = x.spot(); if (seen(p)) return p } for (const e of document.querySelectorAll('.stage .nd:not(.gone)')) { const r = e.getBoundingClientRect(), p = { x: r.left + r.width / 2, y: Math.min(r.top + 34, r.bottom - 2) }; if (seen(p)) return p } return null }) } /* long code can be outside a small screen, so take the next thing in view */ } }
   if (el.matches('#ed')) { const L = [{ at: 0, spot: () => { const r = el.getBoundingClientRect(); return { x: r.left + 60, y: r.top + 34 } } }]; document.querySelectorAll('#run,#hint').forEach(b => { const i = s.indexOf(b.textContent); if (i >= 0) L.push({ at: i / s.length, spot: under(b) }) }); return share => point(L.findLast(x => x.at <= share).spot) }
   const w = words(el, s); if (!w) { const g = el.matches('h1') ? el : el.querySelector('h2,h3,p') || el; return () => point(() => { const r = g.getBoundingClientRect(); return { x: r.left + Math.min(90, r.width / 2), y: r.bottom - 4 } }) }
   if (!first) { const p = w(0)(), room = innerHeight - bar.offsetHeight; if (p && (p.y > room - 40 || p.y < 30)) scrollBy({ top: p.y - room / 2, behavior: calm ? 'auto' : 'smooth' }) }
