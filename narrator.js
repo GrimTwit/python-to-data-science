@@ -1,6 +1,6 @@
 // The teacher. open: spoken first. ask[i]: a question spoken before animation step i, followed by thinking time. close: recap.
 {
-const HOME = 'Hello! I am your Python teacher. I will explain every lesson out loud, run the animation while I talk, and stop now and then to ask you something. Choose a lesson, press Teach me, and we will begin.';
+const HOME = 'Hello! I am your Python teacher. I will explain every lesson out loud, run the animation while I talk, and stop now and then to ask you something. If you are new, start with the short interview, and I will suggest a path for you. Or open your next lesson, press Teach me, and we will begin. Each lesson opens when you finish the quiz and the coding challenge in the one before it.';
 const TEACH = [
   { open: 'Welcome to your first lesson. Think of Python as a very obedient helper. It follows your instructions exactly, one at a time, and it never guesses what you meant.',
     ask: { 4: 'Look at the sum inside the brackets. What will Python do with it before printing?' },
@@ -50,15 +50,36 @@ const TEACH = [
 
 /* Turn code symbols into words that a voice can say. The subtitles keep the original text. */
 const SAY = {
+  'Make them the same first, with b["id"] = b["id"].astype(int).': 'Make them the same first, by turning the text ids into numbers with as type.',
+  'You can also use dt.year, dt.day and dt.day_name().': 'You can also use D T dot year, D T dot day, and D T dot day name.',
+  'To make text in the form you want, use dt.strftime.': 'To make text in the form you want, use D T dot S T R F time.',
+  'There, %Y is the year, %m the month and %d the day.': 'There, percent capital Y is the year, percent m the month, and percent d the day.',
+  'The short name .dt opens the date tools for a whole column.': 'The short name dot D T opens the date tools for a whole column.',
+  'Here, dt.month takes the month number out of every date.': 'Here, D T dot month takes the month number out of every date.',
+  'Then use dt to take out the month or the weekday, and subtract dates to count days.': 'Then use D T to take out the month or the weekday, and subtract dates to count days.',
+  'With errors="coerce", a bad date becomes NaT, which is a gap for dates.': 'With errors equals coerce, a bad date becomes N, a, T, which is a gap for dates.',
+  'To Python, "2027-01-05" is only text.': 'To Python, a date in quotes is only text.',
+  '03/04/2027 is 3 April in many countries and March 4 in others.': 'Zero three, slash, zero four, means the third of April in many countries, and March the fourth in others.',
+  'These are text, so Python compares them letter by letter and puts 10/2/2027 first.': 'These are text, so Python compares them letter by letter, and puts October before September.',
+  'It accepts only digits, so /square/-3 is not found.': 'It accepts only digits, so an address with a minus number is not found.',
+  'Add * and / to calculate.': 'Add multiplication and division to calculate.',
+  'Put a star in front of a day that has an event, such as *14.': 'Put a star in front of a day that has an event.',
+  'Print one line for each task, such as 1. [ ] Study Python.': 'Print one line for each task, with its number, an empty box, and the text.',
+  'In an f-string, a comma adds thousands separators and .2f keeps two decimals.': 'In an f string, a comma adds thousands separators, and point 2 f keeps two decimals.',
+  'PyInstaller can turn your program into an .exe file for people who do not have Python.': 'Pie installer can turn your program into a normal Windows program, for people who do not have Python.',
+  'In an f-string, :03 fills the number with zeros up to three digits, so files sort correctly.': 'In an f string, colon zero three fills the number with zeros up to three digits, so files sort correctly.',
+  'In a normal string, \\n means a new line and \\t means a tab, so this path breaks.': 'In a normal string, backslash n means a new line, and backslash t means a tab, so this path breaks.',
+  'Use forward slashes, as in "C:/new/table", or put r before the quotes.': 'Use forward slashes instead, or put the letter r before the quotes.',
   'Use == equal, != not equal, <, >, <= and >=.': 'You can ask whether two values are equal, not equal, less than, greater than, and so on. The symbols are on the screen.',
   'A single = stores a value; a double == asks a question.': 'One equals sign stores a value. Two equals signs ask a question.',
   'Use & and put brackets around each condition: df[(df["score"] > 60) & (df["score"] < 90)].': 'Use the and sign, and put brackets around each condition, like the example on the screen.',
   'Use & for and, | for or.': 'Use the ampersand for and, and the vertical bar for or.',
   'shape tells you the size as (rows, columns).': 'Shape tells you the size: rows first, then columns.'
 };
-const speakable = t => SAY[t] || t.replace('groupby("team")', 'group by team')
+const speakable = t => SAY[t] || t.replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1, with $2 and $3').replace(/\b(show|save|load)\(\)/g, 'the function $1').replace('groupby("team")', 'group by team')
+  .replace(/(^|\s)\/(?! \d)(\w*)(?:\/(\w+))?/g, (m, a, b, c) => a + 'slash' + (b ? ' ' + b : '') + (c ? ' slash ' + c : '')).replace(/\bopenpyxl\b/g, 'open pie X L').replace(/\bpathlib\b/g, 'path lib').replace(/\bPyInstaller\b/g, 'pie installer').replace(/\bTkinter\b/g, 'T K inter').replace(/\bmkdir\b/g, 'make dir').replace(/\.?\bjpg\b/g, m => (m[0] === '.' ? ' dot ' : '') + 'jay peg').replace(/\biter_rows\b/g, 'iter rows').replace(/exist_ok=True/g, 'exist O K equals True')
   .replace(/([a-z])\.([a-z])/gi, '$1 dot $2').replace(/\b(\w+)\(([a-z]+)\)/gi, '$1 of $2').replace(/ZeroDivisionError/g, 'zero division error')
-  .replace(/(\w)\("(\w+)"\)/g, '$1 of "$2"').replace(/\b([a-z_.]+)\((\d+), (\d+)\)/gi, '$1 $2, $3').replace(/\b(range|append|remove|insert)\((\d+)\)/g, '$1 $2')
+  .replace(/(\w)\("(\w+)"\)/g, '$1 of "$2"').replace(/\b([a-z_.]+)\((\d+), (\d+)\)/gi, '$1 $2, $3').replace(/\b(range|append|remove|insert)\((\d+)\)/g, '$1 $2').replace(/\b(str|int)\((\d+)\)/g, '$1 of $2')
   .replace(/(\w)\(\)/g, '$1').replace(/\[(-?\d+):(-?\d+)\]/g, ', $1 to $2,').replace(/\["(\w+)"\]/g, ' $1').replace(/(\w)\[(-?\d+)\]/g, '$1 at index $2')
   .replace(/\*\s*(?=\d)/g, ' times ').replace(/ \* /g, ' times ').replace(/ \/ /g, ' divided by ').replace(/ \+ /g, ' plus ').replace(/>=/g, ' greater than or equal to ').replace(/<=/g, ' less than or equal to ').replace(/!=/g, ' not equals ').replace(/==/g, ' double equals ')
   .replace(/>/g, ' greater than ').replace(/</g, ' less than ').replace(/\+=/g, ' plus equals ').replace(/=/g, ' equals ').replace(/ \+/g, ' plus').replace(/#/g, 'hash').replace(/&/g, 'the and sign').replace(/ \| /g, ' the bar sign ').replace(/@/g, 'at').replace(/%/g, ' percent')
@@ -127,14 +148,14 @@ function finish() { close(); $('#teach')?.replaceChildren('Teach me again') }
 function start(p) { close(); if (!p.length) return; plan = p; at = line = 0; sound = true; bar.hidden = false; document.body.classList.add('taught'); play() }
 
 function lessonPlan(i) {
-  const T = TEACH[i], l = [...course.LESSONS, course.FINAL][i], h1 = () => $('h1'), out = [{ text: T.open, el: h1 }, { text: l.intro, el: h1 }];
+  const l = [...course.LESSONS, course.FINAL][i], T = l.teach || (l === course.FINAL ? TEACH.at(-1) : TEACH[i > 13 ? i - 2 : i]) /* lessons 13 and 14 bring their own words */, h1 = () => $('h1'), out = [{ text: T.open, el: h1 }, { text: l.intro, el: h1 }];
   if (l.steps) {
     const player = () => $('.player');
     l.steps.forEach((st, k) => {
       if (T.ask[k]) out.push({ text: T.ask[k], el: player, block: 'start', think: true, act: () => course.player.go(k - 1) });
       out.push({ text: (k ? '' : 'Let us watch it run. ') + st.say, el: player, block: 'start', act: () => course.player.go(k) });
     });
-    l.notes.forEach(([h, p], k) => out.push({ text: `${k ? '' : 'Here are some things that are good to know. '}${h}. ${p}`, el: () => document.querySelectorAll('.three>div')[k] }));
+    l.notes.forEach(([h, p], k) => out.push({ text: `${k ? '' : 'Here are some things that are good to know. '}${h}${/[?!.]$/.test(h) ? '' : '.'} ${p}`, el: () => document.querySelectorAll('.three>div')[k] }));
     out.push({ text: 'Now watch out for this common mistake. ' + l.mistake[1], el: () => $('.err') });
   }
   out.push({ text: T.close }, { text: 'Now it is your turn. Answer the questions, then write your own program. I will read the feedback to you.', el: () => $('#tally') });
@@ -142,13 +163,14 @@ function lessonPlan(i) {
 }
 
 function mount() {
-  close(); sound = false; const k = course.page, box = document.createElement('div'); box.className = 'teachbox';
-  box.innerHTML = `${face}<div><div class="row"><button class="main" id="teach">${k ? 'Teach me this lesson' : 'Meet your teacher'}</button><label for="tv">Voice</label><select id="tv"></select><label for="tr">Pace</label><select id="tr"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></div><p id="tnote"></p></div>`;
-  $('.top')?.append(box) ?? 0; if (!k) { const c = $('.hero>div>div'); c.append(box) }
-  $('#teach').onclick = () => start(k ? lessonPlan(k - 1) : [{ text: HOME, el: () => $('h1') }]);
+  close(); sound = false; const iv = !!$('#interview'), k = course.page, box = document.createElement('div'); box.className = 'teachbox';
+  box.innerHTML = `${iv ? '' : face}<div><div class="row">${iv ? '' : `<button class="main" id="teach">${course.talk ? course.talk.label || 'Teach me this step' : k ? 'Teach me this lesson' : 'Meet your teacher'}</button>`}<span class="pair"><label for="tv">Voice</label><select id="tv"></select></span><span class="pair"><label for="tr">Pace</label><select id="tr"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></span></div><p id="tnote"></p></div>`;
+  $('.top')?.append(box) ?? 0; if (!k && !iv) { const c = $('.hero>div>div'); c.append(box) }
+  if (!iv) $('#teach').onclick = () => start(course.talk ? course.talk() : k ? lessonPlan(k - 1) : [{ text: HOME, el: () => $('h1') }]);
   $('#tr').value = opt.rate; $('#tr').onchange = e => { opt.rate = e.target.value; keep(); if (running) play() };
   $('#tv').onchange = e => { opt.voice = e.target.value; keep(); if (running) play(); else { hush(); speak('Hello, I will be your teacher.', () => {}) } };
   fill();
+  if (iv) return course_interview.ready();
   document.querySelectorAll('.q').forEach(addListen);
 }
 function fill() {
@@ -177,10 +199,10 @@ new MutationObserver(ms => {
   document.querySelectorAll('.q').forEach(addListen);
   if (!sound || running) return;
   for (const m of ms) { const f = (m.target.closest ? m.target : m.target.parentElement)?.closest('.fb') || [...m.addedNodes].find(x => x.matches?.('.fb.yes,.fb.no'));
-    if (f?.matches('.yes,.no') || (f && f.closest('.q') && f.textContent)) { const t = f.textContent; if (t && t !== last) { last = t; hush(); read(sentences(t)); setTimeout(() => last = '', 300) } return } }
+    if (f?.matches('.yes,.no') || (f && f.closest('.q') && f.textContent)) { let t = f.textContent; if (/^Python stopped/.test(t) && !pick()?.localService) t = 'Python stopped. Read the message on the screen.'; /* an error can quote the learner's own words, and online voices are made elsewhere */ if (t && t !== last) { last = t; hush(); read(sentences(t)); setTimeout(() => last = '', 300) } return } }
 }).observe($('#app'), { childList: true, subtree: true });
 synth?.addEventListener?.('voiceschanged', fill);
 addEventListener('course:page', mount); addEventListener('pagehide', hush);
-window.teacher = { lessonPlan, speakable, sentences, TEACH, HOME };
+window.teacher = { face, hush, local: () => !!pick()?.localService, tell: t => { hush(); read(sentences(t)) }, lessonPlan, speakable, sentences, TEACH, HOME };
 mount();
 }

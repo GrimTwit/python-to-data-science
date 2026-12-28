@@ -26,7 +26,7 @@ const LESSONS = [];
     notes: [
       ['Text needs quotes', 'Text in quotes is called a string. Numbers do not need quotes.', 'print("25 students")\nprint(25)'],
       ['Print several things at once', 'Separate them with commas. Python puts a space between them.', 'print("Total:", 4 * 5)'],
-      ['Comments are for people', 'Python ignores everything after a # sign. Use it to explain your code.', '# This line does nothing\nprint("This line runs")']
+      ['Comments are for people', 'Python ignores everything after a # sign, unless the sign is inside quotes. Use comments to explain your code.', '# This line does nothing\nprint("This line runs")']
     ],
     mistake: ['print(Hello)', 'Without quotes, Python thinks Hello is the name of something you created earlier, and stops with a NameError.'],
     qs: [
@@ -88,7 +88,7 @@ const LESSONS = [];
     ],
     notes: [
       ['Put values inside text with an f-string', 'Write f before the quotes and put names inside curly brackets.', 'name = "Ana"\nscore = 91.456\nprint(f"{name} got {score:.1f}")'],
-      ['Useful string tools', 'strip() removes spaces at the ends, replace() swaps text, split() cuts text into a list.', 'raw = "  red,blue  "\nprint(raw.strip())\nprint(raw.strip().split(","))'],
+      ['Useful string tools', 'strip() removes spaces and line breaks at both ends, replace() swaps text, split() cuts text into a list.', 'raw = "  red,blue  "\nprint(raw.strip())\nprint(raw.strip().split(","))'],
       ['len() counts characters', 'Spaces count too. The last index is always one less than the length.', 'print(len("hi you"))']
     ],
     mistake: ['word = "python"\nprint(word[6])', 'There are 6 characters, but the indexes run from 0 to 5. Index 6 does not exist, so Python raises an IndexError.'],
@@ -215,7 +215,7 @@ const LESSONS = [];
       s([5, 6], 'Third: bag and 3. The loop is finished.', D(c, { bag: ['hot', 'hot'] }), '5\npen 10\nbook 5\nbag 3', L(c))
     ],
     notes: [
-      ['Avoid a crash on a missing key', 'get() returns a fallback value when the key does not exist.', 'stock = {"pen": 12}\nprint(stock.get("ruler", 0))'],
+      ['Avoid a crash on a missing key', 'get() returns a fallback value when the key does not exist. If you do not give one, you get None.', 'stock = {"pen": 12}\nprint(stock.get("ruler", 0))'],
       ['Count things', 'This pattern is the start of almost all data summaries.', 'votes = ["red", "blue", "red"]\ncount = {}\nfor v in votes:\n    count[v] = count.get(v, 0) + 1\nprint(count)'],
       ['A table is a list of dictionaries', 'Each dictionary is one row. pandas, later in this course, grows out of this idea.', 'rows = [{"name": "Ana", "age": 20}, {"name": "Ben", "age": 22}]\nprint(rows[1]["name"])']
     ],
@@ -248,7 +248,7 @@ const LESSONS = [];
     ],
     notes: [
       ['return is not print', 'print shows a value to a person. return gives a value back to the program so it can use it.', 'def double(x):\n    return x * 2\n\nprint(double(5) + 1)'],
-      ['Default values', 'An argument can have a fallback for when it is not given.', 'def greet(name, word="Hello"):\n    return f"{word}, {name}"\n\nprint(greet("Ana"))\nprint(greet("Ben", "Hi"))'],
+      ['Default values', 'A name in the brackets of def is called a parameter. It can have a default value, which is used when the call gives no argument for it.', 'def greet(name, word="Hello"):\n    return f"{word}, {name}"\n\nprint(greet("Ana"))\nprint(greet("Ben", "Hi"))'],
       ['Borrow functions with import', 'Python ships with many ready-made functions in modules.', 'import math\nprint(math.sqrt(49))']
     ],
     mistake: ['def add(a, b):\n    a + b\n\nprint(add(2, 3))', 'The sum is calculated and thrown away because return is missing. The function gives back None. Write return a + b.'],
@@ -280,11 +280,11 @@ const LESSONS = [];
       s(8, 'The program reaches the end with the two good values added up.', [...z(17, 'good')], 'Skipped abc\n17')
     ],
     notes: [
-      ['Read an error from the bottom', 'The last line has the error type and the reason. The lines above show where it happened.', 'print(int("7") + 1)\n# int("seven") gives:\n# ValueError: invalid literal for int()'],
+      ['Read an error from the bottom', 'The last line has the error type and the reason. The lines above show where it happened.', 'print(int("7") + 1)\n# int("seven") ends with this line:\n# ValueError: invalid literal for int() with base 10: \'seven\''],
       ['Errors you will meet most', 'NameError: unknown name. TypeError: wrong kind of value. IndexError: position does not exist. KeyError: key does not exist. ZeroDivisionError: divided by zero.', 'try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")'],
       ['Read and write files', 'with closes the file for you, even when an error happens.', 'with open("notes.txt", "w") as f:\n    f.write("first line")\n\nwith open("notes.txt") as f:\n    print(f.read())']
     ],
-    mistake: ['try:\n    total = pric * 2\nexcept:\n    pass', 'An empty except hides every problem, even this spelling mistake. Always name the error you expect, such as except ValueError.'],
+    mistake: ['try:\n    total = pric * 2\nexcept:\n    pass', 'An except without an error name hides every problem, even this spelling mistake. Always name the error you expect, such as except ValueError.'],
     qs: [
       { t: 'mc', q: 'Which error does this cause?', code: 'items = [1, 2]\nprint(items[5])', o: ['KeyError', 'IndexError', 'NameError', 'ValueError'], a: 1, err: 1, why: 'The list has only indexes 0 and 1, so position 5 does not exist.' },
       { t: 'out', q: 'What does this print? Type every line.', code: 'try:\n    print("A")\n    x = int("hi")\n    print("B")\nexcept ValueError:\n    print("C")', a: 'A\nC', why: 'A prints, then int("hi") fails. Python leaves the try block at once, so B never prints.' },
@@ -313,7 +313,7 @@ const LESSONS = [];
     notes: [
       ['Install it once', 'NumPy is a separate download. Run the pip line in a terminal, not inside Python. In this page it loads by itself.', '# in a terminal:\n# python -m pip install numpy pandas matplotlib scikit-learn'],
       ['Arrays can have rows and columns', 'shape tells you the size as (rows, columns). axis=0 works down each column.', 'import numpy as np\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.shape)\nprint(m.sum(axis=0))'],
-      ['Make arrays quickly', 'arange works like range. linspace gives evenly spaced points.', 'import numpy as np\nprint(np.arange(0, 10, 2))\nprint(np.linspace(0, 1, 5))']
+      ['Make arrays quickly', 'arange works like range. linspace gives evenly spaced points, and it includes the end number.', 'import numpy as np\nprint(np.arange(0, 10, 2))\nprint(np.linspace(0, 1, 5))']
     ],
     mistake: ['print([10, 20] * 2)', 'With a plain list, * 2 repeats the list: [10, 20, 10, 20]. Convert it with np.array() first if you want to do maths.'],
     qs: [
@@ -377,7 +377,7 @@ const LESSONS = [];
     ],
     notes: [
       ['Find the gaps first', 'Count missing values in each column before you decide what to do.', 'import pandas as pd\ndf = pd.DataFrame({"a": [1, None, 3], "b": [None, None, 6]})\nprint(df.isna().sum())'],
-      ['Remove or fill?', 'Removing rows loses data. Filling adds values that nobody measured. Choose on purpose and write down what you did.', 'import pandas as pd\ns = pd.Series([10, None, 30])\nprint(s.fillna(s.median()).tolist())'],
+      ['Remove or fill?', 'Removing rows loses data. Filling adds values that nobody measured. sum() and mean() in pandas skip gaps by themselves, so you do not always need either. Choose on purpose and write down what you did.', 'import pandas as pd\ns = pd.Series([10, None, 30])\nprint(s.fillna(s.median()).tolist())'],
       ['Fix repeated rows and messy text', 'The same team typed three ways would become three groups.', 'import pandas as pd\nt = pd.Series([" red", "Red", "RED "])\nprint(t.str.strip().str.title().unique().tolist())']
     ],
     mistake: ['df.dropna()\nprint(len(df))', 'dropna() returns a new table and leaves df as it was. Save the result: df = df.dropna().'],
@@ -406,12 +406,12 @@ const LESSONS = [];
       s(3, 'The mean is the total divided by the count: 280 / 4 = 70. It describes this group well.', [...B(a), n('ml', 'mean 70', 90, Y(70), 'lab')], '70.0', [mean(70)]),
       s(4, 'A fifth person studied for 170 minutes. A value far from the others is called an outlier.', [...B(b, i => i === 4 ? 'bad' : ''), n('ml', 'mean 70', 90, Y(70), 'lab')], '70.0', [mean(70)]),
       s(5, 'The mean jumps to 90. Four of the five people studied less than that, so it is no longer typical.', [...B(b, i => i === 4 ? 'bad' : ''), n('ml', 'mean 90', 90, Y(90), 'lab')], '70.0\n90.0', [mean(90)]),
-      s(6, 'The median is the middle value after sorting. It stays at 70, because one outlier barely affects it.', [...B(b, i => i === 4 ? 'bad' : i === 2 ? 'hot' : ''), n('ml', 'mean 90', 90, Y(98), 'lab'), n('dl', 'median 70', 90, Y(66), 'lab')], '70.0\n90.0\n70.0', [mean(90), med(70)])
+      s(6, 'The median is the middle value after sorting. With an even count, it is the average of the middle two. It stays at 70, because one outlier barely affects it.', [...B(b, i => i === 4 ? 'bad' : i === 2 ? 'hot' : ''), n('ml', 'mean 90', 90, Y(98), 'lab'), n('dl', 'median 70', 90, Y(66), 'lab')], '70.0\n90.0\n70.0', [mean(90), med(70)])
     ],
     notes: [
       ['Match the chart to the question', 'Compare groups: bar chart. Change over time: line chart. Relationship between two numbers: scatter plot. Shape of one column: histogram.', 'import matplotlib.pyplot as plt\nplt.bar(["Red", "Blue"], [40, 25])\nplt.title("Points per team")\nplt.ylabel("Points")\nplt.show()'],
-      ['Measure the spread', 'Standard deviation tells you how far values usually are from the mean. Two groups can share a mean and be very different.', 'import numpy as np\nprint(np.std([50, 50, 50]))\nprint(np.std([0, 50, 100]).round(1))'],
-      ['Correlation is not cause', 'Correlation runs from -1 to 1 and tells you that two things move together. It does not tell you why. Ice cream sales and sunburn both rise in hot weather.', 'import numpy as np\nprint(np.corrcoef([1, 2, 3], [2, 4, 6])[0, 1].round(2))']
+      ['Measure the spread', 'Standard deviation tells you how far values usually are from the mean. Two groups can share a mean and be very different. NumPy and pandas use slightly different formulas by default, so their answers can differ a little.', 'import numpy as np\nprint(np.std([50, 50, 50]))\nprint(np.std([0, 50, 100]).round(1))'],
+      ['Correlation is not cause', 'Correlation runs from -1 to 1 and tells you how closely two things follow a straight line together. It does not tell you why. Ice cream sales and sunburn both rise in hot weather.', 'import numpy as np\nprint(np.corrcoef([1, 2, 3], [2, 4, 6])[0, 1].round(2))']
     ],
     mistake: ['plt.bar(teams, points)\nplt.ylim(90, 100)', 'Bars that do not start at 0 make small differences look huge. Start a bar chart at 0 and label both axes.'],
     qs: [
@@ -432,7 +432,7 @@ const LESSONS = [];
   const gaps = g => P.map(([h, v], i) => ['g' + i, X(h), Y(v), X(h), Y(g(h)), 'gap']);
   LESSONS.push({
     name: 'Machine learning', title: 'Machine learning finds the pattern', stage: 'Data science',
-    intro: 'In machine learning you give the computer examples and it finds the pattern. Linear regression is the simplest model: it finds the straight line that passes closest to the points, then uses that line to predict new values.',
+    intro: 'In machine learning you give the computer examples and it finds the pattern. Linear regression is one of the simplest models: it finds the straight line that passes closest to the points, then uses that line to predict new values.',
     code: 'import numpy as np\nfrom sklearn.linear_model import LinearRegression\nhours = np.array([[1], [2], [3], [4], [5]])\nscores = np.array([52, 58, 71, 74, 85])\nmodel = LinearRegression()\nmodel.fit(hours, scores)\nguess = model.predict([[6]])\nprint(round(guess[0], 1))',
     steps: [
       s([3, 4], 'Five students. Each dot shows the hours one student studied and the score they got.', [...ax, ...D()], '', [axis]),

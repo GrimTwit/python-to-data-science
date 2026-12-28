@@ -53,6 +53,7 @@ ol{padding-left:1.3em}li{margin:.5em 0}
 .nd.zone{background:none;box-shadow:none;border:2px dashed var(--rule);border-radius:14px;padding-top:.4em;z-index:0;color:var(--soft);font-family:Figtree,"Segoe UI",sans-serif}
 .nd.hot{background:var(--hot);color:var(--onhot);box-shadow:none;z-index:3}.nd.good{background:var(--blue);color:var(--onblue);box-shadow:none}.nd.bad{background:var(--bad);color:var(--onbad);box-shadow:none}.nd.dim{opacity:.35!important}
 .nd.bar{transform:translate(-50%,-100%);padding:0;border-radius:6px 6px 0 0;box-shadow:none;background:var(--rule)}.nd.bar.bad{background:var(--bad)}.nd.bar.hot{background:var(--hot)}
+.nd.bar.gain{background:var(--blue)}.nd.dimhead{background:none;box-shadow:none;color:var(--soft)}
 .nd.dot{width:16px;height:16px;padding:0;border-radius:50%;background:var(--ink);box-shadow:none}.nd.dot.hot{background:var(--hot);width:22px;height:22px;box-shadow:0 0 0 3px var(--ink)}
 .nd.gone{opacity:0!important}
 .say{font-size:19px;line-height:1.45;font-weight:600;min-height:4.4em;margin:16px 0 8px;max-width:none}
@@ -67,11 +68,11 @@ ol{padding-left:1.3em}li{margin:.5em 0}
 input,textarea,select{font:16px/1.6 var(--mono);width:100%;border:2px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink)}
 .q input,.ans{max-width:420px;display:block;margin-bottom:12px}textarea{resize:vertical;display:block}#ed{min-height:230px;tab-size:4;white-space:pre;overflow-x:auto}
 .fb{margin:12px 0 0;font-weight:600}.fb.no{color:var(--bad)}.fb.yes{color:var(--blue)}
-.tile{font:400 15px/1.4 var(--mono);justify-content:flex-start;white-space:pre-wrap;text-align:left;border-color:var(--rule)}
+.pair{display:inline-flex;align-items:center;gap:8px}.tile{overflow-wrap:anywhere;font:400 15px/1.4 var(--mono);justify-content:flex-start;white-space:pre-wrap;text-align:left;border-color:var(--rule)}
 .slot{min-height:64px;border:2px dashed var(--rule);border-radius:12px;padding:8px;margin:10px 0;display:grid;gap:6px;justify-items:stretch;color:var(--soft)}
 .bar0{height:12px;border-radius:9px;background:var(--rule);overflow:hidden;max-width:420px;margin-top:14px}.bar0 b{display:block;height:100%;background:var(--blue)}
 label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-family:inherit}
-#sol{margin-top:14px}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
+#sol{margin-top:14px}#learn{margin-top:32px}#learn ul{padding-left:1.3em;margin:.4em 0}#learn a{display:inline-block;padding:5px 0}@media(min-width:861px){.three:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}#project{margin-top:48px}#project details{margin-top:14px}summary{font-weight:600;padding:10px 0;cursor:pointer}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
 .k{color:var(--kw)}.s{color:var(--st)}.d{color:var(--nu)}.c{color:var(--cm)}
 .teachbox{display:flex;gap:14px;align-items:center;margin-top:20px!important}.teachbox p{margin:6px 0 0;font-size:15px}.teachbox p:empty{display:none}.teachbox select{max-width:260px}
 .prof{width:84px;height:84px;flex:none}.mouth{opacity:0;transform-origin:47px 60px}.talking .mouth{opacity:1;animation:talk .28s infinite alternate}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
@@ -79,6 +80,10 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 #teacher{position:fixed;inset:auto 0 0;z-index:9;background:var(--card);border-top:3px solid var(--snake);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom));display:flex;gap:16px;align-items:center;justify-content:center}
 #teacher>div{flex:1;max-width:900px}#sub{font-size:19px;font-weight:600;line-height:1.4;margin:0 0 10px;min-height:2.8em;max-width:none}#teacher.think #sub{color:var(--blue)}
 .taught{padding-bottom:190px}.lit{outline:4px solid var(--snake);outline-offset:10px;border-radius:10px}
+.ivtop{display:flex;gap:14px;align-items:center}.ivtop p{font-size:19px;font-weight:600;margin:0}#interview{max-width:760px}#interview .card{background:var(--card);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-top:18px;overflow-wrap:anywhere}#interview input{max-width:420px;display:block;margin-bottom:12px}#interview h2:focus{outline:0}#interview .opt[aria-pressed=true]{border-color:var(--blue)}#interview .cap{margin:0 0 6px}
+.path{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.path li{margin:0}.path a{display:inline-block;padding:8px 0}.goal{border-left:4px solid var(--snake);padding-left:14px;overflow-wrap:anywhere}.goal p{margin:.2em 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}.pc{background:var(--panel);border-radius:16px;padding:20px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}.pc:hover{border-color:var(--blue)}.pc p{margin:0;font-size:16px}.pc .st8{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}.steps li{margin:0}.steps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.steps .shut{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px dashed var(--ink);font-weight:600;font-size:15px;opacity:.75}.locked{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--soft)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.steps a[aria-current]{background:var(--ink);color:var(--hero)}
 .listen{min-height:44px;padding:8px 14px;border-color:var(--rule);font-size:15px}
 @media(max-width:560px){#teacher .prof{display:none}#sub{font-size:17px}#teacher button{padding:8px 12px}.teachbox{align-items:flex-start}.teachbox .prof{width:60px;height:60px}}
 @media(max-width:860px){.hero>div,.two,.three,.player,.err{grid-template-columns:minmax(0,1fr)}}
@@ -91,19 +96,47 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 <body>
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
-<script src="lessons.js"></script>
-<script src="questions.js"></script>
+<script src="lessons.js?v=3"></script>
+<script src="lessons-more.js?v=3"></script>
+<script src="lessons-data.js?v=3"></script>
+<script src="projects.js?v=3"></script>
+<script src="questions.js?v=3"></script>
+<script src="interview.js?v=3"></script>
 <script>
 {
+// On a slow connection a file can fail to load. Stop here then, before saved progress is touched.
+if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==21||typeof PROJECTS==='undefined'||PROJECTS.length!==6||typeof course_quiz==='undefined'||course_quiz.GEN.length!==21||typeof course_interview==='undefined'){
+ document.getElementById('app').innerHTML='<section class="band"><h1>The course did not load completely</h1><p>Your progress is safe. Check your internet connection, then try again.</p><p><button class="main" onclick="location.reload()">Try again</button></p></section>';
+ throw new Error('Some course files did not load')}
 const ALL=[...LESSONS,FINAL],app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const KEY='py2ds-progress';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-// P[lesson] = {done: quiz finished, best: most right on the first try, of: quiz length}. Numbered keys come from the first version.
+const KEY='py2ds-progress';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{};
+ // Lessons were added over time, so saved progress and code must move to the new numbers.
+ // Layout 1: 14 lessons and the final test. Layout 2: five lessons added after 14. Layout 3: two lessons added after 12.
+ const was=localStorage.getItem('py2ds-layout');
+ if(was!=='3'){const f=21,oldFinal=was==='2'?19:14,to=i=>i===oldFinal?f:i>=12?i+2:i,Q={},code={};
+  for(const [k,v] of Object.entries(P))Q[/^\d+$/.test(k)?to(+k):k]=v;
+  for(let i=0;i<=oldFinal;i++){const c=localStorage.getItem('py2ds-code-'+i);if(c!==null){code[to(i)]=c;localStorage.removeItem('py2ds-code-'+i)}}
+  for(const [i,c] of Object.entries(code))localStorage.setItem('py2ds-code-'+i,c);
+  P=Q;if(Object.keys(P).length)localStorage.setItem(KEY,JSON.stringify(P));localStorage.setItem('py2ds-layout','3')}}catch{}
+// P[lesson] = {done: quiz finished, task: coding challenge passed, best: most right on the first try, of: quiz length}. Numbered keys come from the first version.
 let quiz=[],marks=[]; // the quiz on this page; a mark is 1 right first time, 2 right later, 3 answer shown
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
-const isDone=i=>!!P[i]&&(!!P[i].done||ALL[i].qs.every((q,k)=>P[i][k]));
+// Another tab may have saved more since this page opened, so add its progress before writing.
+function merge(from){for(const [k,o] of Object.entries(from||{})){
+ if(k==='projects'){for(const [id,a] of Object.entries(o))(P.projects??={})[id]=[...new Set([...(P.projects[id]||[]),...a])];continue}
+ const m=P[k]??={},best=o.best>(m.best??-1)?{best:o.best,of:o.of}:{};P[k]={...o,...m,...best}}}
+const save=clear=>{try{if(clear!==true)merge(JSON.parse(localStorage.getItem(KEY)));localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+addEventListener('storage',e=>{if(e.key&&e.key!==KEY&&e.key!=='py2ds-about')return;
+ if(e.key!=='py2ds-about')try{P=JSON.parse(e.newValue)||{}}catch{P={}}
+ if($('#map'))route(true);else if(course.page>0&&$('#tally'))tally(course.page-1)});
+const quizDone=i=>!!P[i]&&(!!P[i].done||ALL[i].qs.every((q,k)=>P[i][k])),taskDone=i=>!!P[i]?.task,isDone=i=>quizDone(i)&&taskDone(i);
+// Lessons open one at a time: the learner's own path first, then the rest in number order. A lesson with a finished quiz or challenge stays open.
+const order=()=>{const way=course_interview.plan()?.path||[];return [...way,...ALL.map((_,i)=>i+1).filter(k=>!way.includes(k))]};
+const nextUp=()=>(order().find(k=>!isDone(k-1))||0)-1; // -1 when everything is finished
+const isOpen=i=>quizDone(i)||taskDone(i)||i===nextUp();
+const LOCK='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="flex:none;margin-right:6px"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg>';
 const hl=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
- .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
+ .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|global|class|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
  .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
 const snip=c=>`<pre class="snip" tabindex="0">${hl(c)}</pre>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -111,18 +144,20 @@ let stopPlay=()=>{},mapRO=null;
 
 /* ---------- home ---------- */
 function home(){
- const next=ALL.findIndex((_,i)=>!isDone(i)),done=ALL.filter((_,i)=>isDone(i)).length;
+ const me=course_interview.plan(),todo=me?me.path.find(n=>!isDone(n-1)):0,next=nextUp(),fresh=!me&&!Object.keys(P).length,done=ALL.filter((_,i)=>isDone(i)).length;
  app.innerHTML=`<section class="band hero"><div><div><h1 tabindex="-1">Learn Python, from first line to data science</h1>
- <p>Fourteen lessons. In each one you watch the code run step by step, answer questions, then write your own program.</p>
- <div class="row" style="margin-top:20px"><a class="btn main" href="#/${(next<0?0:next)+1}">${done||P[0]?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):'Start lesson 1'}</a></div>
- <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p></div>
+ <p>Twenty-one lessons and six projects. Watch the code run step by step, answer questions, then build your own programs.</p>
+ ${me?`<div class="goal"><p><b>${me.name?'Welcome, '+esc(me.name)+'.':'Welcome.'}</b> Your goal: ${esc(me.goal)}.</p>${me.dream?`<p>Your dream project: ${esc(me.dream)}</p>`:''}<p>${todo?`${me.path.filter(n=>isDone(n-1)).length} of ${me.path.length} on your path finished.`:'You finished your path. The other lessons are waiting.'} <a href="#/start">See my plan</a></p></div>`:''}
+ <div class="row" style="margin-top:20px">${fresh?'<a class="btn main" href="#/start">Start with a short interview</a>':''}<a class="btn ${fresh?'':'main'}" href="#/${(next<0?0:next)+1}">${done||P[0]||next>0?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):fresh?'Go straight to lesson 1':'Start lesson 1'}</a>${me||fresh?'':'<a class="btn" href="#/start">Take the short interview</a>'}</div>
+ <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p>${ALL.some((_,i)=>quizDone(i)&&!taskDone(i))?'<p><b>Some lessons are half finished.</b> Their quiz is done, but the coding challenge is not. Open each one and press Run and check to get its tick.</p>':''}</div>
  <svg id="map" role="group" aria-label="Course map"></svg></div></section>
- <section class="band"><div class="two"><div><h2>How to study each lesson</h2><ol>
+ <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.map(projectCard).join('')}</div></section>
+ <section class="band panel"><div class="two"><div><h2>How to study each lesson</h2><ol>
  <li><b>Watch.</b> Press Play, or use Next to go one step at a time. The highlighted line is the one Python is running.</li>
  <li><b>Predict.</b> Before you press Next, say what you think will happen.</li>
  <li><b>Answer.</b> Do the questions. A wrong answer costs nothing, and you can try again.</li>
  <li><b>Write.</b> Finish the coding challenge without looking at the solution.</li></ol>
- <p>One lesson a day is a good pace. Come back to old questions after a few days.</p></div>
+ <p>Lessons open one at a time. To open the next one, finish the quiz and pass the coding challenge. You can always go back to finished lessons.</p><p>One lesson a day is a good pace. Come back to old questions after a few days.</p></div>
  <div><h2>Run Python on your computer</h2><p>You can do the whole course on this page. The code box needs an internet connection the first time you press Run. To write your own programs on Windows:</p><ol>
  <li>Open the Start menu, type <code>PowerShell</code> and open it.</li>
  <li>Type <code>python --version</code>. If you see a version number, Python is installed. If not, get it from <a href="https://www.python.org/downloads/">python.org</a>.</li>
@@ -130,18 +165,18 @@ function home(){
  <li>Save your code in a file such as <code>hello.py</code>, then run <code>python hello.py</code> from the same folder.</li></ol></div></div>
  ${Object.keys(P).length?'<p style="margin-top:28px"><button id="reset">Clear my progress</button></p>':''}</section>`;
  const svg=$('#map');mapRO?.disconnect();mapRO=new ResizeObserver(()=>drawMap(svg,next));mapRO.observe(svg);
- $('#reset')?.addEventListener('click',()=>{if(confirm('Clear all your saved answers? This cannot be undone.')){P={};save();home()}});
+ $('#reset')?.addEventListener('click',()=>{if(confirm('Clear all your saved answers? The lessons will lock again, and this cannot be undone.')){P={};save(true);route(true)}});
 }
 function drawMap(svg,next){
- const w=svg.clientWidth;if(!w)return;const cols=w<520?3:5,rows=ALL.length/cols,rh=cols===3?112:132,pad=72,st=(w-2*pad)/(cols-1),y=r=>40+r*rh,h=y(rows-1)+66;
+ const w=svg.clientWidth;if(!w)return;const cols=w<520?3:5,rows=Math.ceil(ALL.length/cols),rh=cols===3?112:132,pad=72,st=(w-2*pad)/(cols-1),y=r=>40+r*rh,h=y(rows-1)+66;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';
  let d=`M ${pad-46} ${y(0)+16} Q ${pad-34} ${y(0)} ${pad} ${y(0)}`;
- for(let r=0;r<rows;r++){const R=r%2===0,x=R?w-pad:pad,b=R?56:-56;d+=` L ${x} ${y(r)}`;if(r<rows-1)d+=` C ${x+b} ${y(r)} ${x+b} ${y(r+1)} ${x} ${y(r+1)}`}
- const hx=w-pad+34,hy=y(rows-1);d+=` L ${hx-6} ${hy}`;
+ for(let r=0;r<rows-1;r++){const R=r%2===0,x=R?w-pad:pad,b=R?56:-56;d+=` L ${x} ${y(r)}`;d+=` C ${x+b} ${y(r)} ${x+b} ${y(r+1)} ${x} ${y(r+1)}`}
+ const LR=(rows-1)%2===0,hc=(ALL.length-1)%cols,hx=LR?pad+hc*st+34:w-pad-hc*st-34,hy=y(rows-1);d+=` L ${hx} ${hy}`;
  svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--snake)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--belly)" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" transform="translate(0 14)"/>
- <path d="M ${hx+24} ${hy+4} l 9 0 l 5 -4 M ${hx+33} ${hy+4} l 5 4" fill="none" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/><ellipse cx="${hx+4}" cy="${hy}" rx="27" ry="27" fill="var(--snake)"/><circle cx="${hx+12}" cy="${hy-13}" r="7" fill="#fff"/><circle cx="${hx+14}" cy="${hy-13}" r="3.5" fill="#10273b"/>`+
- ALL.map((l,i)=>{const r=Math.floor(i/cols),c=i%cols,R=r%2===0,x=pad+(R?c:cols-1-c)*st,yy=y(r),end=c===cols-1&&r<rows-1,done=isDone(i),words=l.name.length>12?l.name.split(/ (?=\S+$)/):[l.name];
- return `<a href="#/${i+1}" aria-label="${i+1}. ${esc(l.name)}${done?', finished':''}"><rect x="${x-34}" y="${yy-24}" width="68" height="84" fill="transparent"/><circle cx="${x}" cy="${yy}" r="17" fill="${done?'var(--stopdone)':'var(--stop)'}" stroke="${i===next?'var(--bad)':'none'}" stroke-width="5"/><text x="${x}" y="${yy+5}" text-anchor="middle" style="font-weight:700">${done?'✓':i+1}</text>${words.map((t,k)=>`<text x="${end?(R?x-4:x+4):x}" y="${yy+42+k*16}" text-anchor="${end?(R?'end':'start'):'middle'}">${esc(t)}</text>`).join('')}</a>`}).join('');
+ <g transform="translate(${hx} ${hy}) scale(${LR?1:-1} 1)"><path d="M 24 4 l 9 0 l 5 -4 M 33 4 l 5 4" fill="none" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/><circle cx="4" r="27" fill="var(--snake)"/><circle cx="12" cy="-13" r="7" fill="#fff"/><circle cx="14" cy="-13" r="3.5" fill="#10273b"/></g>`+
+ ALL.map((l,i)=>{const r=Math.floor(i/cols),c=i%cols,R=r%2===0,x=pad+(R?c:cols-1-c)*st,yy=y(r),end=c===cols-1&&r<rows-1,done=isDone(i),shut=!isOpen(i),words=l.name.length>12?l.name.split(/ (?=\S+$)/):[l.name];
+ return `<a href="#/${i+1}" aria-label="${i+1}. ${esc(l.name)}${done?', finished':shut?', locked':''}"><rect x="${x-34}" y="${yy-24}" width="68" height="84" fill="transparent"/><circle cx="${x}" cy="${yy}" r="17" fill="${done?'var(--stopdone)':'var(--stop)'}" stroke="${i===next?'var(--bad)':'none'}" stroke-width="5"/>${shut?`<g transform="translate(${x-8} ${yy-9})" opacity=".75"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="1.5" fill="var(--ink)"/></g>`:`<text x="${x}" y="${yy+5}" text-anchor="middle" style="font-weight:700">${done?'✓':i+1}</text>`}${words.map((t,k)=>`<text x="${end?(R?x-4:x+4):x}" y="${yy+42+k*16}" text-anchor="${end?(R?'end':'start'):'middle'}"${shut?' opacity=".75"':''}>${esc(t)}</text>`).join('')}</a>`}).join('');
 }
 
 /* ---------- animation player ---------- */
@@ -163,7 +198,7 @@ function player(l){
   for(const [id,x1,y1,x2,y2,c=''] of st.lines){ls.add(id);let p=paths.get(id);const D=`M ${x1} ${y1} L ${x2} ${y2}`;if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');paths.set(id,p);svg.append(p)}
    p.setAttribute('d',D);p.style.d=`path("${D}")`;p.setAttribute('class',c);p.style.opacity=1}
   paths.forEach((p,k)=>{if(!ls.has(k))p.style.opacity=0});
-  $('#say').textContent=st.say;$('#out').textContent=st.out||' ';$('#count').textContent=`Step ${i+1} of ${l.steps.length}`;
+  $('#say').textContent=st.say;$('#out').textContent=st.out||(l.noRun?'(opens a window, prints nothing)':' ');$('#count').textContent=`Step ${i+1} of ${l.steps.length}`;
   $('#back').disabled=i===0;$('#next').disabled=i===l.steps.length-1;
  }
  const halt=()=>{clearTimeout(timer);timer=null;go.textContent=i===l.steps.length-1?'Play again':'Play'};
@@ -209,24 +244,32 @@ function question(q,li,k,box){
 function newQuiz(li){quiz=course_quiz(li);marks=[];$('#qs').replaceChildren(...quiz.map((q,k)=>{const b=document.createElement('div');b.className='q';question(q,li,k,b);return b}));tally(li)}
 function tally(li){
  const l={qs:quiz},a=quiz.filter((_,k)=>marks[k]).length,first=marks.filter(m=>m===1).length,best=P[li]?.best;
- $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):' This lesson is finished. Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;
+ $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):(isDone(li)?' This lesson is finished.':' The quiz is done. Now pass the coding challenge below to finish this lesson.')+' Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;onward(li);
 }
 
 /* ---------- real Python in a background worker (Pyodide) ---------- */
 const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 const RUNNER=`
-import sys, io, json, contextlib, base64, os, builtins
+import sys, io, json, contextlib, base64, os, builtins, tempfile
 os.environ["MPLBACKEND"]="AGG"
 def _no_input(*a): raise RuntimeError("input() does not work in this box. Try it in Python on your computer, or set the value directly.")
 builtins.input=_no_input
 def run_user(code, check):
     ns={"__name__":"__main__"}; buf=io.StringIO(); r={"err":None,"line":None,"imgs":[],"ok":None,"msg":""}
     if "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")
+    os.chdir(tempfile.mkdtemp()) # every run starts in an empty folder
+    if "flask" in sys.modules or "flask" in code:
+        try:
+            import flask
+            def _no_run(*a, **k): raise RuntimeError("app.run() starts a real web server, so it only works in Python on your computer. Here, use app.test_client().")
+            flask.Flask.run=_no_run
+        except ImportError: pass
     with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
         try:
             exec(compile(code,"<your code>","exec"),ns)
         except BaseException as e:
             r["err"]=type(e).__name__+": "+(e.msg if isinstance(e,SyntaxError) else str(e))
+            if "tkinter" in r["err"]: r["err"]="tkinter opens real windows, so it only works in Python on your computer, not in this box."
             if isinstance(e,SyntaxError): r["line"]=e.lineno
             else:
                 t=e.__traceback__
@@ -249,8 +292,8 @@ def run_user(code, check):
 `;
 let worker=null,pending=new Map,seq=0,ready=false;
 function boot(){
- const src=`let py;const up=(async()=>{importScripts(${JSON.stringify(BASE+'pyodide.js')});py=await loadPyodide({indexURL:${JSON.stringify(BASE)}});py.runPython(${JSON.stringify(RUNNER)});})();
- onmessage=async e=>{const {id,code,check}=e.data;try{await up;postMessage({id,state:'packages'});try{await py.loadPackagesFromImports(code+"\\n"+check)}catch(x){if(!/SyntaxError/.test(x))throw x}postMessage({id,state:'running'});const f=py.globals.get('run_user');const r=JSON.parse(f(code,check));f.destroy();postMessage({id,r})}catch(x){postMessage({id,fail:String(x.message||x)})}}`;
+ const src=`let py;const extra=new Set,PIN={flask:'flask==3.1.0',openpyxl:'openpyxl==3.1.5'};const up=(async()=>{importScripts(${JSON.stringify(BASE+'pyodide.js')});py=await loadPyodide({indexURL:${JSON.stringify(BASE)}});py.runPython(${JSON.stringify(RUNNER)});})();
+ onmessage=async e=>{const {id,code,check}=e.data;try{await up;postMessage({id,state:'packages'});try{await py.loadPackagesFromImports(code+"\\n"+check)}catch(x){if(!/SyntaxError/.test(x))throw x}const more=[...new Set([...(code+"\\n"+check).matchAll(/(?:^|\\n)\\s*(?:from|import)\\s+(flask|openpyxl)\\b/g)].map(m=>m[1]))].filter(m=>!extra.has(m));if(more.length){await py.loadPackage('micropip');await py.pyimport('micropip').install(more.map(m=>PIN[m]));more.forEach(m=>extra.add(m))}postMessage({id,state:'running'});const f=py.globals.get('run_user');const r=JSON.parse(f(code,check));f.destroy();postMessage({id,r})}catch(x){postMessage({id,fail:String(x.message||x)})}}`;
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
  worker.onmessage=e=>{const p=pending.get(e.data.id);if(!p)return;if(e.data.state){if(e.data.state==='running')ready=true;return p.state?.(e.data.state)}pending.delete(e.data.id);p.done(e.data)};
  worker.onerror=e=>{pending.forEach(p=>p.done({fail:e.message||'The Python worker stopped.'}));pending.clear();kill()};
@@ -259,7 +302,7 @@ function kill(){worker?.terminate();worker=null;ready=false;pending.forEach(p=>p
 function runPy(code,check='',state){if(!worker)boot();const id=++seq;return new Promise(done=>{pending.set(id,{done,state});worker.postMessage({id,code,check})})}
 window.course={LESSONS,FINAL,runPy,stopPy:kill};
 
-function workshop(l,li){
+function workshop(l,li,passed){
  const t=l.task,ed=$('#ed'),res=$('#res'),run=$('#run'),stop=$('#stop');const K='py2ds-code-'+li;
  try{ed.value=localStorage.getItem(K)??t.start}catch{ed.value=t.start}
  ed.oninput=()=>{try{localStorage.setItem(K,ed.value)}catch{}};
@@ -276,32 +319,81 @@ function workshop(l,li){
   if(d.stopped)return res.innerHTML='<p class="fb no" role="status">Stopped.</p>';
   if(d.fail)return res.innerHTML=`<p class="fb no" role="status">Python could not start. Check your internet connection and press Run again.</p><p class="cap">${esc(d.fail)}</p>`,kill();
   const r=d.r;
-  res.innerHTML=`<p class="fb ${r.err||r.ok===false?'no':'yes'}" role="status">${r.err?`Python stopped${r.line?' on line '+r.line:''}. ${esc(r.err)}`:r.ok?'Well done. Your program does what was asked.':'Your code ran, but it is not finished. '+esc(r.msg)}</p><p class="cap">Screen</p><div class="screen">${esc(r.out)||'(nothing printed)'}</div>${r.imgs.map(x=>`<img alt="Chart drawn by your code" src="data:image/png;base64,${x}">`).join('')}`};
+  res.innerHTML=`<p class="fb ${r.err||r.ok===false?'no':'yes'}" role="status">${r.err?`Python stopped${r.line?' on line '+r.line:''}. ${esc(r.err)}`:r.ok?'Well done. Your program does what was asked.':'Your code ran, but it is not finished. '+esc(r.msg)}</p><p class="cap">Screen</p><div class="screen">${esc(r.out)||'(nothing printed)'}</div>${r.imgs.map(x=>`<img alt="Chart drawn by your code" src="data:image/png;base64,${x}">`).join('')}`;
+  if(r.ok)passed?.()};
  stop.onclick=kill;
  $('#again').onclick=()=>{if(ed.value===t.start||confirm('Replace your code with the starting code?')){ed.value=t.start;ed.oninput();res.innerHTML=''}};
  $('#hint').onclick=()=>{$('#sol').innerHTML=`<p><b>Hint.</b> ${esc(t.hint)}</p>`};
  $('#answer').onclick=()=>{$('#sol').innerHTML=`<p><b>One possible solution</b></p>${snip(t.sol)}`};
 }
 
-/* ---------- lesson page ---------- */
-function lesson(li){
- const l=ALL[li],last=li===ALL.length-1;
- app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>${last?'Finish':`Lesson ${li+1} of ${LESSONS.length}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p></div></header>
- ${l.steps?`<section class="band panel"><h2>Watch it run</h2><div class="player"><div><pre class="code" tabindex="0" aria-label="Code">${l.code.split('\n').map((x,i)=>`<span class="ln"><i>${i+1}</i>${hl(x)}</span>`).join('')}</pre><p class="cap">Screen</p><div class="screen" id="out"></div></div>
- <div><div class="stage" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="main" id="play" style="min-width:120px">Play</button><button id="back">Back</button><button id="next">Next</button><label for="speed">Speed</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select><span id="count"></span></div></div></div></section>
- <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
- <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div></section>`:''}
- <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><p>The questions, their order and many of the numbers change every time.</p><div id="tally"></div><div id="qs"></div><div class="row" style="margin-top:18px"><button class="main" id="newquiz">New random quiz</button></div></section>
- <section class="band"><h2>${last?'Project':'Write it yourself'}</h2><p>${esc(l.task.q)}</p><div class="two" style="margin-top:18px"><div><label for="ed">Your code</label><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="edh"></textarea><p class="cap" id="edh">Ctrl + Enter runs the code. To leave the box with Tab, press Esc first.</p><div class="row" style="margin-top:12px"><button class="main" id="run">Run and check</button><button id="stop" hidden>Stop</button><button id="hint">Hint</button><button id="answer">Solution</button><button id="again">Start over</button></div></div><div><div id="res"><p class="cap">Screen</p><div class="screen">Your output will appear here.</div></div><div id="sol"></div></div></div>
- <div class="row" style="margin-top:40px;justify-content:space-between">${li?`<a class="btn" href="#/${li}">Back: ${esc(ALL[li-1].name)}</a>`:'<span></span>'}${last?'<a class="btn main" href="#/">Course map</a>':`<a class="btn main" href="#/${li+2}">Next: ${esc(ALL[li+1].name)}</a>`}</div></section>`;
- if(l.steps)player(l);
- newQuiz(li);$('#newquiz').onclick=()=>{newQuiz(li);$('#tally').scrollIntoView({block:'center'});const f=$('#qs button');f?.focus({preventScroll:true})};workshop(l,li);
+/* ---------- a program to run on the learner's own computer ---------- */
+const projectBox=p=>`<div id="project"><h2>${esc(p.h||'Project for your computer')}</h2><p>${esc(p.q)}</p><ol><li>Press Download and save <code>${esc(p.file)}</code> in a new folder.</li>${p.install?`<li>In PowerShell, type <code>${esc(p.install)}</code> once.</li>`:''}<li>In File Explorer, open that folder, click the address bar, type <code>powershell</code> and press Enter.</li><li>Type <code>python ${esc(p.file)}</code></li></ol><p>${esc(p.after)}</p><p><b>Make it yours.</b> ${esc(p.ideas)}</p><div class="row"><button class="main" id="pget">Download</button><button id="pcopy">Copy the code</button><span id="pmsg" role="status"></span></div><details><summary>Read the code</summary>${snip(p.code)}</details></div>`;
+function projectButtons(p){
+ $('#pget').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p.code],{type:'text/x-python'}));a.download=p.file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('#pmsg').textContent='Saved to your downloads.'};
+ $('#pcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(p.code)}catch{ok=false}$('#pmsg').textContent=ok?'Copied.':'Copying is blocked here. Open "Read the code" and copy it by hand.'};
 }
-function route(first){stopPlay();course.player=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);k>=1&&k<=ALL.length?lesson(k-1):home();document.title=k>=1&&k<=ALL.length?ALL[k-1].name+' - Python to data science':'Python to data science';course.page=k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
+
+/* ---------- parts shared by lessons and projects ---------- */
+const playerBox=l=>`<div class="player"><div><pre class="code" tabindex="0" aria-label="Code">${l.code.split('\n').map((x,i)=>`<span class="ln"><i>${i+1}</i>${hl(x)}</span>`).join('')}</pre><p class="cap">Screen</p><div class="screen" id="out"></div></div>
+ <div><div class="stage" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="main" id="play" style="min-width:120px">Play</button><button id="back">Back</button><button id="next">Next</button><label for="speed">Speed</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select><span id="count"></span></div></div></div>`;
+const EDITOR=`<div class="two" style="margin-top:18px"><div><label for="ed">Your code</label><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="edh"></textarea><p class="cap" id="edh">Ctrl + Enter runs the code. To leave the box with Tab, press Esc first.</p><div class="row" style="margin-top:12px"><button class="main" id="run">Run and check</button><button id="stop" hidden>Stop</button><button id="hint">Hint</button><button id="answer">Solution</button><button id="again">Start over</button></div></div><div><div id="res"><p class="cap">Screen</p><div class="screen">Your output will appear here.</div></div><div id="sol"></div></div></div>`;
+
+/* ---------- lesson page ---------- */
+// The way forward. It is drawn again as soon as the quiz is finished.
+function onward(li){
+ const box=$('#onward');if(!box)return;const way=course_interview.plan()?.path||[],seq=order(),up=nextUp(),pathDone=way.at(-1)===li+1&&way.every(k=>isDone(k-1)),nx=li===ALL.length-1||pathDone||up<0?0:seq[seq.indexOf(li+1)+1]||up+1,to=nx&&isOpen(nx-1)?nx:up+1,mine=PROJECTS.filter(p=>p.after===li+1);
+ box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to ${nx?'open '+esc(ALL[nx-1].name):'finish this part'}</span>`:nx?`<a class="btn main" href="#/${to}">Next: ${esc(ALL[to-1].name)}</a>`:`<a class="btn main" href="#/">${pathDone&&li<ALL.length-1?'Path finished. ':''}Course map</a>`;
+ $('#todo').innerHTML=`<b>To finish this ${li===ALL.length-1?'part':'lesson'}:</b> ${quizDone(li)?'✓ quiz done':'answer the quiz'}, ${taskDone(li)?'✓ challenge done':'pass the coding challenge'}.`;
+ $('#ready').innerHTML=mine.length?`<div style="margin-top:48px"><h2>${isDone(li)?'You are ready for a project':'Projects that open after this lesson'}</h2><div class="cards">${mine.map(projectCard).join('')}</div></div>`:'';
+}
+// Shown when someone opens a lesson or project that is still locked.
+function locked(name,need){
+ const k=nextUp(),now=ALL[k]||ALL[need];
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Locked</span></nav><div><h1 tabindex="-1">${esc(name)} is still locked</h1><p>${need===undefined?'Lessons open one at a time.':`Finish lesson ${need+1}, ${esc(ALL[need].name)}, to open this project.`} Your next lesson is ${esc(now.name)}. Finish its quiz and coding challenge to move forward.</p><div class="row" style="margin-top:20px"><a class="btn main" href="#/${ALL.indexOf(now)+1}">Go to ${esc(now.name)}</a></div></div></header>`;
+ course.talk=()=>[{text:$('h1').textContent+'. '+$('.top p').textContent,el:()=>$('h1')}];course.talk.label='Tell me why';
+}
+function lesson(li){
+ const l=ALL[li],last=li===ALL.length-1,prev=order()[order().indexOf(li+1)-1];
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>${last?'Finish':`Lesson ${li+1} of ${LESSONS.length}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p><p id="todo"></p></div></header>
+ ${l.steps?`<section class="band panel"><h2>Watch it run</h2>${playerBox(l)}</section>
+ <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
+ <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div>${LEARN[li]?`<div id="learn"><h3>Learn more</h3><p>Official documentation, in a new tab. It needs internet and goes deeper than this lesson, so you do not have to read all of it.</p><ul>${LEARN[li].map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}</section>`:''}
+ <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><p>The questions, their order and many of the numbers change every time.</p><div id="tally"></div><div id="qs"></div><div class="row" style="margin-top:18px"><button class="main" id="newquiz">New random quiz</button></div></section>
+ <section class="band"><h2>${last?'Project':'Write it yourself'}</h2><p>${esc(l.task.q)}</p>${EDITOR}
+ ${l.project?projectBox(l.project):''}<div id="ready"></div><div class="row" style="margin-top:40px;justify-content:space-between">${prev?`<a class="btn" href="#/${prev}">Back: ${esc(ALL[prev-1].name)}</a>`:'<span></span>'}<span id="onward"></span></div></section>`;
+ if(l.steps)player(l);
+ newQuiz(li);$('#newquiz').onclick=()=>{newQuiz(li);$('#tally').scrollIntoView({block:'center'});const f=$('#qs button');f?.focus({preventScroll:true})};workshop(l,li,()=>{(P[li]??={}).task=1;save();tally(li);const go=$('#onward .btn'),d=document.createElement('div');d.style.marginTop='14px';if(go)d.append(go.cloneNode(true));else d.innerHTML='<p class="fb">Challenge done. Now answer every quiz question to finish this lesson.</p>';$('#res').append(d)});if(l.project)projectButtons(l.project);
+}
+
+/* ---------- guided projects ---------- */
+// P.projects[id] lists the finished steps. The code box keeps one growing program for the whole project.
+const stepsDone=p=>(P.projects?.[p.id]||[]).length;
+const firstStep=p=>p.steps.findIndex((_,i)=>!(P.projects?.[p.id]||[]).includes(i+1)); // -1 when the project is finished
+const projectOpen=p=>isDone(p.after-1)||stepsDone(p)>0;
+function projectCard(p){const d=stepsDone(p),k=firstStep(p);return `<a class="pc" href="#/project/${p.id}/${k<0?1:k+1}"><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p><p class="st8">${d===p.steps.length?'Finished ✓':d?`Continue: ${d} of ${p.steps.length} steps done`:projectOpen(p)?`Start: ${p.steps.length} steps`:LOCK+`Opens after lesson ${p.after}`}</p></a>`}
+function project(p,k){
+ const st=p.steps[k],end=k===p.steps.length-1,has=i=>(P.projects?.[p.id]||[]).includes(i+1),url=i=>`#/project/${p.id}/${i+1}`;
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Project, step ${k+1} of ${p.steps.length}</span></nav><div><h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(p.intro)}</p>
+ <ol class="steps" aria-label="Steps">${p.steps.map((x,i)=>`<li>${has(i)||i===firstStep(p)?`<a href="${url(i)}"${i===k?' aria-current="step"':''}>${has(i)?'✓':i+1+'.'} ${esc(x.t)}</a>`:`<span class="shut">${LOCK}<span class="vh">Locked: </span>${esc(x.t)}</span>`}</li>`).join('')}</ol></div></header>
+ ${k?'':`<section class="band panel"><h2>See the idea first</h2>${playerBox(p.demo)}</section>`}
+ <section class="band"><div id="pstep"><h2>Step ${k+1}: ${esc(st.t)}</h2><p>${esc(st.text)}</p>${st.code?`<p class="cap">Example</p>${snip(st.code)}`:''}</div><p id="pdo" style="margin-top:20px"><b>Your task.</b> ${esc(st.do)}</p>${k?'<p class="cap">Your code from the last step is still here. Keep adding to it. Start over gives you a correct version of the steps before this one.</p>':''}${EDITOR}
+ <div id="passed" role="status"></div>${end?projectBox({...p.pc,h:'The full program for your computer'}):''}
+ <div class="row" style="margin-top:40px;justify-content:space-between">${k?`<a class="btn" href="${url(k-1)}">Back: ${esc(p.steps[k-1].t)}</a>`:'<span></span>'}${end?'<a class="btn" href="#/">Course map</a>':has(k)?`<a class="btn" href="${url(k+1)}">Next: ${esc(p.steps[k+1].t)}</a>`:`<span class="locked" id="pnext">${LOCK}Pass this step to open the next one</span>`}</div></section>`;
+ if(!k)player(p.demo);
+ workshop({task:{start:k?p.steps[k-1].sol:p.start,hint:st.hint,sol:st.sol,check:st.check}},'p-'+p.id,()=>{
+  const a=((P.projects??={})[p.id]??=[]);if(!a.includes(k+1)){a.push(k+1);save()}$('#pnext')?.remove();
+  $('.steps a[aria-current]').textContent='✓ '+st.t;const left=p.steps.findIndex((_,i)=>!has(i));$('#passed').innerHTML=left<0?'<p class="fb yes">Project finished. Download the full version below and make it your own.</p>':end?`<p class="fb yes">This step is done. Step ${left+1} is still open.</p><a class="btn main" href="${url(left)}">Go to step ${left+1}</a>`:`<p class="fb yes">Step ${k+1} is done.</p><a class="btn main" href="${url(k+1)}">Go to step ${k+2}</a>`});
+ if(end)projectButtons(p.pc);
+ course.talk=()=>{const box=()=>$('.player'),L=[];
+  if(!k){L.push({text:p.open,el:()=>$('h1')});p.demo.steps.forEach((x,i)=>L.push({text:x.say,el:box,block:'start',act:()=>course.player.go(i)}))}
+  L.push({text:`Step ${k+1}. ${st.t}. ${st.text}`,el:()=>$('#pstep')},{text:'Your task. '+st.do,el:()=>$('#pdo')},{text:'Write it in the code box, then press Run and check. If you get stuck, press Hint.',el:()=>$('#ed')});return L};
+}
+function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=ALL.length?(isOpen(k-1)?lesson(k-1):locked(ALL[k-1].name)):iv?course_interview.page(app,ALL.map(l=>l.name)):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=ALL.length||iv?(iv?'Welcome interview':ALL[k-1].name)+' - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);route(true);
 }
 </script>
-<script src="narrator.js"></script>
-<script src="app.js"></script>
+<script src="narrator.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

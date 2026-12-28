@@ -5,9 +5,9 @@ if (can) navigator.serviceWorker.register('sw.js').catch(() => {});
 let ask = null; const installed = () => matchMedia('(display-mode: standalone)').matches;
 let have = false; const saved = () => have;
 // Look at what is really stored, because a browser may clear it when the disk is full.
-const look = async () => { try { const k = (await (await caches.open('course-web-v1')).keys()).map(r => r.url); have = ['pyodide.asm.wasm', 'numpy', 'pandas', 'matplotlib', 'scikit_learn'].every(n => k.some(u => u.includes(n))) } catch { have = false } };
+const look = async () => { try { const k = (await (await caches.open('course-web-v1')).keys()).map(r => r.url); have = ['pyodide.asm.wasm', 'numpy', 'pandas', 'matplotlib', 'scikit_learn', 'flask', 'openpyxl'].every(n => k.some(u => u.includes(n))) } catch { have = false } };
 function mount() {
-  if (course.page) return; const b = document.createElement('section'); b.className = 'band panel';
+  if (!window.course || course.page || document.querySelector('#interview')) return; const b = document.createElement('section'); b.className = 'band panel';
   b.innerHTML = `<div><h2>Use it as an app</h2><p id="amsg" role="status"></p><div class="row"><button class="main" id="ainstall" hidden>Install the app</button><button id="aoff" hidden>Save for offline use</button></div></div>`;
   document.querySelector('#app').append(b);
   document.querySelector('#ainstall').onclick = async () => { const p = ask; ask = null; if (p) { p.prompt(); await p.userChoice } draw() };
@@ -28,7 +28,7 @@ async function save() {
     if (!navigator.serviceWorker.controller) msg = 'Reload this page once, then try again.';
     else {
       navigator.storage?.persist?.(); course.stopPy();
-      const d = await course.runPy('import numpy, pandas, matplotlib.pyplot, sklearn.linear_model, sklearn.tree, sklearn.model_selection\nprint("ok")');
+      const d = await course.runPy('import numpy, pandas, matplotlib.pyplot, sklearn.linear_model, sklearn.tree, sklearn.model_selection\nimport flask\nimport openpyxl\nprint("ok")');
       if (d.r?.out.trim() === 'ok') { await look(); msg = !have ? 'Python runs, but this browser did not keep a copy. Check that the disk has free space, then try again.' : 'Done. The whole course now works without internet on this device.' }
       else msg = d.stopped ? 'The download was stopped. Press the button to try again.' : 'The download did not finish. Check your internet connection and try again.';
     }
