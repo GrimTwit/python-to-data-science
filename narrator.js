@@ -97,10 +97,20 @@ const speakable = t => SAY[t] || t.replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1
   .replace(/([a-z])(Error)\b/g, '$1 $2').replace(/\bDataFrame\b/g, 'data frame').replace(/([a-z])_([a-z])/gi, '$1 $2').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim();
 const sentences = t => t.split(/(?<=[.?!])\s+(?=[A-Z0-9"])/);
 
-const face = `<svg class="prof" viewBox="0 0 90 90" aria-hidden="true"><path d="M20 90C14 70 34 74 38 58" fill="none" stroke="var(--snake)" stroke-width="22" stroke-linecap="round"/><ellipse cx="47" cy="46" rx="33" ry="27" fill="var(--snake)"/><ellipse cx="47" cy="59" rx="22" ry="11" fill="var(--belly)"/><g class="lids"><circle cx="35" cy="40" r="9" fill="#fff"/><circle cx="60" cy="40" r="9" fill="#fff"/><circle cx="37" cy="41" r="4" fill="#10273b"/><circle cx="62" cy="41" r="4" fill="#10273b"/></g><path d="M44 40h7M26 38l-8-3M69 38l8-3" stroke="#10273b" stroke-width="2.5"/><circle cx="35" cy="40" r="10.5" fill="none" stroke="#10273b" stroke-width="2.5"/><circle cx="60" cy="40" r="10.5" fill="none" stroke="#10273b" stroke-width="2.5"/><path d="M37 58q10 6 20 0" fill="none" stroke="#10273b" stroke-width="2.5" stroke-linecap="round"/><ellipse class="mouth" cx="47" cy="60" rx="9" ry="6" fill="#8f1f2b"/><path d="M47 5L83 17 47 29 11 17Z" fill="#10273b" stroke="#fff" stroke-width="1.5"/><path d="M76 19v14" stroke="#c93338" stroke-width="3" stroke-linecap="round"/></svg>`;
+// The avatars. In each one the eyes (.lids, around 47,40) blink and the mouth (.mouth, around 47,60) moves while the voice speaks.
+const eyes = (r = 3.6) => `<g class="lids"><circle cx="38" cy="41" r="${r}" fill="#10273b"/><circle cx="56" cy="41" r="${r}" fill="#10273b"/></g>`;
+const mouth = '<ellipse class="mouth" cx="47" cy="59" rx="6" ry="4.5" fill="#8f1f2b"/>', smile = '<path d="M39 57q8 6 16 0" fill="none" stroke="#10273b" stroke-width="2.2" stroke-linecap="round"/>';
+const FACES = {
+  ana: ['Teacher Ana', `<path d="M20 78V40C20 18 31 9 47 9s27 9 27 31v38Z" fill="#33211a"/><path d="M12 90c2-15 17-19 35-19s33 4 35 19Z" fill="#1f8a8c"/><path d="M39 62h16v10q-8 8-16 0Z" fill="#b87a50"/><ellipse cx="47" cy="44" rx="20" ry="23" fill="#d29a6c"/><path d="M27 42C27 24 35 18 47 18s20 6 20 24C62 38 58 31 55 27 48 34 36 36 27 42Z" fill="#33211a"/><path d="M33 34q5-3 9 0M52 34q5-3 9 0" fill="none" stroke="#33211a" stroke-width="2" stroke-linecap="round"/>${eyes()}<circle cx="38" cy="41" r="7.5" fill="none" stroke="#10273b" stroke-width="2"/><circle cx="56" cy="41" r="7.5" fill="none" stroke="#10273b" stroke-width="2"/><path d="M45.5 41h3" stroke="#10273b" stroke-width="2"/>${smile}${mouth}`],
+  ben: ['Teacher Ben', `<path d="M12 90c2-15 17-19 35-19s33 4 35 19Z" fill="#f2f5f8"/><path d="M39 62h16v10q-8 8-16 0Z" fill="#a96c45"/><path d="M43 75h8l3 15H40Z" fill="#c93338"/><circle cx="27" cy="45" r="5" fill="#c58a5e"/><circle cx="67" cy="45" r="5" fill="#c58a5e"/><ellipse cx="47" cy="44" rx="20" ry="23" fill="#c58a5e"/><path d="M27 44Q26 20 47 19 68 20 67 44Z" fill="#c58a5e"/><path d="M26 40C24 20 34 12 49 12c14 0 21 10 19 28-3-4-4-8-5-12-10 2-22 1-30-3-3 4-5 9-7 15Z" fill="#1d1a1a"/><path d="M32 34h10M52 34h10" stroke="#1d1a1a" stroke-width="2.8" stroke-linecap="round"/>${eyes()}${smile}${mouth}`],
+  robot: ['Robot', `<path d="M47 16V7" stroke="#8aa0b4" stroke-width="4"/><circle cx="47" cy="7" r="5" fill="#c93338"/><rect x="9" y="36" width="8" height="18" rx="4" fill="#8aa0b4"/><rect x="77" y="36" width="8" height="18" rx="4" fill="#8aa0b4"/><rect x="16" y="16" width="62" height="58" rx="14" fill="#c9d6e2" stroke="#6d8499" stroke-width="2.5"/><path d="M28 90V78h38v12Z" fill="#8aa0b4"/><rect x="24" y="27" width="46" height="26" rx="10" fill="#10273b"/><g class="lids"><circle cx="37" cy="40" r="6" fill="#58d6e8"/><circle cx="57" cy="40" r="6" fill="#58d6e8"/></g><path d="M38 61h18" stroke="#10273b" stroke-width="3" stroke-linecap="round"/>${mouth}`],
+  owl: ['Owl', `<path d="M17 34 20 12l14 8h26l14-8 3 22v32c0 14-12 22-30 22S17 80 17 66Z" fill="#8a5a34"/><path d="M28 66q19-14 38 0v8q-6 10-19 10T28 74Z" fill="#e8c99a"/><g class="lids"><circle cx="35" cy="40" r="13" fill="#fff"/><circle cx="59" cy="40" r="13" fill="#fff"/><circle cx="36" cy="41" r="6" fill="#10273b"/><circle cx="58" cy="41" r="6" fill="#10273b"/></g><path d="M41 50h12l-6 11Z" fill="#f2a63b"/><ellipse class="mouth" cx="47" cy="60" rx="5" ry="4.5" fill="#8f1f2b"/>`],
+  snake: ['Snake', `<path d="M20 90C14 70 34 74 38 58" fill="none" stroke="var(--snake)" stroke-width="22" stroke-linecap="round"/><ellipse cx="47" cy="46" rx="33" ry="27" fill="var(--snake)"/><ellipse cx="47" cy="59" rx="22" ry="11" fill="var(--belly)"/><g class="lids"><circle cx="35" cy="40" r="9" fill="#fff"/><circle cx="60" cy="40" r="9" fill="#fff"/><circle cx="37" cy="41" r="4" fill="#10273b"/><circle cx="62" cy="41" r="4" fill="#10273b"/></g><path d="M44 40h7M26 38l-8-3M69 38l8-3" stroke="#10273b" stroke-width="2.5"/><circle cx="35" cy="40" r="10.5" fill="none" stroke="#10273b" stroke-width="2.5"/><circle cx="60" cy="40" r="10.5" fill="none" stroke="#10273b" stroke-width="2.5"/><path d="M37 58q10 6 20 0" fill="none" stroke="#10273b" stroke-width="2.5" stroke-linecap="round"/><ellipse class="mouth" cx="47" cy="60" rx="9" ry="6" fill="#8f1f2b"/><path d="M47 5L83 17 47 29 11 17Z" fill="#10273b" stroke="#fff" stroke-width="1.5"/><path d="M76 19v14" stroke="#c93338" stroke-width="3" stroke-linecap="round"/>`]
+};
+const who = () => FACES[opt.face] ? opt.face : 'ana', face = () => `<svg class="prof" viewBox="0 0 90 90" aria-hidden="true">${FACES[who()][1]}</svg>`;
 
 const synth = window.speechSynthesis, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, $ = q => document.querySelector(q);
-let opt = { voice: '', rate: '1' }; try { opt = { ...opt, ...JSON.parse(localStorage.getItem('py2ds-voice')) } } catch {}
+let opt = { voice: '', rate: '1', face: 'ana' }; try { opt = { ...opt, ...JSON.parse(localStorage.getItem('py2ds-voice')) } } catch {}
 const keep = () => { try { localStorage.setItem('py2ds-voice', JSON.stringify(opt)) } catch {} };
 let offline = false; // set when an online voice fails, so a voice stored on the PC takes over
 const human = v => /natural/i.test(v.name) ? 0 : /google/i.test(v.name) ? 1 : 2, accent = v => (v.name.match(/\(([^()]+)\)$/)?.[1] || '').replace('United States', 'US').replace('United Kingdom', 'UK').replace(' SAR', '');
@@ -111,20 +121,82 @@ const pick = () => { const V = voices(); return V.find(v => v.voiceURI === opt.v
 let token = 0, utter = null, timer = null, clock = null;
 function hush() { token++; clearTimeout(timer); clearTimeout(clock); synth?.cancel(); document.body.classList.remove('talking') }
 // Speak one sentence. A watchdog moves on if the browser never reports the end; without a voice, the subtitle stays for reading time.
-function speak(text, then) {
+// told(share) reports how far the sentence is, from 0 to 1. Some voices do not report words, so then it is estimated from the time.
+function speak(text, then, told) {
   const my = token, t = speakable(text), rate = +opt.rate, ms = Math.max(1500, t.length * 75 / rate), v = pick();
   let over = false; const end = () => { if (over || my !== token) return; over = true; clearTimeout(clock); document.body.classList.remove('talking'); then() };
-  if (!synth || !v) { clock = setTimeout(end, ms); return }
+  let heard = false; const count = () => { const t0 = performance.now(); told?.(0); const beat = setInterval(() => { if (over || heard || my !== token) return clearInterval(beat); told?.(Math.min(1, (performance.now() - t0) / (t.length * 65 / rate))) }, 120) };
+  if (!synth || !v) { count(); clock = setTimeout(end, ms); return }
   utter = new SpeechSynthesisUtterance(t); utter.voice = v; utter.lang = v.lang; utter.rate = rate; utter.pitch = 1.05;
-  utter.onstart = () => { if (my === token) document.body.classList.add('talking') };
-  utter.onend = end; utter.onerror = e => { if (over || my !== token) return; if (!v.localService && !offline && !/interrupted|cancel|not-allowed/.test(e.error) && synth.getVoices().some(x => x.localService && /^en/i.test(x.lang))) { over = true; clearTimeout(clock); offline = true; fill(); return speak(text, then) } if (!/interrupted|cancel/.test(e.error)) { clearTimeout(clock); clock = setTimeout(end, ms) } };
+  utter.onstart = () => { if (my !== token) return; document.body.classList.add('talking'); count() };
+  utter.onboundary = e => { if (my !== token || e.name === 'sentence') return; heard = true; told?.(e.charIndex / t.length) };
+  utter.onend = end; utter.onerror = e => { if (over || my !== token) return; if (!v.localService && !offline && !/interrupted|cancel|not-allowed/.test(e.error) && synth.getVoices().some(x => x.localService && /^en/i.test(x.lang))) { over = true; clearTimeout(clock); offline = true; fill(); return speak(text, then, told) } if (!/interrupted|cancel/.test(e.error)) { clearTimeout(clock); clock = setTimeout(end, ms) } };
   clock = setTimeout(end, ms * 2.2 + 5000);
   synth.speak(utter);
 }
 
+/* ---------- the pointing hand ---------- */
+// It shows which code line, picture or word the teacher is talking about. aim() gives the place of the fingertip in the window.
+const hand = document.createElement('div'); hand.id = 'hand'; hand.setAttribute('aria-hidden', 'true');
+hand.innerHTML = '<svg viewBox="0 0 58 74"><rect x="16" y="56" width="30" height="16" rx="4" fill="#1f8a8c" stroke="#10273b" stroke-width="2.5"/><path d="M17 33V7a5.500 5.500 0 0 1 11 0v17c1-4 9-4 9.500 1 1.500-3 8-2 8.500 2 2.500-2 7 0 7 4v11c0 10-6 16-15 16h-6c-7 0-11-3-14-9L6 38c-2-5 4-9 8-5Z" fill="#fff" stroke="#10273b" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 24v10M37.500 26v8M46 28v7" stroke="#10273b" stroke-width="2" stroke-linecap="round"/></svg>';
+document.body.append(hand);
+let aim = null, tip = null, frame = 0, then0 = 0;
+function point(f) { aim = f; if (!f) { hand.classList.remove('on'); tip = null } else if (!frame) { then0 = performance.now(); frame = requestAnimationFrame(follow) } }
+function follow(now) {
+  if (!aim) { frame = 0; return } frame = requestAnimationFrame(follow);
+  const p = aim(), floor = innerHeight - bar.offsetHeight, on = !!p && p.x >= 0 && p.x <= innerWidth && p.y > 0 && p.y < floor - 8; hand.classList.toggle('on', on);
+  if (!on) { tip = null; then0 = now; return }
+  const goal = { x: p.x + scrollX, y: p.y + scrollY, a: p.left ? -90 : -14 }, k = calm || !tip ? 1 : 1 - Math.exp((then0 - now) / 130); then0 = now;
+  tip = tip ? { x: tip.x + (goal.x - tip.x) * k, y: tip.y + (goal.y - tip.y) * k, a: tip.a + (goal.a - tip.a) * k } : goal;
+  hand.style.transform = `translate(${tip.x - scrollX}px,${tip.y - scrollY}px) rotate(${tip.a}deg)`;
+}
+const under = el => () => { const r = el.getBoundingClientRect(); return el.isConnected && r.width ? { x: r.left + r.width / 2, y: r.bottom - Math.min(8, r.height / 4) } : null };
+// The end of a code line, but never outside the code box, which can scroll sideways.
+const lineEnd = el => () => { const g = document.createRange(); g.selectNodeContents(el); const r = g.getBoundingClientRect(), b = el.closest('pre').getBoundingClientRect(); return el.isConnected ? { x: Math.max(b.left + 40, Math.min(r.right + 6, b.right - 56)), y: r.top + r.height / 2, left: true } : null };
+// Follows the words of a sentence that is written on the page. Gives null when the sentence is not there.
+function words(el, s) {
+  if (!el) return null; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), parts = []; let all = '';
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest('button,select')) { parts.push([all.length, w.currentNode]); all += w.currentNode.data }
+  const from = [s, s.replace(/[.?!]$/, '')].map(x => x ? all.indexOf(x) : -1).find(x => x >= 0); if (from === undefined) return null;
+  return share => () => {
+    let i = Math.min(from + s.length - 2, from + Math.floor(share * s.length)); while (i > from && /\s/.test(all[i])) i--;
+    const [start, node] = parts.findLast(([k]) => k <= i) || parts[0]; let a = Math.min(i - start, node.length - 1), b = a; if (!node.isConnected || a < 0) return null;
+    while (a > 0 && /\S/.test(node.data[a - 1])) a--; while (b < node.length && /\S/.test(node.data[b])) b++;
+    const g = document.createRange(); g.setStart(node, a); g.setEnd(node, b); const r = g.getClientRects()[0]; return r ? { x: r.left + r.width / 2, y: r.bottom - 2 } : null;
+  };
+}
+// Where the hand goes during one sentence about the animation: the code line first, then each picture when its name is said.
+function places(s, first) {
+  const out = [], put = (at, spot) => out.push({ at, spot }), code = [...document.querySelectorAll('.code .ln.on')], low = s.toLowerCase();
+  const said = t => { t = t.trim().toLowerCase(); if (t.length < 2 && !/\d/.test(t)) return -1; const m = new RegExp('(?<![\\w.])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w])').exec(low); return m ? m.index / s.length : -1 };
+  if (first || /\bline\b/i.test(s)) code.forEach((e, k) => put(k * .4 / code.length, lineEnd(e)));
+  const N = [...document.querySelectorAll('.stage .nd:not(.gone):not(.zone)')], hot = N.some(e => e.matches('.hot,.good,.bad') && !e.matches('.lab')),
+    named = N.filter(e => !hot || !e.matches('.lab')).map(e => [e, said(e.textContent)]).filter(x => x[1] >= 0); // a small label only counts when nothing is highlighted
+  named.forEach(([e, i]) => put(Math.max(i, first && code.length ? .3 : 0), under(e)));
+  if (!named.length) { const H = N.filter(e => e.matches('.hot,.good,.bad') && !e.matches('.lab')).slice(0, 4), from = first && code.length ? .4 : 0; H.forEach((e, k) => put(from + k * (.95 - from) / H.length, under(e))) }
+  const o = document.querySelector('#out'), pr = low.search(/\bprint|\bscreen\b|\boutput\b/); if (o?.textContent.trim() && pr >= 0) put(Math.max(.6, pr / s.length), () => { const r = o.getBoundingClientRect(); return { x: r.left + Math.min(70, r.width / 2), y: Math.min(r.top + 34, r.bottom - 4) } });
+  if (!out.length && code.length) put(0, lineEnd(code[0]));
+  return out.sort((a, b) => a.at - b.at).filter((x, i, L) => !i || x.at - L[i - 1].at > .02 || x.at !== L[i - 1].at);
+}
+// Gives the function that moves the hand while the sentence is spoken.
+function guide(s, el, first) {
+  if (!el) return point(null), null;
+  if (el.matches('.player')) { const L = places(s, first); if (!L.length) return null; let now = -1; return share => { const k = Math.max(0, L.findLastIndex(x => x.at <= share)); if (k !== now) { now = k; point(L[k].spot) } } }
+  if (el.matches('#ed')) { const L = [{ at: 0, spot: () => { const r = el.getBoundingClientRect(); return { x: r.left + 60, y: r.top + 34 } } }]; document.querySelectorAll('#run,#hint').forEach(b => { const i = s.indexOf(b.textContent); if (i >= 0) L.push({ at: i / s.length, spot: under(b) }) }); return share => point(L.findLast(x => x.at <= share).spot) }
+  const w = words(el, s); if (!w) { const g = el.matches('h1') ? el : el.querySelector('h2,h3,p') || el; return () => point(() => { const r = g.getBoundingClientRect(); return { x: r.left + Math.min(90, r.width / 2), y: r.bottom - 4 } }) }
+  if (!first) { const p = w(0)(), room = innerHeight - bar.offsetHeight; if (p && (p.y > room - 40 || p.y < 30)) scrollBy({ top: p.y - room / 2, behavior: calm ? 'auto' : 'smooth' }) }
+  return share => point(w(calm ? 0 : share));
+}
+// Without the voice: the hand also shows the step after a click on Play, Next or Back.
+let touched = false, idle = null;
+addEventListener('course:step', () => {
+  if (running || !touched) return; const p = $('.player'), s = $('#say').textContent, go = guide(s, p, true), t0 = performance.now(), ms = Math.min(3600, +$('#speed').value * .85), my = ++idle; if (!go) return; go(0);
+  const beat = setInterval(() => { const x = (performance.now() - t0) / ms; if (my !== idle || running || !p.isConnected) return clearInterval(beat); if (x <= 1) go(x); if (x > 3) { clearInterval(beat); point(null) } }, 100);
+});
+
 let plan = [], at = 0, line = 0, running = false, sound = false, lit = null;
 const bar = document.createElement('section'); bar.id = 'teacher'; bar.hidden = true; bar.setAttribute('aria-label', 'Teacher');
-bar.innerHTML = `${face}<div><p id="sub"></p><div class="row"><button class="main" id="tpause">Pause</button><button id="tback">Back</button><button id="tskip">Skip</button><button id="tstop">Stop</button><span id="tpos"></span></div></div>`;
+bar.innerHTML = `${face()}<div><p id="sub"></p><div class="row"><button class="main" id="tpause">Pause</button><button id="tback">Back</button><button id="tskip">Skip</button><button id="tstop">Stop</button><span id="tpos"></span></div></div>`;
 document.body.append(bar);
 
 function light(el, block = 'center') {
@@ -141,17 +213,17 @@ function show() { $('#tpause').textContent = running ? 'Pause' : 'Continue'; $('
 function play() {
   hush(); const p = plan[at]; if (!p) return finish(); running = true; show();
   if (line === 0) { p.act?.(); light(p.el?.(), p.block) }
-  const S = sentences(p.text), my = token;
+  const S = sentences(p.text), my = token, told = guide(S[line], p.el?.(), line === 0); told?.(0);
   $('#sub').textContent = S[line];
   speak(S[line], () => {
     if (++line < S.length) return play();
     if (p.think) { $('#sub').textContent = S.at(-1) + ' Think about it...'; bar.classList.add('think') }
     timer = setTimeout(() => { if (my !== token) return; bar.classList.remove('think'); line = 0; at++; at < plan.length ? play() : finish() }, p.think ? 4500 : 450);
-  });
+  }, told);
 }
 const pause = () => { hush(); bar.classList.remove('think'); running = false; line = Math.min(line, sentences(plan[at]?.text || '').length - 1); show() };
 const jump = d => { bar.classList.remove('think'); at = Math.max(0, at + d); line = 0; at < plan.length ? play() : finish() };
-function close() { hush(); bar.classList.remove('think'); running = false; light(null); bar.hidden = true; document.body.classList.remove('taught') }
+function close() { hush(); bar.classList.remove('think'); running = false; light(null); point(null); bar.hidden = true; document.body.classList.remove('taught') }
 function finish() { close(); $('#teach')?.replaceChildren('Teach me again') }
 function start(p) { close(); if (!p.length) return; plan = p; at = line = 0; sound = true; bar.hidden = false; document.body.classList.add('taught'); play() }
 
@@ -171,10 +243,11 @@ function lessonPlan(i) {
 }
 
 function mount() {
-  close(); sound = false; const iv = !!$('#interview'), k = course.page, box = document.createElement('div'); box.className = 'teachbox';
-  box.innerHTML = `${iv ? '' : face}<div><div class="row">${iv ? '' : `<button class="main" id="teach">${course.talk ? course.talk.label || 'Teach me this step' : k ? 'Teach me this lesson' : 'Meet your teacher'}</button>`}<span class="pair"><label for="tv">Voice</label><select id="tv"></select></span><span class="pair"><label for="tr">Pace</label><select id="tr"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></span></div><p id="tnote"></p></div>`;
+  close(); sound = touched = false; const iv = !!$('#interview'), k = course.page, box = document.createElement('div'); box.className = 'teachbox';
+  box.innerHTML = `${iv ? '' : face()}<div><div class="row">${iv ? '' : `<button class="main" id="teach">${course.talk ? course.talk.label || 'Teach me this step' : k ? 'Teach me this lesson' : 'Meet your teacher'}</button>`}<span class="pair"><label for="tv">Voice</label><select id="tv"></select></span><span class="pair"><label for="tr">Pace</label><select id="tr"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></span><span class="pair"><label for="ta">Teacher</label><select id="ta">${Object.entries(FACES).map(([id, [name]]) => `<option value="${id}">${name}</option>`).join('')}</select></span></div><p id="tnote"></p></div>`;
   $('.top')?.append(box) ?? 0; if (!k && !iv) { const c = $('.hero>div>div'); c.append(box) }
   if (!iv) $('#teach').onclick = () => start(course.talk ? course.talk() : k ? lessonPlan(k - 1) : [{ text: HOME, el: () => $('h1') }]);
+  $('#ta').value = who(); $('#ta').onchange = e => { opt.face = e.target.value; keep(); document.querySelectorAll('.prof').forEach(x => x.outerHTML = face()) };
   $('#tr').value = opt.rate; $('#tr').onchange = e => { opt.rate = e.target.value; keep(); if (running) play() };
   $('#tv').onchange = e => { opt.voice = e.target.value; keep(); if (running) play(); else { hush(); speak('Hello, I will be your teacher.', () => {}) } };
   fill();
@@ -184,23 +257,25 @@ function mount() {
 function fill() {
   const s = $('#tv'); if (!s) return; const V = voices(), cur = pick();
   s.replaceChildren(...V.map(v => new Option(label(v), v.voiceURI, false, v === cur)));
-  s.disabled = !V.length; $('#tnote').textContent = V.length ? (offline ? 'The online voice could not be reached, so a voice from your computer is reading. Reload the page to try again.' : '') : 'This browser has no English voice, so the teacher will use subtitles only.';
+  s.disabled = !V.length; $('#tnote').textContent = V.length ? (offline ? 'The online voice could not be reached, so a voice from your computer is reading. Reload the page to try again.' : V.some(v => /natural/i.test(v.name)) ? '' : 'Your browser has only a few voices. For many more, with Filipino voices too, open this page in Microsoft Edge on a computer.') : 'This browser has no English voice, so the teacher will use subtitles only.';
 }
 function addListen(box) {
   if (box.querySelector('.listen')) return; const p = box.firstElementChild; if (!p) return;
   const b = document.createElement('button'); b.className = 'listen'; b.textContent = 'Listen';
   b.onclick = () => { if (running) pause(); hush(); sound = true;
     const o = [...box.querySelectorAll('.opt')].map(x => x.textContent), code = box.querySelector('.snip');
-    read([p.textContent.replace(/^\d+\. /, '')].concat(o.length && !code ? o.map((x, i) => `${i ? '' : 'The choices are: '}${x}.`) : [])) };
+    const O = [...box.querySelectorAll('.opt')], q = p.textContent.replace(/^\d+\. /, '');
+    read([q].concat(o.length && !code ? o.map((x, i) => `${i ? '' : 'The choices are: '}${x}.`) : []), [words(p, q), ...O.map(x => () => under(x))]) };
   p.after(b);
 }
-const read = list => { const [a, ...r] = list; if (a) speak(a, () => read(r)) };
+// show[i], if given, tells where the hand points while list[i] is read.
+const read = (list, show = []) => { const [a, ...r] = list, f = show[0], told = f ? x => point(f(x)) : null; if (told) told(0); else point(null); if (a) speak(a, () => read(r, show.slice(1)), told) };
 
 $('#tpause').onclick = () => running ? pause() : play();
 $('#tback').onclick = () => jump(-1); $('#tskip').onclick = () => jump(1);
 $('#tstop').onclick = () => { close(); sound = false; $('#teach')?.focus() };
 // Using the animation buttons by hand pauses the teacher, so the two never fight over the step.
-document.addEventListener('click', e => { if (running && e.target.closest('#play,#next,#back')) pause() }, true);
+document.addEventListener('click', e => { if (!e.target.closest('#play,#next,#back')) return; touched = true; if (running) pause() }, true);
 // Read feedback aloud once the learner has used the voice on this page.
 let last = '';
 new MutationObserver(ms => {
@@ -211,6 +286,6 @@ new MutationObserver(ms => {
 }).observe($('#app'), { childList: true, subtree: true });
 synth?.addEventListener?.('voiceschanged', fill);
 addEventListener('course:page', mount); addEventListener('pagehide', hush);
-window.teacher = { face, hush, local: () => !!pick()?.localService, tell: t => { hush(); read(sentences(t)) }, lessonPlan, speakable, sentences, TEACH, HOME };
+window.teacher = { get face() { return face() }, hush, local: () => !!pick()?.localService, tell: t => { hush(); read(sentences(t)) }, lessonPlan, speakable, sentences, TEACH, HOME };
 mount();
 }

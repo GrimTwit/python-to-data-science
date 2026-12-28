@@ -86,6 +86,7 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 #sol{margin-top:14px}#learn{margin-top:32px}#learn ul{padding-left:1.3em;margin:.4em 0}#learn a{display:inline-block;padding:5px 0}@media(min-width:861px){.three:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}#project{margin-top:48px}#project details{margin-top:14px}summary{font-weight:600;padding:10px 0;cursor:pointer}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
 .k{color:var(--kw)}.s{color:var(--st)}.d{color:var(--nu)}.c{color:var(--cm)}
 .teachbox{display:flex;gap:14px;align-items:center;margin-top:20px!important}.teachbox p{margin:6px 0 0;font-size:15px}.teachbox p:empty{display:none}.teachbox select{max-width:260px}
+#hand{position:fixed;left:-17px;top:-2px;width:44px;z-index:8;pointer-events:none;opacity:0;transform-origin:17px 2px;transition:opacity .25s;filter:drop-shadow(0 3px 4px #0007)}#hand.on{opacity:1}#hand svg{display:block;width:100%}
 .prof{width:84px;height:84px;flex:none}.mouth{opacity:0;transform-origin:47px 60px}.talking .mouth{opacity:1;animation:talk .28s infinite alternate}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .prof .lids{transform-origin:47px 40px;animation:blink 5s infinite}@keyframes blink{0%,96%,100%{transform:none}98%{transform:scaleY(.1)}}
 #teacher{position:fixed;inset:auto 0 0;z-index:9;background:var(--card);border-top:3px solid var(--snake);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom));display:flex;gap:16px;align-items:center;justify-content:center}
@@ -107,14 +108,14 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 <body>
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
-<script src="lessons.js?v=5"></script>
-<script src="lessons-more.js?v=5"></script>
-<script src="lessons-data.js?v=5"></script>
-<script src="projects.js?v=5"></script>
-<script src="tutorials.js?v=5"></script>
-<script src="questions.js?v=5"></script>
-<script src="interview.js?v=5"></script>
-<script src="next.js?v=5"></script>
+<script src="lessons.js?v=6"></script>
+<script src="lessons-more.js?v=6"></script>
+<script src="lessons-data.js?v=6"></script>
+<script src="projects.js?v=6"></script>
+<script src="tutorials.js?v=6"></script>
+<script src="questions.js?v=6"></script>
+<script src="interview.js?v=6"></script>
+<script src="next.js?v=6"></script>
 <script>
 {
 // On a slow connection a file can fail to load. Stop here then, before saved progress is touched.
@@ -213,6 +214,7 @@ function player(l){
   paths.forEach((p,k)=>{if(!ls.has(k))p.style.opacity=0});
   $('#say').textContent=st.say;$('#out').textContent=st.out||(l.noRun?'(opens a window, prints nothing)':' ');$('#count').textContent=`Step ${i+1} of ${l.steps.length}`;
   $('#back').disabled=i===0;$('#next').disabled=i===l.steps.length-1;
+  dispatchEvent(new Event('course:step')); // the pointing hand follows
  }
  const halt=()=>{clearTimeout(timer);timer=null;go.textContent=i===l.steps.length-1?'Play again':'Play'};
  const tick=()=>{timer=setTimeout(()=>{if(i<l.steps.length-1){i++;draw()}if(i<l.steps.length-1)tick();else halt()},+$('#speed').value)};
@@ -408,7 +410,7 @@ function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnec
 addEventListener('hashchange',route);route(true);
 }
 </script>
-<script src="narrator.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="narrator.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
