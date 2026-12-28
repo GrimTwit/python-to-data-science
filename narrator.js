@@ -50,6 +50,14 @@ const TEACH = [
 
 /* Turn code symbols into words that a voice can say. The subtitles keep the original text. */
 const SAY = {
+  'For each category, largest first, it prints a line such as Food: 200.00 (80%).': 'For each category, largest first, it prints a line with the name, the total, and its share in percent.',
+  'pop(0) takes the first card out of the deck.': 'pop with a zero takes the first card out of the deck.',
+  'Add the route /news/ followed by a whole number.': 'Add a route with the word news, followed by a whole number.',
+  'Write a function find_photos(folder) that returns a sorted list of the files that end in .jpg, .jpeg or .png, in small or capital letters.': 'Write a function find photos that receives a folder. It returns a sorted list of all the photo files, with endings in small or capital letters.',
+  'Split them into X_train, X_test, y_train and y_test with test_size=0.25 and random_state=1.': 'Split them into a training part and a test part. The exact names and settings are on the screen.',
+  'Write a function months_needed(goal, monthly, start=0) that returns the number of months. start is the money you already have.': 'Write a function months needed that receives the goal, the monthly amount, and the money you already have. It returns the number of months.',
+  'Write a function change(stock, item, amount).': 'Write a function change that receives the stock, an item, and an amount.',
+  'Write a function report(stock, limit=10) that saves report.xlsx with two sheets, named Stock and To order.': 'Write a function report that receives the stock and a limit. It saves an Excel file with two sheets, named Stock and To order.',
   'Make them the same first, with b["id"] = b["id"].astype(int).': 'Make them the same first, by turning the text ids into numbers with as type.',
   'You can also use dt.year, dt.day and dt.day_name().': 'You can also use D T dot year, D T dot day, and D T dot day name.',
   'To make text in the form you want, use dt.strftime.': 'To make text in the form you want, use D T dot S T R F time.',

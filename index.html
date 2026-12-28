@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python to data science</title>
-<meta name="description" content="Learn Python step by step in your browser, with 21 lessons, six projects, animations and a talking teacher.">
+<meta name="description" content="Learn Python step by step in your browser, with 21 lessons, fourteen projects, animations and a talking teacher.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grimtwit.github.io/python-to-data-science/">
 <meta property="og:title" content="Learn Python, from first line to data science">
-<meta property="og:description" content="Learn Python step by step in your browser, with 21 lessons, six projects, animations and a talking teacher.">
+<meta property="og:description" content="Learn Python step by step in your browser, with 21 lessons, fourteen projects, animations and a talking teacher.">
 <meta property="og:image" content="https://grimtwit.github.io/python-to-data-science/preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -93,7 +93,7 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 .taught{padding-bottom:190px}.lit{outline:4px solid var(--snake);outline-offset:10px;border-radius:10px}
 .ivtop{display:flex;gap:14px;align-items:center}.ivtop p{font-size:19px;font-weight:600;margin:0}#interview{max-width:760px}#interview .card{background:var(--card);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-top:18px;overflow-wrap:anywhere}#interview input{max-width:420px;display:block;margin-bottom:12px}#interview h2:focus{outline:0}#interview .opt[aria-pressed=true]{border-color:var(--blue)}#interview .cap{margin:0 0 6px}
 .path{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.path li{margin:0}.path a{display:inline-block;padding:8px 0}.goal{border-left:4px solid var(--snake);padding-left:14px;overflow-wrap:anywhere}.goal p{margin:.2em 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}.pc{background:var(--panel);border-radius:16px;padding:20px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}.pc:hover{border-color:var(--blue)}.pc p{margin:0;font-size:16px}.pc .st8{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}.pc{background:var(--panel);border-radius:16px;padding:20px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}.pc:hover{border-color:var(--blue)}.pc.idea:hover{border-color:transparent}.pc.idea{gap:10px}.pc.idea .go{margin-top:auto;padding-top:8px}.pc.idea ul{margin:0;padding-left:1.2em}.pc.idea li a{display:inline-block;padding:6px 0}.pc p{margin:0;font-size:16px}.pc .st8{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue)}
 .steps{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}.steps li{margin:0}.steps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.steps .shut{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px dashed var(--ink);font-weight:600;font-size:15px;opacity:.75}.locked{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--soft)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.steps a[aria-current]{background:var(--ink);color:var(--hero)}
 .listen{min-height:44px;padding:8px 14px;border-color:var(--rule);font-size:15px}
 @media(max-width:560px){#teacher .prof{display:none}#sub{font-size:17px}#teacher button{padding:8px 12px}.teachbox{align-items:flex-start}.teachbox .prof{width:60px;height:60px}}
@@ -107,16 +107,18 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 <body>
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
-<script src="lessons.js?v=3"></script>
-<script src="lessons-more.js?v=3"></script>
-<script src="lessons-data.js?v=3"></script>
-<script src="projects.js?v=3"></script>
-<script src="questions.js?v=3"></script>
-<script src="interview.js?v=3"></script>
+<script src="lessons.js?v=5"></script>
+<script src="lessons-more.js?v=5"></script>
+<script src="lessons-data.js?v=5"></script>
+<script src="projects.js?v=5"></script>
+<script src="tutorials.js?v=5"></script>
+<script src="questions.js?v=5"></script>
+<script src="interview.js?v=5"></script>
+<script src="next.js?v=5"></script>
 <script>
 {
 // On a slow connection a file can fail to load. Stop here then, before saved progress is touched.
-if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==21||typeof PROJECTS==='undefined'||PROJECTS.length!==6||typeof course_quiz==='undefined'||course_quiz.GEN.length!==21||typeof course_interview==='undefined'){
+if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==21||typeof PROJECTS==='undefined'||PROJECTS.length!==14||typeof course_quiz==='undefined'||course_quiz.GEN.length!==21||typeof course_interview==='undefined'||typeof course_next==='undefined'){
  document.getElementById('app').innerHTML='<section class="band"><h1>The course did not load completely</h1><p>Your progress is safe. Check your internet connection, then try again.</p><p><button class="main" onclick="location.reload()">Try again</button></p></section>';
  throw new Error('Some course files did not load')}
 const ALL=[...LESSONS,FINAL],app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
@@ -157,12 +159,12 @@ let stopPlay=()=>{},mapRO=null;
 function home(){
  const me=course_interview.plan(),todo=me?me.path.find(n=>!isDone(n-1)):0,next=nextUp(),fresh=!me&&!Object.keys(P).length,done=ALL.filter((_,i)=>isDone(i)).length;
  app.innerHTML=`<section class="band hero"><div><div><h1 tabindex="-1">Learn Python, from first line to data science</h1>
- <p>Twenty-one lessons and six projects. Watch the code run step by step, answer questions, then build your own programs.</p>
+ <p>Twenty-one lessons and fourteen projects. Watch the code run step by step, answer questions, then build your own programs.</p>
  ${me?`<div class="goal"><p><b>${me.name?'Welcome, '+esc(me.name)+'.':'Welcome.'}</b> Your goal: ${esc(me.goal)}.</p>${me.dream?`<p>Your dream project: ${esc(me.dream)}</p>`:''}<p>${todo?`${me.path.filter(n=>isDone(n-1)).length} of ${me.path.length} on your path finished.`:'You finished your path. The other lessons are waiting.'} <a href="#/start">See my plan</a></p></div>`:''}
  <div class="row" style="margin-top:20px">${fresh?'<a class="btn main" href="#/start">Start with a short interview</a>':''}<a class="btn ${fresh?'':'main'}" href="#/${(next<0?0:next)+1}">${done||P[0]||next>0?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):fresh?'Go straight to lesson 1':'Start lesson 1'}</a>${me||fresh?'':'<a class="btn" href="#/start">Take the short interview</a>'}</div>
  <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p>${ALL.some((_,i)=>quizDone(i)&&!taskDone(i))?'<p><b>Some lessons are half finished.</b> Their quiz is done, but the coding challenge is not. Open each one and press Run and check to get its tick.</p>':''}</div>
  <svg id="map" role="group" aria-label="Course map"></svg></div></section>
- <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.map(projectCard).join('')}</div></section>
+ <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.filter(p=>!p.idea).map(projectCard).join('')}</div><h3 style="margin-top:36px">More projects</h3><p>Eight more programs with step-by-step tutorials, and what to learn after the course.</p><p><a class="btn" href="#/next">What you can build next</a></p></section>
  <section class="band panel"><div class="two"><div><h2>How to study each lesson</h2><ol>
  <li><b>Watch.</b> Press Play, or use Next to go one step at a time. The highlighted line is the one Python is running.</li>
  <li><b>Predict.</b> Before you press Next, say what you think will happen.</li>
@@ -356,7 +358,7 @@ function onward(li){
  const box=$('#onward');if(!box)return;const way=course_interview.plan()?.path||[],seq=order(),up=nextUp(),pathDone=way.at(-1)===li+1&&way.every(k=>isDone(k-1)),nx=li===ALL.length-1||pathDone||up<0?0:seq[seq.indexOf(li+1)+1]||up+1,to=nx&&isOpen(nx-1)?nx:up+1,mine=PROJECTS.filter(p=>p.after===li+1);
  box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to ${nx?'open '+esc(ALL[nx-1].name):'finish this part'}</span>`:nx?`<a class="btn main" href="#/${to}">Next: ${esc(ALL[to-1].name)}</a>`:`<a class="btn main" href="#/">${pathDone&&li<ALL.length-1?'Path finished. ':''}Course map</a>`;
  $('#todo').innerHTML=`<b>To finish this ${li===ALL.length-1?'part':'lesson'}:</b> ${quizDone(li)?'✓ quiz done':'answer the quiz'}, ${taskDone(li)?'✓ challenge done':'pass the coding challenge'}.`;
- $('#ready').innerHTML=mine.length?`<div style="margin-top:48px"><h2>${isDone(li)?'You are ready for a project':'Projects that open after this lesson'}</h2><div class="cards">${mine.map(projectCard).join('')}</div></div>`:'';
+ $('#ready').innerHTML=mine.length?`<div style="margin-top:48px"><h2>${isDone(li)?'You are ready for a project':'Projects that open after this lesson'}</h2><div class="cards">${mine.map(projectCard).join('')}</div></div>`:li===ALL.length-1?`<div style="margin-top:48px"><h2>After the final test</h2><p>Build more programs with step-by-step tutorials, and see what to learn next.</p><p><a class="btn ${isDone(li)?'main':''}" href="#/next">What you can build next</a></p></div>`:'';
 }
 // Shown when someone opens a lesson or project that is still locked.
 function locked(name,need){
@@ -382,6 +384,8 @@ function lesson(li){
 const stepsDone=p=>(P.projects?.[p.id]||[]).length;
 const firstStep=p=>p.steps.findIndex((_,i)=>!(P.projects?.[p.id]||[]).includes(i+1)); // -1 when the project is finished
 const projectOpen=p=>isDone(p.after-1)||stepsDone(p)>0;
+// The state of a tutorial, for the page "What you can build next".
+function tutorial(id){const p=PROJECTS.find(x=>x.id===id),d=stepsDone(p),k=firstStep(p),open=projectOpen(p);return {open,href:`#/project/${id}/${k<0?1:k+1}`,text:!open?`Opens after lesson ${p.after}, ${ALL[p.after-1].name}`:d===p.steps.length?'Finished ✓ Open again':d?`Continue: ${d} of ${p.steps.length} steps done`:`Start the tutorial: ${p.steps.length} steps`}}
 function projectCard(p){const d=stepsDone(p),k=firstStep(p);return `<a class="pc" href="#/project/${p.id}/${k<0?1:k+1}"><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p><p class="st8">${d===p.steps.length?'Finished ✓':d?`Continue: ${d} of ${p.steps.length} steps done`:projectOpen(p)?`Start: ${p.steps.length} steps`:LOCK+`Opens after lesson ${p.after}`}</p></a>`}
 function project(p,k){
  const st=p.steps[k],end=k===p.steps.length-1,has=i=>(P.projects?.[p.id]||[]).includes(i+1),url=i=>`#/project/${p.id}/${i+1}`;
@@ -390,7 +394,7 @@ function project(p,k){
  ${k?'':`<section class="band panel"><h2>See the idea first</h2>${playerBox(p.demo)}</section>`}
  <section class="band"><div id="pstep"><h2>Step ${k+1}: ${esc(st.t)}</h2><p>${esc(st.text)}</p>${st.code?`<p class="cap">Example</p>${snip(st.code)}`:''}</div><p id="pdo" style="margin-top:20px"><b>Your task.</b> ${esc(st.do)}</p>${k?'<p class="cap">Your code from the last step is still here. Keep adding to it. Start over gives you a correct version of the steps before this one.</p>':''}${EDITOR}
  <div id="passed" role="status"></div>${end?projectBox({...p.pc,h:'The full program for your computer'}):''}
- <div class="row" style="margin-top:40px;justify-content:space-between">${k?`<a class="btn" href="${url(k-1)}">Back: ${esc(p.steps[k-1].t)}</a>`:'<span></span>'}${end?'<a class="btn" href="#/">Course map</a>':has(k)?`<a class="btn" href="${url(k+1)}">Next: ${esc(p.steps[k+1].t)}</a>`:`<span class="locked" id="pnext">${LOCK}Pass this step to open the next one</span>`}</div></section>`;
+ <div class="row" style="margin-top:40px;justify-content:space-between">${k?`<a class="btn" href="${url(k-1)}">Back: ${esc(p.steps[k-1].t)}</a>`:'<span></span>'}${end?(p.idea?'<a class="btn" href="#/next">More projects</a>':'<a class="btn" href="#/">Course map</a>'):has(k)?`<a class="btn" href="${url(k+1)}">Next: ${esc(p.steps[k+1].t)}</a>`:`<span class="locked" id="pnext">${LOCK}Pass this step to open the next one</span>`}</div></section>`;
  if(!k)player(p.demo);
  workshop({task:{start:k?p.steps[k-1].sol:p.start,hint:st.hint,sol:st.sol,check:st.check}},'p-'+p.id,()=>{
   const a=((P.projects??={})[p.id]??=[]);if(!a.includes(k+1)){a.push(k+1);save()}$('#pnext')?.remove();
@@ -400,11 +404,11 @@ function project(p,k){
   if(!k){L.push({text:p.open,el:()=>$('h1')});p.demo.steps.forEach((x,i)=>L.push({text:x.say,el:box,block:'start',act:()=>course.player.go(i)}))}
   L.push({text:`Step ${k+1}. ${st.t}. ${st.text}`,el:()=>$('#pstep')},{text:'Your task. '+st.do,el:()=>$('#pdo')},{text:'Write it in the code box, then press Run and check. If you get stuck, press Hint.',el:()=>$('#ed')});return L};
 }
-function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=ALL.length?(isOpen(k-1)?lesson(k-1):locked(ALL[k-1].name)):iv?course_interview.page(app,ALL.map(l=>l.name)):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=ALL.length||iv?(iv?'Welcome interview':ALL[k-1].name)+' - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
+function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start',after=location.hash==='#/next';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=ALL.length?(isOpen(k-1)?lesson(k-1):locked(ALL[k-1].name)):iv?course_interview.page(app,ALL.map(l=>l.name)):after?(course_next.page(app,ALL.map(l=>l.name),tutorial),course.talk=course_next.talk):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=ALL.length||iv?(iv?'Welcome interview':ALL[k-1].name)+' - Python to data science':after?'What you can build next - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);route(true);
 }
 </script>
-<script src="narrator.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="narrator.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
