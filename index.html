@@ -92,14 +92,16 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
 <script src="lessons.js"></script>
+<script src="questions.js"></script>
 <script>
 {
 const ALL=[...LESSONS,FINAL],app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='py2ds-progress';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-// P[lesson][question] = 1 right first time, 2 right later, 3 answer shown
+// P[lesson] = {done: quiz finished, best: most right on the first try, of: quiz length}. Numbered keys come from the first version.
+let quiz=[],marks=[]; // the quiz on this page; a mark is 1 right first time, 2 right later, 3 answer shown
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
-const answered=i=>ALL[i].qs.filter((q,k)=>P[i]?.[k]).length,isDone=i=>answered(i)===ALL[i].qs.length;
+const isDone=i=>!!P[i]&&(!!P[i].done||ALL[i].qs.every((q,k)=>P[i][k]));
 const hl=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
  .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
  .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
@@ -179,8 +181,8 @@ function question(q,li,k,box){
  let tries=0;const id=`q${li}_${k}`;
  box.innerHTML=`<p>${k+1}. ${esc(q.q)}</p>${q.code?snip(q.code):''}<div class="body"></div><p class="fb" role="status"></p>`;
  const body=$('.body',box),fb=$('.fb',box);
- const finish=(ok,extra='')=>{const v=ok?(tries===1?1:2):3;(P[li]??={});if(!P[li][k]||P[li][k]>v)P[li][k]=v;save();fb.className='fb '+(ok?'yes':'');fb.textContent=(ok?'Correct. ':'')+extra+q.why;
-  body.querySelectorAll('button,input,textarea').forEach(e=>e.disabled=true);const b=document.createElement('button');b.textContent='Try this question again';b.style.marginTop='12px';b.onclick=()=>{question(q,li,k,box);$('button,input,textarea',box)?.focus()};body.append(b);tally(li)};
+ const finish=(ok,extra='')=>{const v=ok?(tries===1?1:2):3;const isNew=!marks[k];marks[k]||=v;if(isNew&&quiz.every((_,n)=>marks[n])){const f=marks.filter(m=>m===1).length,o=P[li]??={};o.done=1;if(!(o.best>f)){o.best=f;o.of=quiz.length}save()}fb.className='fb '+(ok?'yes':'');fb.textContent=(ok?'Correct. ':'')+extra+q.why;
+  body.querySelectorAll('button,input,textarea').forEach(e=>e.disabled=true);const b=document.createElement('button');b.textContent=q.make?'Try it with new values':'Try this question again';b.style.marginTop='12px';b.onclick=()=>{if(q.make)q=quiz[k]=Object.assign(q.make(),{make:q.make});question(q,li,k,box);$('button,input,textarea',box)?.focus()};body.append(b);tally(li)};
  const wrong=msg=>{fb.className='fb no';fb.textContent=msg;const s=$('.show',body);if(s&&tries>1)s.hidden=false};
  const reveal=(ans)=>`<div class="row"><button class="main check">Check</button><button class="show" hidden>Show the answer</button></div>`;
  if(q.t==='mc'){
@@ -204,9 +206,10 @@ function question(q,li,k,box){
   $('.show',body).onclick=()=>{f.value=multi?q.a:q.a[0];finish(false)};
  }
 }
+function newQuiz(li){quiz=course_quiz(li);marks=[];$('#qs').replaceChildren(...quiz.map((q,k)=>{const b=document.createElement('div');b.className='q';question(q,li,k,b);return b}));tally(li)}
 function tally(li){
- const l=ALL[li],p=P[li]||{},a=answered(li),first=l.qs.filter((q,k)=>p[k]===1).length;
- $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):' This lesson is finished.'):''}</p>`;
+ const l={qs:quiz},a=quiz.filter((_,k)=>marks[k]).length,first=marks.filter(m=>m===1).length,best=P[li]?.best;
+ $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):' This lesson is finished. Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;
 }
 
 /* ---------- real Python in a background worker (Pyodide) ---------- */
@@ -288,12 +291,11 @@ function lesson(li){
  <div><div class="stage" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="main" id="play" style="min-width:120px">Play</button><button id="back">Back</button><button id="next">Next</button><label for="speed">Speed</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select><span id="count"></span></div></div></div></section>
  <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
  <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div></section>`:''}
- <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><div id="tally"></div><div id="qs"></div></section>
+ <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><p>The questions, their order and many of the numbers change every time.</p><div id="tally"></div><div id="qs"></div><div class="row" style="margin-top:18px"><button class="main" id="newquiz">New random quiz</button></div></section>
  <section class="band"><h2>${last?'Project':'Write it yourself'}</h2><p>${esc(l.task.q)}</p><div class="two" style="margin-top:18px"><div><label for="ed">Your code</label><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="edh"></textarea><p class="cap" id="edh">Ctrl + Enter runs the code. To leave the box with Tab, press Esc first.</p><div class="row" style="margin-top:12px"><button class="main" id="run">Run and check</button><button id="stop" hidden>Stop</button><button id="hint">Hint</button><button id="answer">Solution</button><button id="again">Start over</button></div></div><div><div id="res"><p class="cap">Screen</p><div class="screen">Your output will appear here.</div></div><div id="sol"></div></div></div>
  <div class="row" style="margin-top:40px;justify-content:space-between">${li?`<a class="btn" href="#/${li}">Back: ${esc(ALL[li-1].name)}</a>`:'<span></span>'}${last?'<a class="btn main" href="#/">Course map</a>':`<a class="btn main" href="#/${li+2}">Next: ${esc(ALL[li+1].name)}</a>`}</div></section>`;
  if(l.steps)player(l);
- l.qs.forEach((q,k)=>{const b=document.createElement('div');b.className='q';$('#qs').append(b);question(q,li,k,b)});
- tally(li);workshop(l,li);
+ newQuiz(li);$('#newquiz').onclick=()=>{newQuiz(li);$('#tally').scrollIntoView({block:'center'});const f=$('#qs button');f?.focus({preventScroll:true})};workshop(l,li);
 }
 function route(first){stopPlay();course.player=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);k>=1&&k<=ALL.length?lesson(k-1):home();document.title=k>=1&&k<=ALL.length?ALL[k-1].name+' - Python to data science':'Python to data science';course.page=k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);route(true);

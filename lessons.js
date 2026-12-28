@@ -461,7 +461,7 @@ const LESSONS = [];
 /* ---------- FINAL TEST ---------- */
 const FINAL = {
   name: 'Final test', title: 'Final test and project', stage: 'Finish',
-  intro: 'Ten questions from the whole course, then one small data project from start to finish. If a question is difficult, go back to its lesson and watch the animation again.',
+  intro: 'Ten random questions from the whole course, then one small data project from start to finish. If a question is difficult, go back to its lesson and watch the animation again.',
   qs: [
     { t: 'out', q: 'Variables. What does this print?', code: 'a = 3\nb = a + 2\na = 10\nprint(a, b)', a: '10 5', why: 'b was calculated when a was still 3. Changing a later does not recalculate b.' },
     { t: 'mc', q: 'Strings. What does this print?', code: 'w = "science"\nprint(w[-3:])', o: ['sci', 'nce', 'enc', 'ce'], a: 1, run: 1, why: 'Start at the third character from the end and go to the end.' },
