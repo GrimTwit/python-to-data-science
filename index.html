@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python to data science</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd43b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1822);--ink:light-dark(#10273b,#eaf2f8);--soft:light-dark(#4a5e70,#a9bccb);
+--hero:light-dark(#ffd43b,#123a59);--blue:light-dark(#235f92,#7fbcec);--onblue:light-dark(#fff,#0b1c2a);
+--snake:light-dark(#2b6ca3,#ffd43b);--belly:light-dark(#4b8dc4,#ffe382);--stop:light-dark(#fff,#0c1822);--stopdone:light-dark(#ffd43b,#2b6ca3);
+--hot:#ffd43b;--onhot:#10273b;--bad:light-dark(#c93338,#ff9094);--onbad:light-dark(#fff,#2b0a0c);
+--panel:light-dark(#eef4f9,#13242f);--card:light-dark(#fff,#1b303f);--rule:light-dark(#b9c9d6,#36505f);
+--kw:light-dark(#9a2f7a,#f3a3dc);--st:light-dark(#1f6b46,#9fdcb8);--nu:light-dark(#a34a00,#ffc08a);--cm:light-dark(#5d7080,#93a7b5);
+--mono:"JetBrains Mono",Consolas,monospace;--disp:"Baloo 2","Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}h1:focus{outline:0}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px;line-height:1.2}
+p{margin:.6em 0;max-width:68ch}a{color:var(--blue)}
+code,pre,textarea,.mono{font-family:var(--mono)}
+pre{margin:0;overflow-x:auto;font-size:15px;line-height:1.7}
+button,.btn{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{background:var(--hero)}.hero>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:center}
+#map{display:block;width:100%}#map a{cursor:pointer}#map a:focus-visible{outline:0}#map a:focus-visible circle{stroke:var(--ink);stroke-width:5}
+#map text{font:600 14px Figtree,"Segoe UI",sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+ol{padding-left:1.3em}li{margin:.5em 0}
+.top{background:var(--hero);padding-block:20px clamp(24px,3vw,40px)}.top nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px;font-weight:600}.top nav a{color:var(--ink);padding:8px 0}
+.panel{background:var(--panel)}
+.player{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:18px}
+.code{background:var(--card);border-radius:16px;padding:14px 0;align-self:start}
+.ln{display:block;padding:1px 16px;width:max-content;min-width:100%;transition:background .3s,color .3s}
+.ln i{display:inline-block;width:1.8em;font-style:normal;color:var(--cm)}
+.ln.on,.ln.on *{background:var(--hot);color:var(--onhot)}
+.stage{position:relative;aspect-ratio:16/10;background:var(--card);border-radius:16px;overflow:hidden;container-type:inline-size}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage path{fill:none;stroke:var(--soft);stroke-width:2.5;vector-effect:non-scaling-stroke;transition:d .7s ease,opacity .4s}
+.stage path.hotline{stroke:var(--blue);stroke-width:5}.stage path.dash{stroke:var(--ink);stroke-width:3;stroke-dasharray:9 6}.stage path.gap{stroke:var(--bad);stroke-dasharray:5 4}.stage path.thin{stroke:var(--rule)}
+.nd{position:absolute;transform:translate(-50%,-50%);transition:left .7s ease,top .7s ease,height .7s ease,width .7s ease,opacity .45s,background .4s,color .4s;font:600 clamp(13px,3.1cqw,20px)/1.2 var(--mono);white-space:nowrap;text-align:center;padding:.5em .6em;border-radius:.5em;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule);z-index:2}
+.nd.lab{background:none;box-shadow:none;padding:0;color:var(--soft);font-family:Figtree,"Segoe UI",sans-serif}
+.nd.zone{background:none;box-shadow:none;border:2px dashed var(--rule);border-radius:14px;padding-top:.4em;z-index:0;color:var(--soft);font-family:Figtree,"Segoe UI",sans-serif}
+.nd.hot{background:var(--hot);color:var(--onhot);box-shadow:none;z-index:3}.nd.good{background:var(--blue);color:var(--onblue);box-shadow:none}.nd.bad{background:var(--bad);color:var(--onbad);box-shadow:none}.nd.dim{opacity:.35!important}
+.nd.bar{transform:translate(-50%,-100%);padding:0;border-radius:6px 6px 0 0;box-shadow:none;background:var(--rule)}.nd.bar.bad{background:var(--bad)}.nd.bar.hot{background:var(--hot)}
+.nd.dot{width:16px;height:16px;padding:0;border-radius:50%;background:var(--ink);box-shadow:none}.nd.dot.hot{background:var(--hot);width:22px;height:22px;box-shadow:0 0 0 3px var(--ink)}
+.nd.gone{opacity:0!important}
+.say{font-size:19px;line-height:1.45;font-weight:600;min-height:4.4em;margin:16px 0 8px;max-width:none}
+.screen{background:#10273b;color:#fff;border-radius:12px;padding:10px 16px;min-height:52px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--mono);margin-top:10px}
+.cap{font-size:14px;font-weight:600;color:var(--soft);margin:14px 0 0}
+.snip{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:10px}
+.err{border:2px solid var(--bad);border-radius:16px;padding:18px 20px;margin-top:32px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}.err p{margin:.3em 0}
+.q{background:var(--card);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-top:18px}.q>p:first-child{font-weight:700;font-size:18px;margin-top:0}
+.q .snip{margin:12px 0}
+.opt{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-top:8px;border:2px solid var(--rule);font-weight:400;overflow-wrap:anywhere}.opt.mono{font-family:var(--mono);font-size:15px}
+.opt.yes{background:var(--blue);color:var(--onblue);border-color:var(--blue);opacity:1}.opt.no{border-color:var(--bad);color:var(--bad);opacity:1}
+input,textarea,select{font:16px/1.6 var(--mono);width:100%;border:2px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink)}
+.q input,.ans{max-width:420px;display:block;margin-bottom:12px}textarea{resize:vertical;display:block}#ed{min-height:230px;tab-size:4;white-space:pre;overflow-x:auto}
+.fb{margin:12px 0 0;font-weight:600}.fb.no{color:var(--bad)}.fb.yes{color:var(--blue)}
+.tile{font:400 15px/1.4 var(--mono);justify-content:flex-start;white-space:pre-wrap;text-align:left;border-color:var(--rule)}
+.slot{min-height:64px;border:2px dashed var(--rule);border-radius:12px;padding:8px;margin:10px 0;display:grid;gap:6px;justify-items:stretch;color:var(--soft)}
+.bar0{height:12px;border-radius:9px;background:var(--rule);overflow:hidden;max-width:420px;margin-top:14px}.bar0 b{display:block;height:100%;background:var(--blue)}
+label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-family:inherit}
+#sol{margin-top:14px}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
+.k{color:var(--kw)}.s{color:var(--st)}.d{color:var(--nu)}.c{color:var(--cm)}
+.teachbox{display:flex;gap:14px;align-items:center;margin-top:20px!important}.teachbox p{margin:6px 0 0;font-size:15px}.teachbox p:empty{display:none}.teachbox select{max-width:260px}
+.prof{width:84px;height:84px;flex:none}.mouth{opacity:0;transform-origin:47px 60px}.talking .mouth{opacity:1;animation:talk .28s infinite alternate}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.prof .lids{transform-origin:47px 40px;animation:blink 5s infinite}@keyframes blink{0%,96%,100%{transform:none}98%{transform:scaleY(.1)}}
+#teacher{position:fixed;inset:auto 0 0;z-index:9;background:var(--card);border-top:3px solid var(--snake);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom));display:flex;gap:16px;align-items:center;justify-content:center}
+#teacher>div{flex:1;max-width:900px}#sub{font-size:19px;font-weight:600;line-height:1.4;margin:0 0 10px;min-height:2.8em;max-width:none}#teacher.think #sub{color:var(--blue)}
+.taught{padding-bottom:190px}.lit{outline:4px solid var(--snake);outline-offset:10px;border-radius:10px}
+.listen{min-height:44px;padding:8px 14px;border-color:var(--rule);font-size:15px}
+@media(max-width:560px){#teacher .prof{display:none}#sub{font-size:17px}#teacher button{padding:8px 12px}.teachbox{align-items:flex-start}.teachbox .prof{width:60px;height:60px}}
+@media(max-width:860px){.hero>div,.two,.three,.player,.err{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.player{gap:10px}.player>div{display:contents}.stage{order:1}.player .cap,.player .screen{order:2;margin-top:0}.say,.player .row{order:3}.taught .say{display:none}}
+@media(max-width:860px){.taught .stage{aspect-ratio:auto!important;height:clamp(250px,38vh,420px)}}
+@media(max-width:560px){.stage{aspect-ratio:1/1}pre{font-size:14px}.nd{padding:.5em .4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>This course needs JavaScript to run.</noscript>
+<script src="lessons.js"></script>
+<script>
+{
+const ALL=[...LESSONS,FINAL],app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const KEY='py2ds-progress';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+// P[lesson][question] = 1 right first time, 2 right later, 3 answer shown
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+const answered=i=>ALL[i].qs.filter((q,k)=>P[i]?.[k]).length,isDone=i=>answered(i)===ALL[i].qs.length;
+const hl=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
+ .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
+ .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
+const snip=c=>`<pre class="snip" tabindex="0">${hl(c)}</pre>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let stopPlay=()=>{},mapRO=null;
+
+/* ---------- home ---------- */
+function home(){
+ const next=ALL.findIndex((_,i)=>!isDone(i)),done=ALL.filter((_,i)=>isDone(i)).length;
+ app.innerHTML=`<section class="band hero"><div><div><h1 tabindex="-1">Learn Python, from first line to data science</h1>
+ <p>Fourteen lessons. In each one you watch the code run step by step, answer questions, then write your own program.</p>
+ <div class="row" style="margin-top:20px"><a class="btn main" href="#/${(next<0?0:next)+1}">${done||P[0]?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):'Start lesson 1'}</a></div>
+ <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p></div>
+ <svg id="map" role="group" aria-label="Course map"></svg></div></section>
+ <section class="band"><div class="two"><div><h2>How to study each lesson</h2><ol>
+ <li><b>Watch.</b> Press Play, or use Next to go one step at a time. The highlighted line is the one Python is running.</li>
+ <li><b>Predict.</b> Before you press Next, say what you think will happen.</li>
+ <li><b>Answer.</b> Do the questions. A wrong answer costs nothing, and you can try again.</li>
+ <li><b>Write.</b> Finish the coding challenge without looking at the solution.</li></ol>
+ <p>One lesson a day is a good pace. Come back to old questions after a few days.</p></div>
+ <div><h2>Run Python on your computer</h2><p>You can do the whole course on this page. The code box needs an internet connection the first time you press Run. To write your own programs on Windows:</p><ol>
+ <li>Open the Start menu, type <code>PowerShell</code> and open it.</li>
+ <li>Type <code>python --version</code>. If you see a version number, Python is installed. If not, get it from <a href="https://www.python.org/downloads/">python.org</a>.</li>
+ <li>For the data science lessons, type <code>python -m pip install numpy pandas matplotlib scikit-learn</code></li>
+ <li>Save your code in a file such as <code>hello.py</code>, then run <code>python hello.py</code> from the same folder.</li></ol></div></div>
+ ${Object.keys(P).length?'<p style="margin-top:28px"><button id="reset">Clear my progress</button></p>':''}</section>`;
+ const svg=$('#map');mapRO?.disconnect();mapRO=new ResizeObserver(()=>drawMap(svg,next));mapRO.observe(svg);
+ $('#reset')?.addEventListener('click',()=>{if(confirm('Clear all your saved answers? This cannot be undone.')){P={};save();home()}});
+}
+function drawMap(svg,next){
+ const w=svg.clientWidth;if(!w)return;const cols=w<520?3:5,rows=ALL.length/cols,rh=cols===3?112:132,pad=72,st=(w-2*pad)/(cols-1),y=r=>40+r*rh,h=y(rows-1)+66;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';
+ let d=`M ${pad-46} ${y(0)+16} Q ${pad-34} ${y(0)} ${pad} ${y(0)}`;
+ for(let r=0;r<rows;r++){const R=r%2===0,x=R?w-pad:pad,b=R?56:-56;d+=` L ${x} ${y(r)}`;if(r<rows-1)d+=` C ${x+b} ${y(r)} ${x+b} ${y(r+1)} ${x} ${y(r+1)}`}
+ const hx=w-pad+34,hy=y(rows-1);d+=` L ${hx-6} ${hy}`;
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--snake)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--belly)" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" transform="translate(0 14)"/>
+ <path d="M ${hx+24} ${hy+4} l 9 0 l 5 -4 M ${hx+33} ${hy+4} l 5 4" fill="none" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/><ellipse cx="${hx+4}" cy="${hy}" rx="27" ry="27" fill="var(--snake)"/><circle cx="${hx+12}" cy="${hy-13}" r="7" fill="#fff"/><circle cx="${hx+14}" cy="${hy-13}" r="3.5" fill="#10273b"/>`+
+ ALL.map((l,i)=>{const r=Math.floor(i/cols),c=i%cols,R=r%2===0,x=pad+(R?c:cols-1-c)*st,yy=y(r),end=c===cols-1&&r<rows-1,done=isDone(i),words=l.name.length>12?l.name.split(/ (?=\S+$)/):[l.name];
+ return `<a href="#/${i+1}" aria-label="${i+1}. ${esc(l.name)}${done?', finished':''}"><rect x="${x-34}" y="${yy-24}" width="68" height="84" fill="transparent"/><circle cx="${x}" cy="${yy}" r="17" fill="${done?'var(--stopdone)':'var(--stop)'}" stroke="${i===next?'var(--bad)':'none'}" stroke-width="5"/><text x="${x}" y="${yy+5}" text-anchor="middle" style="font-weight:700">${done?'✓':i+1}</text>${words.map((t,k)=>`<text x="${end?(R?x-4:x+4):x}" y="${yy+42+k*16}" text-anchor="${end?(R?'end':'start'):'middle'}">${esc(t)}</text>`).join('')}</a>`}).join('');
+}
+
+/* ---------- animation player ---------- */
+function player(l){
+ let i=0,timer=null;const stage=$('.stage'),svg=$('svg',stage),nodes=new Map,paths=new Map,go=$('#play'),lines=[...document.querySelectorAll('.code .ln')];
+ function draw(){
+  const st=l.steps[i];
+  lines.forEach((e,k)=>e.classList.toggle('on',st.at.includes(k+1)));
+  const seen=new Set;
+  for(const o of st.nodes){seen.add(o.id);let e=nodes.get(o.id);
+   if(!e){e=document.createElement('div');e.className='nd gone';nodes.set(o.id,e);stage.append(e)}
+   const wasGone=e.classList.contains('gone');
+   if(wasGone){e.style.transition='none'}
+   e.textContent=o.t;Object.assign(e.style,{left:o.x+'%',top:o.y+'%',width:o.w?o.w+'%':'',height:o.h?o.h+'%':''});
+   if(wasGone){e.className='nd gone '+o.c;e.offsetWidth;e.style.transition=''}
+   e.className='nd '+o.c}
+  nodes.forEach((e,k)=>{if(!seen.has(k))e.classList.add('gone')});
+  const ls=new Set;
+  for(const [id,x1,y1,x2,y2,c=''] of st.lines){ls.add(id);let p=paths.get(id);const D=`M ${x1} ${y1} L ${x2} ${y2}`;if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');paths.set(id,p);svg.append(p)}
+   p.setAttribute('d',D);p.style.d=`path("${D}")`;p.setAttribute('class',c);p.style.opacity=1}
+  paths.forEach((p,k)=>{if(!ls.has(k))p.style.opacity=0});
+  $('#say').textContent=st.say;$('#out').textContent=st.out||' ';$('#count').textContent=`Step ${i+1} of ${l.steps.length}`;
+  $('#back').disabled=i===0;$('#next').disabled=i===l.steps.length-1;
+ }
+ const halt=()=>{clearTimeout(timer);timer=null;go.textContent=i===l.steps.length-1?'Play again':'Play'};
+ const tick=()=>{timer=setTimeout(()=>{if(i<l.steps.length-1){i++;draw()}if(i<l.steps.length-1)tick();else halt()},+$('#speed').value)};
+ const step=d=>{i=Math.max(0,Math.min(l.steps.length-1,i+d));halt();draw()};
+ go.onclick=()=>{if(timer)return halt();if(i===l.steps.length-1)i=0;else if(i===0)i=1;draw();go.textContent='Pause';tick()};
+ $('#next').onclick=()=>step(1);$('#back').onclick=()=>step(-1);
+ stopPlay=()=>clearTimeout(timer);course.player={go:k=>{i=k;halt();draw()}};draw();
+}
+
+/* ---------- questions ---------- */
+const norm=t=>t.trim().split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean).join('\n');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function question(q,li,k,box){
+ let tries=0;const id=`q${li}_${k}`;
+ box.innerHTML=`<p>${k+1}. ${esc(q.q)}</p>${q.code?snip(q.code):''}<div class="body"></div><p class="fb" role="status"></p>`;
+ const body=$('.body',box),fb=$('.fb',box);
+ const finish=(ok,extra='')=>{const v=ok?(tries===1?1:2):3;(P[li]??={});if(!P[li][k]||P[li][k]>v)P[li][k]=v;save();fb.className='fb '+(ok?'yes':'');fb.textContent=(ok?'Correct. ':'')+extra+q.why;
+  body.querySelectorAll('button,input,textarea').forEach(e=>e.disabled=true);const b=document.createElement('button');b.textContent='Try this question again';b.style.marginTop='12px';b.onclick=()=>{question(q,li,k,box);$('button,input,textarea',box)?.focus()};body.append(b);tally(li)};
+ const wrong=msg=>{fb.className='fb no';fb.textContent=msg;const s=$('.show',body);if(s&&tries>1)s.hidden=false};
+ const reveal=(ans)=>`<div class="row"><button class="main check">Check</button><button class="show" hidden>Show the answer</button></div>`;
+ if(q.t==='mc'){
+  const codey=q.o.some(o=>/[\[\]()="]/.test(o));
+  body.innerHTML=mix(q.o.map((o,i)=>i)).map(i=>`<button class="opt ${codey||q.code?'mono':''}" data-i="${i}">${esc(q.o[i])}</button>`).join('');
+  body.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;tries++;if(+b.dataset.i===q.a){b.classList.add('yes');finish(true)}else{b.classList.add('no');b.disabled=true;wrong('Not quite. Read the code again, one line at a time, and pick another answer.'.replace(q.code?'':'Read the code again, one line at a time, and','Think about it again and'))}};
+ }else if(q.t==='order'){
+  const L=mix(q.lines.map((_,i)=>i));if(L.every((v,i)=>v===i))L.reverse();let pick=[];
+  body.innerHTML=`<p class="cap">Your program. Click a line to take it out.</p><div class="slot"></div><p class="cap">Lines to use. Click them in the right order.</p><div class="slot bank"></div>`+reveal();
+  const [a,b]=body.querySelectorAll('.slot'),t=i=>`<button class="tile" data-i="${i}">${esc(q.lines[i])}</button>`;
+  const show=()=>{a.innerHTML=pick.map(t).join('')||'Empty';b.innerHTML=L.filter(i=>!pick.includes(i)).map(t).join('')||'All lines used'};show();
+  a.onclick=e=>{const x=e.target.closest('.tile');if(x){pick=pick.filter(i=>i!==+x.dataset.i);show()}};
+  b.onclick=e=>{const x=e.target.closest('.tile');if(x){pick.push(+x.dataset.i);show();($('.tile',b)||$('.check',body)).focus()}};
+  $('.check',body).onclick=()=>{if(pick.length<L.length)return wrong('Use every line first.');tries++;const bad=pick.findIndex((v,i)=>v!==i);bad<0?finish(true):wrong(`Not yet. The first ${bad===0?'line is':bad===1?'line is right, but line 2 is':bad+' lines are right, but line '+(bad+1)+' is'} in the wrong place.`)};
+  $('.show',body).onclick=()=>{pick=q.lines.map((_,i)=>i);show();finish(false)};
+ }else{
+  const multi=q.t==='out',ok=v=>multi?[q.a,...(q.alt||[])].some(a=>norm(a)===norm(v)):q.a.includes(v.trim());
+  body.innerHTML=`<label for="${id}">${multi?'Your answer':'What goes in the blank?'}</label>${multi?`<textarea class="ans" id="${id}" rows="3" spellcheck="false"></textarea>`:`<input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false">`}`+reveal();
+  const f=$('#'+id,body),chk=()=>{if(!f.value.trim())return wrong('Type an answer first.');tries++;ok(f.value)?finish(true):wrong(multi&&norm(f.value).toLowerCase()===norm(q.a).toLowerCase()?'Very close. Check your capital letters.':'Not quite. Follow the code line by line and try again.')};
+  $('.check',body).onclick=chk;f.onkeydown=e=>{if(e.key==='Enter'&&!multi)chk()};
+  $('.show',body).onclick=()=>{f.value=multi?q.a:q.a[0];finish(false)};
+ }
+}
+function tally(li){
+ const l=ALL[li],p=P[li]||{},a=answered(li),first=l.qs.filter((q,k)=>p[k]===1).length;
+ $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):' This lesson is finished.'):''}</p>`;
+}
+
+/* ---------- real Python in a background worker (Pyodide) ---------- */
+const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const RUNNER=`
+import sys, io, json, contextlib, base64, os, builtins
+os.environ["MPLBACKEND"]="AGG"
+def _no_input(*a): raise RuntimeError("input() does not work in this box. Try it in Python on your computer, or set the value directly.")
+builtins.input=_no_input
+def run_user(code, check):
+    ns={"__name__":"__main__"}; buf=io.StringIO(); r={"err":None,"line":None,"imgs":[],"ok":None,"msg":""}
+    if "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+        try:
+            exec(compile(code,"<your code>","exec"),ns)
+        except BaseException as e:
+            r["err"]=type(e).__name__+": "+(e.msg if isinstance(e,SyntaxError) else str(e))
+            if isinstance(e,SyntaxError): r["line"]=e.lineno
+            else:
+                t=e.__traceback__
+                while t:
+                    if t.tb_frame.f_code.co_filename=="<your code>": r["line"]=t.tb_lineno
+                    t=t.tb_next
+    out=buf.getvalue()
+    if check and not r["err"]:
+        try:
+            exec(check,{"ns":ns,"out":out,"src":code}); r["ok"]=True
+        except AssertionError as e: r["ok"]=False; r["msg"]=str(e)
+        except Exception as e: r["ok"]=False; r["msg"]="The check could not finish: "+type(e).__name__+": "+str(e)
+    if "matplotlib.pyplot" in sys.modules:
+        plt=sys.modules["matplotlib.pyplot"]
+        for f in plt.get_fignums():
+            b=io.BytesIO(); plt.figure(f).savefig(b,format="png",dpi=110,bbox_inches="tight"); r["imgs"].append(base64.b64encode(b.getvalue()).decode())
+        plt.close("all")
+    r["out"]=out[:20000]+("\\n(output cut)" if len(out)>20000 else "")
+    return json.dumps(r)
+`;
+let worker=null,pending=new Map,seq=0,ready=false;
+function boot(){
+ const src=`let py;const up=(async()=>{importScripts(${JSON.stringify(BASE+'pyodide.js')});py=await loadPyodide({indexURL:${JSON.stringify(BASE)}});py.runPython(${JSON.stringify(RUNNER)});})();
+ onmessage=async e=>{const {id,code,check}=e.data;try{await up;postMessage({id,state:'packages'});try{await py.loadPackagesFromImports(code+"\\n"+check)}catch(x){if(!/SyntaxError/.test(x))throw x}postMessage({id,state:'running'});const f=py.globals.get('run_user');const r=JSON.parse(f(code,check));f.destroy();postMessage({id,r})}catch(x){postMessage({id,fail:String(x.message||x)})}}`;
+ worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+ worker.onmessage=e=>{const p=pending.get(e.data.id);if(!p)return;if(e.data.state){if(e.data.state==='running')ready=true;return p.state?.(e.data.state)}pending.delete(e.data.id);p.done(e.data)};
+ worker.onerror=e=>{pending.forEach(p=>p.done({fail:e.message||'The Python worker stopped.'}));pending.clear();kill()};
+}
+function kill(){worker?.terminate();worker=null;ready=false;pending.forEach(p=>p.done({stopped:true}));pending.clear()}
+function runPy(code,check='',state){if(!worker)boot();const id=++seq;return new Promise(done=>{pending.set(id,{done,state});worker.postMessage({id,code,check})})}
+window.course={LESSONS,FINAL,runPy,stopPy:kill};
+
+function workshop(l,li){
+ const t=l.task,ed=$('#ed'),res=$('#res'),run=$('#run'),stop=$('#stop');const K='py2ds-code-'+li;
+ try{ed.value=localStorage.getItem(K)??t.start}catch{ed.value=t.start}
+ ed.oninput=()=>{try{localStorage.setItem(K,ed.value)}catch{}};
+ let esced=false;
+ ed.onkeydown=e=>{if(e.key==='Escape'){esced=true;return}
+  if(e.key==='Tab'&&!e.shiftKey&&!esced){e.preventDefault();ed.setRangeText('    ',ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}
+  else if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();if(!run.disabled)run.click()}
+  else if(e.key==='Enter'){const a=ed.value.slice(0,ed.selectionStart).split('\n').pop(),ind=a.match(/^ */)[0]+(/:\s*$/.test(a)?'    ':'');if(ind){e.preventDefault();ed.setRangeText('\n'+ind,ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}}
+  esced=false};
+ run.onclick=async()=>{run.disabled=true;stop.hidden=false;
+  res.innerHTML=`<p class="fb" role="status">${ready?'Running...':'Loading Python. The first time takes a while because it has to download.'}</p>`;
+  const d=await runPy(ed.value,t.check,st=>{const p=$('.fb',res);if(p)p.textContent=st==='packages'?'Loading the libraries your code needs...':'Running... If this never ends, you may have an endless loop. Press Stop.'});
+  if(!res.isConnected)return;run.disabled=false;stop.hidden=true;
+  if(d.stopped)return res.innerHTML='<p class="fb no" role="status">Stopped.</p>';
+  if(d.fail)return res.innerHTML=`<p class="fb no" role="status">Python could not start. Check your internet connection and press Run again.</p><p class="cap">${esc(d.fail)}</p>`,kill();
+  const r=d.r;
+  res.innerHTML=`<p class="fb ${r.err||r.ok===false?'no':'yes'}" role="status">${r.err?`Python stopped${r.line?' on line '+r.line:''}. ${esc(r.err)}`:r.ok?'Well done. Your program does what was asked.':'Your code ran, but it is not finished. '+esc(r.msg)}</p><p class="cap">Screen</p><div class="screen">${esc(r.out)||'(nothing printed)'}</div>${r.imgs.map(x=>`<img alt="Chart drawn by your code" src="data:image/png;base64,${x}">`).join('')}`};
+ stop.onclick=kill;
+ $('#again').onclick=()=>{if(ed.value===t.start||confirm('Replace your code with the starting code?')){ed.value=t.start;ed.oninput();res.innerHTML=''}};
+ $('#hint').onclick=()=>{$('#sol').innerHTML=`<p><b>Hint.</b> ${esc(t.hint)}</p>`};
+ $('#answer').onclick=()=>{$('#sol').innerHTML=`<p><b>One possible solution</b></p>${snip(t.sol)}`};
+}
+
+/* ---------- lesson page ---------- */
+function lesson(li){
+ const l=ALL[li],last=li===ALL.length-1;
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>${last?'Finish':`Lesson ${li+1} of ${LESSONS.length}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p></div></header>
+ ${l.steps?`<section class="band panel"><h2>Watch it run</h2><div class="player"><div><pre class="code" tabindex="0" aria-label="Code">${l.code.split('\n').map((x,i)=>`<span class="ln"><i>${i+1}</i>${hl(x)}</span>`).join('')}</pre><p class="cap">Screen</p><div class="screen" id="out"></div></div>
+ <div><div class="stage" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="main" id="play" style="min-width:120px">Play</button><button id="back">Back</button><button id="next">Next</button><label for="speed">Speed</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select><span id="count"></span></div></div></div></section>
+ <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
+ <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div></section>`:''}
+ <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><div id="tally"></div><div id="qs"></div></section>
+ <section class="band"><h2>${last?'Project':'Write it yourself'}</h2><p>${esc(l.task.q)}</p><div class="two" style="margin-top:18px"><div><label for="ed">Your code</label><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="edh"></textarea><p class="cap" id="edh">Ctrl + Enter runs the code. To leave the box with Tab, press Esc first.</p><div class="row" style="margin-top:12px"><button class="main" id="run">Run and check</button><button id="stop" hidden>Stop</button><button id="hint">Hint</button><button id="answer">Solution</button><button id="again">Start over</button></div></div><div><div id="res"><p class="cap">Screen</p><div class="screen">Your output will appear here.</div></div><div id="sol"></div></div></div>
+ <div class="row" style="margin-top:40px;justify-content:space-between">${li?`<a class="btn" href="#/${li}">Back: ${esc(ALL[li-1].name)}</a>`:'<span></span>'}${last?'<a class="btn main" href="#/">Course map</a>':`<a class="btn main" href="#/${li+2}">Next: ${esc(ALL[li+1].name)}</a>`}</div></section>`;
+ if(l.steps)player(l);
+ l.qs.forEach((q,k)=>{const b=document.createElement('div');b.className='q';$('#qs').append(b);question(q,li,k,b)});
+ tally(li);workshop(l,li);
+}
+function route(first){stopPlay();course.player=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);k>=1&&k<=ALL.length?lesson(k-1):home();document.title=k>=1&&k<=ALL.length?ALL[k-1].name+' - Python to data science':'Python to data science';course.page=k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
+addEventListener('hashchange',route);route(true);
+}
+</script>
+<script src="narrator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
