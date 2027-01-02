@@ -1,8 +1,8 @@
-// Lessons 13 and 14: combining tables, and dates. They are placed after Data cleaning (lesson 12).
+// Combining tables, and dates. They are placed after Data cleaning.
 {
 const PD = 'import pandas as pd\n';
 
-/* ---------- 13 COMBINING TABLES ---------- */
+/* ---------- COMBINING TABLES ---------- */
 const Y = i => 22 + i * 12, RY = i => 70 + i * 12;
 const heads = [n('h1', 'id', 10, 9, 'lab'), n('h2', 'name', 29, 9, 'lab'), n('h3', 'id', 66, 9, 'lab'), n('h4', 'score', 87, 9, 'lab')];
 const left = (hot = {}) => [[1, 'Ana'], [2, 'Ben'], [3, 'Carla']].flatMap(([id, t], i) => [n('l' + i, id, 10, Y(i), hot[i] || '', 11), n('n' + i, t, 29, Y(i), hot[i] || '', 21)]);
@@ -41,7 +41,7 @@ const combine = {
     check: 'f=ns.get("full")\nassert f is not None, "Store the merged table in a variable named full."\nassert len(f)==4, "full should have 4 rows, one for each order. It has %d." % len(f)\nassert "price" in f.columns and "qty" in f.columns, "full should have both the price and the qty column."\nassert "total" in f.columns, "Add a column named total to full."\nassert f["total"].sum()==1850, "The totals should add up to 1850, but they add up to %s." % f["total"].sum()\nassert "1850" in out, "Remember to print the sum of total."' }
 };
 
-/* ---------- 14 DATES ---------- */
+/* ---------- DATES ---------- */
 const dX = [24, 52, 80], T = [['2027-01-05', 100], ['2027-01-20', 50], ['2027-02-03', 80]];
 const dh = k => ['day', 'sales', 'month'].slice(0, k).map((t, i) => n('h' + i, t, dX[i], 10, 'lab'));
 const dr = (cs = [], ms = null, txt = false) => T.flatMap(([d, v], i) => [n('d' + i, txt ? `"${d}"` : d, dX[0], 25 + i * 15, cs[i] || '', 38), n('v' + i, v, dX[1], 25 + i * 15, '', 14), ...(ms ? [n('m' + i, [1, 1, 2][i], dX[2], 25 + i * 15, ms[i] || '', 12)] : [])]);

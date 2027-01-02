@@ -573,7 +573,7 @@ assert os.path.exists("tasks.json"), "save should make a file called tasks.json.
 assert json.load(open("tasks.json"))==T, "The file should hold the whole list of tasks."
 assert b()==T, "load should return the saved list. It returned %r." % (b(),)` }
     ],
-    pc: { file: 'todo_app.py', q: 'A to-do list with a small menu. It saves after every change.', after: 'A menu appears in the same window. Your tasks are saved in tasks.json, in the folder where the program is.', ideas: 'Add a due date to each task, or build a window for it with what you learn in lesson 19.', code: R`# A to-do list for the PowerShell window. It uses only what comes with Python.
+    pc: { file: 'todo_app.py', q: 'A to-do list with a small menu. It saves after every change.', after: 'A menu appears in the same window. Your tasks are saved in tasks.json, in the folder where the program is.', ideas: 'Add a due date to each task, or build a window for it with what you learn in the lesson Desktop apps.', code: R`# A to-do list for the PowerShell window. It uses only what comes with Python.
 import json
 from pathlib import Path
 
@@ -676,7 +676,7 @@ plt.title("Student averages (passing mark 75)")
 plt.show()
 `;
   PROJECTS.push({
-    id: 'grades', name: 'Student grade report', after: 15,
+    id: 'grades', name: 'Student grade report', after: 20,
     intro: 'Turn a table of scores into averages, results and a chart that shows who needs help. This is a real data project. All the students are made up.',
     open: 'This project is real data work. We start with plain scores, and we finish with something a teacher can use: who is doing well, who needs help, and which part was the hardest.',
     demo: { code: 'import pandas as pd\ndf = pd.DataFrame({"name": ["Ana", "Ben"],\n                   "quiz": [80, 60],\n                   "exam": [90, 70]})\ndf["average"] = df[["quiz", "exam"]].mean(axis=1)\nprint((df["average"] >= 75).sum())', steps: [
@@ -875,8 +875,8 @@ plt.show()
   const st = [n('g0', '1 is Ana', 87, 21, '', 24), n('g1', '2 is Ben', 87, 32, '', 24)];
   const piv = (h1 = '', h2 = '') => [n('p0', 'Jan', 40, 67, 'lab'), n('p1', 'Feb', 60, 67, 'lab'), n('q0', 'Ana', 18, 78, 'lab'), n('q1', 'Ben', 18, 91, 'lab'), T('w0', '80', 40, 78, h1), T('w1', '90', 60, 78, h1), T('w2', '60', 40, 91, h2), T('w3', '66', 60, 91, h2)];
   PROJECTS.push({
-    id: 'study', name: 'Class data study', after: 15,
-    intro: 'The big project. Take two messy files, clean them, combine them, work with the dates, and finish with a report and a chart. It has six steps and uses lessons 11 to 15. All the students are made up.',
+    id: 'study', name: 'Class data study', after: 20,
+    intro: 'The big project. Take two messy files, clean them, combine them, work with the dates, and finish with a report and a chart. It has six steps and uses what you learned about tables, dates and charts. All the students are made up.',
     open: 'This is the biggest project in the course, and it is what a data analyst really does. You get two untidy files and one question: how is this class doing? We will answer it step by step.',
     demo: { code: 'import pandas as pd\nstudents = pd.DataFrame({"id": [1, 2], "name": ["Ana", "Ben"]})\nscores = pd.DataFrame({"id": [1, 2, 1, 2],\n                       "month": ["Jan", "Jan", "Feb", "Feb"],\n                       "score": [80, 60, 90, 66]})\nfull = scores.merge(students, on="id")\ntable = full.pivot_table(index="name", columns="month", values="score")\nchange = table["Feb"] - table["Jan"]\nprint(change.idxmax())', steps: [
       s([2, 3, 4, 5], 'One table has the scores, with only an id. The other table tells us who each id is.', [...lab, ...left(), ...st]),

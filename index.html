@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python to data science</title>
-<meta name="description" content="Learn Python step by step in your browser, with 21 lessons, fourteen projects, animations and a talking teacher.">
+<meta name="description" content="Learn Python step by step in your browser, with 26 lessons, fourteen projects, animations and a talking teacher.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grimtwit.github.io/python-to-data-science/">
 <meta property="og:title" content="Learn Python, from first line to data science">
-<meta property="og:description" content="Learn Python step by step in your browser, with 21 lessons, fourteen projects, animations and a talking teacher.">
+<meta property="og:description" content="Learn Python step by step in your browser, with 26 lessons, fourteen projects, animations and a talking teacher.">
 <meta property="og:image" content="https://grimtwit.github.io/python-to-data-science/preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -83,7 +83,7 @@ input,textarea,select{font:16px/1.6 var(--mono);width:100%;border:2px solid var(
 .slot{min-height:64px;border:2px dashed var(--rule);border-radius:12px;padding:8px;margin:10px 0;display:grid;gap:6px;justify-items:stretch;color:var(--soft)}
 .bar0{height:12px;border-radius:9px;background:var(--rule);overflow:hidden;max-width:420px;margin-top:14px}.bar0 b{display:block;height:100%;background:var(--blue)}
 label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-family:inherit}
-#sol{margin-top:14px}#learn{margin-top:32px}#learn ul{padding-left:1.3em;margin:.4em 0}#learn a{display:inline-block;padding:5px 0}@media(min-width:861px){.three:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}#project{margin-top:48px}#project details{margin-top:14px}summary{font-weight:600;padding:10px 0;cursor:pointer}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
+#sol{margin-top:14px}.tonly{display:flex;align-items:center;gap:8px;margin:14px 0}.tonly input{width:20px;height:20px;min-height:0;margin:0}.tg{margin-top:32px}.tg ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}.tg li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;border-bottom:1px solid var(--rule)}.tg li[hidden],.tg[hidden]{display:none}.tg li a{padding:9px 0}.intag{font-weight:700}#learn{margin-top:32px}#learn ul{padding-left:1.3em;margin:.4em 0}#learn a{display:inline-block;padding:5px 0}@media(min-width:861px){.three:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}#project{margin-top:48px}#project details{margin-top:14px}summary{font-weight:600;padding:10px 0;cursor:pointer}#res img{max-width:100%;border-radius:12px;margin-top:10px;background:#fff}
 .k{color:var(--kw)}.s{color:var(--st)}.d{color:var(--nu)}.c{color:var(--cm)}
 .teachbox{display:flex;gap:14px;align-items:center;margin-top:20px!important}.teachbox p{margin:6px 0 0;font-size:15px}.teachbox p:empty{display:none}.teachbox select{max-width:260px}
 #hand{position:fixed;left:-17px;top:-2px;width:44px;z-index:8;pointer-events:none;opacity:0;transform-origin:17px 2px;transition:opacity .25s;filter:drop-shadow(0 3px 4px #0007)}#hand.on{opacity:1}#hand svg{display:block;width:100%}
@@ -100,39 +100,54 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 @media(max-width:560px){#teacher .prof{display:none}#sub{font-size:17px}#teacher button{padding:8px 12px}.teachbox{align-items:flex-start}.teachbox .prof{width:60px;height:60px}}
 @media(max-width:860px){.hero>div,.two,.three,.player,.err{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.player{gap:10px}.player>div{display:contents}.stage{order:1}.player .cap,.player .screen{order:2;margin-top:0}.say,.player .row{order:3}.taught .say{display:none}}
-@media(max-width:860px){.taught .stage{aspect-ratio:auto!important;height:clamp(250px,38vh,420px)}}
+@media(max-width:860px){.taught .stage{aspect-ratio:auto!important;height:clamp(250px,38vh,420px)}
+ /* while the teacher talks, a long program scrolls in its own box, so the line that is explained stays on the screen */
+ .taught .code{max-height:max(150px,calc(100vh - clamp(250px,38vh,420px) - 215px));overflow-y:auto}}
 @media(max-width:560px){.stage{aspect-ratio:1/1}pre{font-size:14px}.nd{padding:.5em .4em}}
+/* a phone held sideways: code and picture next to each other, above a flat teacher bar */
+@media(orientation:landscape) and (max-height:480px){#teacher .prof{display:none}#teacher{padding-top:6px;padding-bottom:6px}#sub{font-size:16px;margin:0 0 4px}#teacher button{padding:4px 12px;min-height:36px}
+ .taught .player{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.taught .code{max-height:calc(100vh - 130px);overflow-y:auto}.taught .stage{aspect-ratio:auto!important;height:calc(100vh - 130px)}}
+@media(max-width:340px){.nd{padding:.4em .15em;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
-<script src="lessons.js?v=7"></script>
-<script src="lessons-more.js?v=7"></script>
-<script src="lessons-data.js?v=7"></script>
-<script src="projects.js?v=7"></script>
-<script src="tutorials.js?v=7"></script>
-<script src="questions.js?v=7"></script>
-<script src="interview.js?v=7"></script>
-<script src="next.js?v=7"></script>
+<script src="lessons.js?v=8"></script>
+<script src="lessons-more.js?v=8"></script>
+<script src="lessons-data.js?v=8"></script>
+<script src="lessons-core.js?v=8"></script>
+<script src="extras.js?v=8"></script>
+<script src="extras-more.js?v=8"></script>
+<script src="projects.js?v=8"></script>
+<script src="tutorials.js?v=8"></script>
+<script src="questions.js?v=8"></script>
+<script src="interview.js?v=8"></script>
+<script src="next.js?v=8"></script>
+<script src="topics.js?v=8"></script>
 <script>
 {
 // On a slow connection a file can fail to load. Stop here then, before saved progress is touched.
-if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==21||typeof PROJECTS==='undefined'||PROJECTS.length!==14||typeof course_quiz==='undefined'||course_quiz.GEN.length!==21||typeof course_interview==='undefined'||typeof course_next==='undefined'){
+if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==26||typeof EXTRAS==='undefined'||EXTRAS.length!==14||typeof PROJECTS==='undefined'||PROJECTS.length!==14||typeof course_quiz==='undefined'||course_quiz.GEN.length!==26||course_quiz.GENX?.length!==14||typeof course_interview==='undefined'||typeof course_next==='undefined'||typeof course_topics==='undefined'){
  document.getElementById('app').innerHTML='<section class="band"><h1>The course did not load completely</h1><p>Your progress is safe. Check your internet connection, then try again.</p><p><button class="main" onclick="location.reload()">Try again</button></p></section>';
  throw new Error('Some course files did not load')}
-const ALL=[...LESSONS,FINAL],app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
+// ALL is the main path, with a fixed order. PAGES adds the extra lessons, which are optional and come after the final test.
+const ALL=[...LESSONS,FINAL],PAGES=[...ALL,...EXTRAS],END=ALL.length-1,app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const KEY='py2ds-progress';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{};
+const KEY='py2ds-progress';let P={},grown=false;try{P=JSON.parse(localStorage.getItem(KEY))||{};
  // Lessons were added over time, so saved progress and code must move to the new numbers.
  // Layout 1: 14 lessons and the final test. Layout 2: five lessons added after 14. Layout 3: two lessons added after 12.
+ // Layout 4: four lessons added after 9, and one after Dates.
  const was=localStorage.getItem('py2ds-layout');
- if(was!=='3'){const f=21,oldFinal=was==='2'?19:14,to=i=>i===oldFinal?f:i>=12?i+2:i,Q={},code={};
+ if(was!=='4'){const oldFinal=was==='3'?21:was==='2'?19:14,Q={},code={};
+  const to=i=>{const k=was==='3'?i:i===oldFinal?21:i>=12?i+2:i;return k>=14?k+5:k>=9?k+4:k};
+  // The first version saved one mark per question. Lessons 4 and 8 had four questions then.
+  for(const k of [3,7])if(P[k]&&[0,1,2,3].every(q=>P[k][q]))P[k].done=1;
   for(const [k,v] of Object.entries(P))Q[/^\d+$/.test(k)?to(+k):k]=v;
   for(let i=0;i<=oldFinal;i++){const c=localStorage.getItem('py2ds-code-'+i);if(c!==null){code[to(i)]=c;localStorage.removeItem('py2ds-code-'+i)}}
   for(const [i,c] of Object.entries(code))localStorage.setItem('py2ds-code-'+i,c);
-  P=Q;if(Object.keys(P).length)localStorage.setItem(KEY,JSON.stringify(P));localStorage.setItem('py2ds-layout','3')}}catch{}
+  P=Q;if(Object.keys(P).length)localStorage.setItem(KEY,JSON.stringify(P));localStorage.setItem('py2ds-layout','4');grown=Object.keys(P).some(k=>k!=='projects')}}catch{}
 // P[lesson] = {done: quiz finished, task: coding challenge passed, best: most right on the first try, of: quiz length}. Numbered keys come from the first version.
 let quiz=[],marks=[]; // the quiz on this page; a mark is 1 right first time, 2 right later, 3 answer shown
 // Another tab may have saved more since this page opened, so add its progress before writing.
@@ -142,15 +157,17 @@ function merge(from){for(const [k,o] of Object.entries(from||{})){
 const save=clear=>{try{if(clear!==true)merge(JSON.parse(localStorage.getItem(KEY)));localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 addEventListener('storage',e=>{if(e.key&&e.key!==KEY&&e.key!=='py2ds-about')return;
  if(e.key!=='py2ds-about')try{P=JSON.parse(e.newValue)||{}}catch{P={}}
- if($('#map'))route(true);else if(course.page>0&&$('#tally'))tally(course.page-1)});
-const quizDone=i=>!!P[i]&&(!!P[i].done||ALL[i].qs.every((q,k)=>P[i][k])),taskDone=i=>!!P[i]?.task,isDone=i=>quizDone(i)&&taskDone(i);
+ if($('#map')||$('#extras'))route(true);else if(course.page>0&&$('#tally'))tally(course.page-1)});
+const quizDone=i=>!!P[i]&&(!!P[i].done||PAGES[i].qs.every((q,k)=>P[i][k])),taskDone=i=>!!P[i]?.task,isDone=i=>quizDone(i)&&taskDone(i);
 // Lessons open one at a time: the learner's own path first, then the rest in number order. A lesson with a finished quiz or challenge stays open.
 const order=()=>{const way=course_interview.plan()?.path||[];return [...way,...ALL.map((_,i)=>i+1).filter(k=>!way.includes(k))]};
 const nextUp=()=>(order().find(k=>!isDone(k-1))||0)-1; // -1 when everything is finished
-const isOpen=i=>quizDone(i)||taskDone(i)||i===nextUp();
+const isOpen=i=>quizDone(i)||taskDone(i)||!!P[i]?.open||(PAGES[i].need?isDone(PAGES[i].need-1):i===nextUp());
+// The lesson a learner had reached before the five new ones came stays open.
+if(grown){const k=order().find(k=>![10,11,12,13,19].includes(k)&&!isDone(k-1));if(k){(P[k-1]??={}).open=1;save()}}
 const LOCK='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="flex:none;margin-right:6px"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg>';
 const hl=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
- .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|global|class|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
+ .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|lambda|break|continue|finally|raise|is|match(?= \w+:)|case(?= .+:)|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|global|class|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
  .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
 const snip=c=>`<pre class="snip" tabindex="0">${hl(c)}</pre>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -160,12 +177,12 @@ let stopPlay=()=>{},mapRO=null;
 function home(){
  const me=course_interview.plan(),todo=me?me.path.find(n=>!isDone(n-1)):0,next=nextUp(),fresh=!me&&!Object.keys(P).length,done=ALL.filter((_,i)=>isDone(i)).length;
  app.innerHTML=`<section class="band hero"><div><div><h1 tabindex="-1">Learn Python, from first line to data science</h1>
- <p>Twenty-one lessons and fourteen projects. Watch the code run step by step, answer questions, then build your own programs.</p>
+ <p>Twenty-six lessons and fourteen projects. Watch the code run step by step, answer questions, then build your own programs.</p>
  ${me?`<div class="goal"><p><b>${me.name?'Welcome, '+esc(me.name)+'.':'Welcome.'}</b> Your goal: ${esc(me.goal)}.</p>${me.dream?`<p>Your dream project: ${esc(me.dream)}</p>`:''}<p>${todo?`${me.path.filter(n=>isDone(n-1)).length} of ${me.path.length} on your path finished.`:'You finished your path. The other lessons are waiting.'} <a href="#/start">See my plan</a></p></div>`:''}
  <div class="row" style="margin-top:20px">${fresh?'<a class="btn main" href="#/start">Start with a short interview</a>':''}<a class="btn ${fresh?'':'main'}" href="#/${(next<0?0:next)+1}">${done||P[0]||next>0?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):fresh?'Go straight to lesson 1':'Start lesson 1'}</a>${me||fresh?'':'<a class="btn" href="#/start">Take the short interview</a>'}</div>
  <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p>${ALL.some((_,i)=>quizDone(i)&&!taskDone(i))?'<p><b>Some lessons are half finished.</b> Their quiz is done, but the coding challenge is not. Open each one and press Run and check to get its tick.</p>':''}</div>
  <svg id="map" role="group" aria-label="Course map"></svg></div></section>
- <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.filter(p=>!p.idea).map(projectCard).join('')}</div><h3 style="margin-top:36px">More projects</h3><p>Eight more programs with step-by-step tutorials, and what to learn after the course.</p><p><a class="btn" href="#/next">What you can build next</a></p></section>
+ <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.filter(p=>!p.idea).map(projectCard).join('')}</div><h3 style="margin-top:36px">More projects</h3><p>Eight more programs with step-by-step tutorials, and what to learn after the course.</p><p><a class="btn" href="#/next">What you can build next</a></p><h3 style="margin-top:36px">Extra lessons</h3><p>${EXTRAS.length} optional lessons, such as turtle drawing, text patterns, sorting, more charts and more machine learning.</p><p><a class="btn" href="#/extras">See the extra lessons</a></p><h3 style="margin-top:36px">Looking for one topic?</h3><p>See every Python topic from W3Schools, and the lesson that teaches it here.</p><p><a class="btn" href="#/topics">All Python topics</a></p></section>
  <section class="band panel"><div class="two"><div><h2>How to study each lesson</h2><ol>
  <li><b>Watch.</b> Press Play, or use Next to go one step at a time. The highlighted line is the one Python is running.</li>
  <li><b>Predict.</b> Before you press Next, say what you think will happen.</li>
@@ -214,6 +231,8 @@ function player(l){
   paths.forEach((p,k)=>{if(!ls.has(k))p.style.opacity=0});
   $('#say').textContent=st.say;$('#out').textContent=st.out||(l.noRun?'(opens a window, prints nothing)':' ');$('#count').textContent=`Step ${i+1} of ${l.steps.length}`;
   $('#back').disabled=i===0;$('#next').disabled=i===l.steps.length-1;
+  const cb=$('.code'),on=lines.filter(l=>l.classList.contains('on'));
+  if(on[0]&&cb.scrollHeight>cb.clientHeight+4){const c=cb.getBoundingClientRect(),y=on[0].getBoundingClientRect().top-c.top+cb.scrollTop,z=on.at(-1).getBoundingClientRect().bottom-c.top+cb.scrollTop;cb.scrollTop=Math.min(y-14,Math.max(0,(y+z-cb.clientHeight)/2))}
   dispatchEvent(new Event('course:step')); // the pointing hand follows
  }
  const halt=()=>{clearTimeout(timer);timer=null;go.textContent=i===l.steps.length-1?'Play again':'Play'};
@@ -259,7 +278,7 @@ function question(q,li,k,box){
 function newQuiz(li){quiz=course_quiz(li);marks=[];$('#qs').replaceChildren(...quiz.map((q,k)=>{const b=document.createElement('div');b.className='q';question(q,li,k,b);return b}));tally(li)}
 function tally(li){
  const l={qs:quiz},a=quiz.filter((_,k)=>marks[k]).length,first=marks.filter(m=>m===1).length,best=P[li]?.best;
- $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===ALL.length-1?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):(isDone(li)?' This lesson is finished.':' The quiz is done. Now pass the coding challenge below to finish this lesson.')+' Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;onward(li);
+ $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===END?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):(isDone(li)?' This lesson is finished.':' The quiz is done. Now pass the coding challenge below to finish this lesson.')+' Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;onward(li);
 }
 
 /* ---------- real Python in a background worker (Pyodide) ---------- */
@@ -269,8 +288,160 @@ import sys, io, json, contextlib, base64, os, builtins, tempfile
 os.environ["MPLBACKEND"]="AGG"
 def _no_input(*a): raise RuntimeError("input() does not work in this box. Try it in Python on your computer, or set the value directly.")
 builtins.input=_no_input
+# A small stand-in for the turtle module, which needs a real window. It records the drawing, and run_user shows it as a picture.
+import types, math, html, copy, re
+_COLORS=set("aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split())
+class _Vec(tuple):
+    def __repr__(self): return "(%.2f,%.2f)" % self
+def _unknown(name):
+    raise AttributeError("The turtle in this box does not know %s. Check the spelling, or try it in Python on your computer." % name)
+class _T:
+    def __getattr__(self, name):
+        if name.startswith("_"): raise AttributeError(name)
+        _unknown(name)
+    def _op(self, *o): _tt._ops.append((self,o))
+    def __init__(self, *a, **k): self._new(); _tt._all.append(self)
+    def _new(self): self.x=self.y=0.0; self.a=0.0; self.on=True; self.pc=self.fc="black"; self.w=1; self.seen=True; self.poly=None
+    def _go(self, x, y):
+        x=float(x); y=float(y)
+        if self.on: _tt._lines.append((self.x,self.y,x,y,self.pc,self.w)); self._op("line",_tt._lines[-1])
+        self.x,self.y=x,y
+        if self.poly is not None: self.poly[1].append((x,y))
+    def forward(self, d): self._go(self.x+d*math.cos(math.radians(self.a)), self.y+d*math.sin(math.radians(self.a)))
+    def backward(self, d): self.forward(-d)
+    def left(self, d): self.a=(self.a+d)%360
+    def right(self, d): self.left(-d)
+    def goto(self, x, y=None):
+        if y is None: x,y=x
+        self._go(x,y)
+    def setx(self, x): self._go(x,self.y)
+    def sety(self, y): self._go(self.x,y)
+    def setheading(self, a): self.a=a%360
+    def home(self): self._go(0,0); self.a=0.0
+    def circle(self, r, extent=360, steps=None):
+        k=steps or max(4,int(36*abs(extent)/360)+1); turn=extent/k; side=2*r*math.sin(math.radians(turn/2))
+        if r<0: turn=-turn; side=2*-r*math.sin(math.radians(extent/k/2))
+        self.left(turn/2)
+        for i in range(k): self.forward(side); self.left(turn)
+        self.right(turn/2)
+    def dot(self, size=None, *color):
+        if isinstance(size,(str,tuple)): size,color=None,(size,)
+        self._op("dot",self.x,self.y,float(size or max(self.w+4,2*self.w)),self._c(color[0] if len(color)==1 else color) if color else self.pc)
+    def stamp(self): self._op("stamp",self.x,self.y,self.a,self.fc); return len(_tt._ops)
+    def write(self, text, move=False, align="left", font=("Arial",8,"normal")):
+        try: size=float(font[1])
+        except (IndexError,TypeError,ValueError): raise TypeError("A font needs a name and a size, such as font=(\\"Arial\\", 16, \\"normal\\").") from None
+        self._op("text",self.x,self.y,str(text),align,size,self.pc)
+    def teleport(self, x=None, y=None): self.x=self.x if x is None else float(x); self.y=self.y if y is None else float(y)
+    def clone(self): c=copy.copy(self); c.poly=None; _tt._all.append(c); return c
+    def onclick(self, *a, **k): pass
+    ondrag=onrelease=onclick
+    def penup(self): self.on=False
+    def pendown(self): self.on=True
+    def isdown(self): return self.on
+    def pensize(self, w=None):
+        if w is None: return self.w
+        self.w=w
+    @staticmethod
+    def _c(c):
+        if isinstance(c,(tuple,list)):
+            if max(c)<=1: c=[v*255 for v in c]
+            return "rgb(%d,%d,%d)" % tuple(c)
+        if not isinstance(c,str): raise TypeError("A color is a name in quotes, such as \\"red\\".")
+        n=c.lower().replace(" ","")
+        if n in _COLORS or re.fullmatch("#([0-9a-f]{3}|[0-9a-f]{6})",n): return n
+        if n[:-1] in _COLORS and n[-1] in "1234": return n[:-1]
+        g=re.fullmatch("gr[ae]y([0-9]{1,3})",n)
+        if g and int(g[1])<=100: return "rgb(%d,%d,%d)" % ((round(int(g[1])*2.55),)*3)
+        raise ValueError("Python does not know the color \\"%s\\". Check the spelling." % c)
+    def pencolor(self, *c):
+        if not c: return self.pc
+        self.pc=self._c(c[0] if len(c)==1 else c)
+    def fillcolor(self, *c):
+        if not c: return self.fc
+        self.fc=self._c(c[0] if len(c)==1 else c)
+    def color(self, *c):
+        if not c: return self.pc,self.fc
+        if len(c)==2: self.pc,self.fc=self._c(c[0]),self._c(c[1])
+        else: self.pc=self.fc=self._c(c[0] if len(c)==1 else c)
+    def begin_fill(self): self.poly=(len(_tt._ops),[(self.x,self.y)])
+    def end_fill(self):
+        if self.poly: _tt._ops.insert(self.poly[0],(self,("fill",self.poly[1],self.fc))); self.poly=None
+    def position(self): return _Vec((self.x,self.y))
+    def xcor(self): return self.x
+    def ycor(self): return self.y
+    def heading(self): return self.a
+    def distance(self, x, y=None):
+        if hasattr(x,"fc"): x,y=x.x,x.y
+        elif y is None: x,y=x
+        return math.dist((self.x,self.y),(x,y))
+    def towards(self, x, y=None):
+        if hasattr(x,"fc"): x,y=x.x,x.y
+        elif y is None: x,y=x
+        return math.degrees(math.atan2(y-self.y,x-self.x))%360
+    def shape(self, name=None): return "turtle"
+    def speed(self, n=None): return 0
+    def shapesize(self, *a, **k): pass
+    def hideturtle(self): self.seen=False
+    def showturtle(self): self.seen=True
+    def clear(self):
+        mine=[id(o[1]) for w,o in _tt._ops if w is self and o[0]=="line"]
+        _tt._lines[:]=[l for l in _tt._lines if id(l) not in mine]; _tt._ops[:]=[o for o in _tt._ops if o[0] is not self]
+    def reset(self): self.clear(); self._new()
+    fd=forward; bk=back=backward; lt=left; rt=right; setpos=setposition=goto; seth=setheading
+    pu=up=penup; pd=down=pendown; width=pensize; pos=position; ht=hideturtle; st=showturtle
+class _Screen:
+    def bgcolor(self, *c):
+        if c: _tt._bg=_T._c(c[0] if len(c)==1 else c)
+    def ontimer(self, f, t=0):
+        if _tt._timers<500: _tt._timers+=1; _tt._later.append(f)
+    def clear(self): _tt._lines.clear(); _tt._ops.clear(); _tt._all.clear(); _tt._bg="white"
+    clearscreen=clear
+    def textinput(self, *a): raise RuntimeError("The turtle cannot ask questions in this box. Store a value in a variable instead, or run the program on your computer.")
+    numinput=textinput
+    def window_width(self): return 600
+    window_height=window_width
+    def __getattr__(self, name):
+        if name in _QUIET: return lambda *a, **k: None
+        if name.startswith("_"): raise AttributeError(name)
+        _unknown(name)
+_QUIET="title setup tracer update delay mode colormode screensize setworldcoordinates register_shape addshape bgpic onkey onkeypress onkeyrelease onscreenclick onclick listen bye".split()
+def _turtle():
+    global _tt
+    _tt=types.ModuleType("turtle"); _tt._lines=[]; _tt._ops=[]; _tt._all=[]; _tt._later=[]; _tt._timers=0; _tt._bg="white"
+    _tt.Turtle=_tt.Pen=_tt.RawTurtle=_T; _tt.Screen=_Screen; one=[]
+    def first():
+        if not one: one.append(_T())
+        return one[0]
+    def finish(*a):
+        while _tt._later: _tt._later.pop(0)()
+    for n in dir(_T):
+        if not n.startswith("_"): setattr(_tt,n,(lambda n: lambda *a, **k: getattr(first(),n)(*a,**k))(n))
+    for n in _QUIET+["bgcolor","ontimer","textinput","numinput","window_width","window_height","clearscreen"]: setattr(_tt,n,getattr(_Screen(),n))
+    def other(name):
+        if name.startswith("_"): raise AttributeError(name)
+        _unknown(name)
+    _tt.__getattr__=other
+    _tt.done=_tt.mainloop=_tt.exitonclick=finish; _Screen.mainloop=_Screen.exitonclick=lambda self: finish()
+    sys.modules["turtle"]=_tt
+def _turtle_svg():
+    if not (_tt._ops or _tt._all): return None
+    P=[(0,0)]+[p for l in _tt._lines for p in (l[:2],l[2:4])]+[(t.x,t.y) for t in _tt._all]+[o[1:3] for _,o in _tt._ops if o[0] in ("dot","stamp","text")]
+    x0=min(p[0] for p in P)-45; x1=max(p[0] for p in P)+45; y0=min(p[1] for p in P)-45; y1=max(p[1] for p in P)+45
+    s=max(x1-x0,300)/300; e=lambda c: html.escape(str(c)); R=[]
+    tri=lambda x,y,a,c: '<path transform="translate(%.1f %.1f) rotate(%.1f) scale(%.2f)" d="M9 0L-6 6L-3 0L-6-6Z" fill="%s"/>' % (x,-y,-a,s,e(c))
+    for _,o in _tt._ops:
+        if o[0]=="line": l=o[1]; R.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="%s" stroke-linecap="round"/>' % (l[0],-l[1],l[2],-l[3],e(l[4]),e(l[5])))
+        elif o[0]=="fill": R.append('<polygon points="%s" fill="%s"/>' % (" ".join("%.2f,%.2f" % (x,-y) for x,y in o[1]),e(o[2])))
+        elif o[0]=="dot": R.append('<circle cx="%.2f" cy="%.2f" r="%s" fill="%s"/>' % (o[1],-o[2],e(float(o[3])/2),e(o[4])))
+        elif o[0]=="stamp": R.append(tri(o[1],o[2],o[3],o[4]))
+        else: R.append('<text x="%.2f" y="%.2f" font-family="Arial" font-size="%s" text-anchor="%s" fill="%s">%s</text>' % (o[1],-o[2],e(float(o[5])*1.3),{"center":"middle","right":"end"}.get(o[4],"start"),e(o[6]),e(o[3])))
+    R+=[tri(t.x,t.y,t.a,t.fc) for t in _tt._all if t.seen]
+    w=max(x1-x0,300); h=max(y1-y0,200); cx=(x0+x1)/2; cy=(y0+y1)/2
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%.1f %.1f %.1f %.1f"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>%s</svg>' % (min(w,600),min(w,600)*h/w,cx-w/2,-cy-h/2,w,h,cx-w/2,-cy-h/2,w,h,e(_tt._bg),"".join(R))
 def run_user(code, check):
-    ns={"__name__":"__main__"}; buf=io.StringIO(); r={"err":None,"line":None,"imgs":[],"ok":None,"msg":""}
+    ns={"__name__":"__main__"}; buf=io.StringIO(); r={"err":None,"line":None,"imgs":[],"svg":None,"ok":None,"msg":""}
+    _turtle()
     if "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")
     os.chdir(tempfile.mkdtemp()) # every run starts in an empty folder
     if "flask" in sys.modules or "flask" in code:
@@ -297,6 +468,10 @@ def run_user(code, check):
             exec(check,{"ns":ns,"out":out,"src":code}); r["ok"]=True
         except AssertionError as e: r["ok"]=False; r["msg"]=str(e)
         except Exception as e: r["ok"]=False; r["msg"]="The check could not finish: "+type(e).__name__+": "+str(e)
+    try:
+        s=_turtle_svg()
+        if s: r["svg"]=base64.b64encode(s.encode()).decode()
+    except Exception: pass
     if "matplotlib.pyplot" in sys.modules:
         plt=sys.modules["matplotlib.pyplot"]
         for f in plt.get_fignums():
@@ -315,7 +490,7 @@ function boot(){
 }
 function kill(){worker?.terminate();worker=null;ready=false;pending.forEach(p=>p.done({stopped:true}));pending.clear()}
 function runPy(code,check='',state){if(!worker)boot();const id=++seq;return new Promise(done=>{pending.set(id,{done,state});worker.postMessage({id,code,check})})}
-window.course={LESSONS,FINAL,runPy,stopPy:kill};
+window.course={LESSONS,FINAL,PAGES,runPy,stopPy:kill};
 
 function workshop(l,li,passed){
  const t=l.task,ed=$('#ed'),res=$('#res'),run=$('#run'),stop=$('#stop');const K='py2ds-code-'+li;
@@ -334,7 +509,7 @@ function workshop(l,li,passed){
   if(d.stopped)return res.innerHTML='<p class="fb no" role="status">Stopped.</p>';
   if(d.fail)return res.innerHTML=`<p class="fb no" role="status">Python could not start. Check your internet connection and press Run again.</p><p class="cap">${esc(d.fail)}</p>`,kill();
   const r=d.r;
-  res.innerHTML=`<p class="fb ${r.err||r.ok===false?'no':'yes'}" role="status">${r.err?`Python stopped${r.line?' on line '+r.line:''}. ${esc(r.err)}`:r.ok?'Well done. Your program does what was asked.':'Your code ran, but it is not finished. '+esc(r.msg)}</p><p class="cap">Screen</p><div class="screen">${esc(r.out)||'(nothing printed)'}</div>${r.imgs.map(x=>`<img alt="Chart drawn by your code" src="data:image/png;base64,${x}">`).join('')}`;
+  res.innerHTML=`<p class="fb ${r.err||r.ok===false?'no':'yes'}" role="status">${r.err?`Python stopped${r.line?' on line '+r.line:''}. ${esc(r.err)}`:r.ok?'Well done. Your program does what was asked.':'Your code ran, but it is not finished. '+esc(r.msg)}</p><p class="cap">Screen</p><div class="screen">${esc(r.out)||'(nothing printed)'}</div>${r.svg?`<img alt="Picture drawn by your turtle" src="data:image/svg+xml;base64,${r.svg}">`:''}${r.imgs.map(x=>`<img alt="Chart drawn by your code" src="data:image/png;base64,${x}">`).join('')}`;
   if(r.ok)passed?.()};
  stop.onclick=kill;
  $('#again').onclick=()=>{if(ed.value===t.start||confirm('Replace your code with the starting code?')){ed.value=t.start;ed.oninput();res.innerHTML=''}};
@@ -357,23 +532,36 @@ const EDITOR=`<div class="two" style="margin-top:18px"><div><label for="ed">Your
 /* ---------- lesson page ---------- */
 // The way forward. It is drawn again as soon as the quiz is finished.
 function onward(li){
- const box=$('#onward');if(!box)return;const way=course_interview.plan()?.path||[],seq=order(),up=nextUp(),pathDone=way.at(-1)===li+1&&way.every(k=>isDone(k-1)),nx=li===ALL.length-1||pathDone||up<0?0:seq[seq.indexOf(li+1)+1]||up+1,to=nx&&isOpen(nx-1)?nx:up+1,mine=PROJECTS.filter(p=>p.after===li+1);
- box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to ${nx?'open '+esc(ALL[nx-1].name):'finish this part'}</span>`:nx?`<a class="btn main" href="#/${to}">Next: ${esc(ALL[to-1].name)}</a>`:`<a class="btn main" href="#/">${pathDone&&li<ALL.length-1?'Path finished. ':''}Course map</a>`;
+ if(PAGES[li].need)return extraOnward(li);
+ const box=$('#onward');if(!box)return;const way=course_interview.plan()?.path||[],seq=order(),up=nextUp(),pathDone=way.at(-1)===li+1&&way.every(k=>isDone(k-1)),nx=li===ALL.length-1||pathDone||up<0?0:seq[seq.indexOf(li+1)+1]||up+1,to=nx&&isOpen(nx-1)?nx:up+1,then=seq.find(k=>k!==li+1&&!isDone(k-1)),opens=nx&&!isOpen(nx-1)&&nx!==then?then:nx,mine=PROJECTS.filter(p=>p.after===li+1);
+ box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to ${opens?'open '+esc(ALL[opens-1].name):'finish this part'}</span>`:nx?`<a class="btn main" href="#/${to}">Next: ${esc(ALL[to-1].name)}</a>`:`<a class="btn main" href="#/">${pathDone&&li<ALL.length-1?'Path finished. ':''}Course map</a>`;
  $('#todo').innerHTML=`<b>To finish this ${li===ALL.length-1?'part':'lesson'}:</b> ${quizDone(li)?'✓ quiz done':'answer the quiz'}, ${taskDone(li)?'✓ challenge done':'pass the coding challenge'}.`;
  $('#ready').innerHTML=mine.length?`<div style="margin-top:48px"><h2>${isDone(li)?'You are ready for a project':'Projects that open after this lesson'}</h2><div class="cards">${mine.map(projectCard).join('')}</div></div>`:li===ALL.length-1?`<div style="margin-top:48px"><h2>After the final test</h2><p>Build more programs with step-by-step tutorials, and see what to learn next.</p><p><a class="btn ${isDone(li)?'main':''}" href="#/next">What you can build next</a></p></div>`:'';
 }
+function extraOnward(li){
+ const box=$('#onward');if(!box)return;const nx=EXTRAS.findIndex((_,k)=>isOpen(END+1+k)&&!isDone(END+1+k)&&END+1+k!==li);
+ box.innerHTML=isDone(li)?`<span class="row">${nx<0?'':`<a class="btn" href="#/${END+2+nx}">Extra lesson: ${esc(EXTRAS[nx].name)}</a>`}<a class="btn main" href="#/extras">All extra lessons</a></span>`:`<span class="locked">${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to get the tick</span>`;
+ $('#todo').innerHTML=`<b>This lesson is optional.</b> ${quizDone(li)?'✓ quiz done':'Answer the quiz'}, ${taskDone(li)?'✓ challenge done':'and pass the coding challenge'}.`;$('#ready').innerHTML='';
+}
+// The page with all extra lessons (#/extras).
+function extras(){
+ const done=EXTRAS.filter((_,k)=>isDone(END+1+k)).length;
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Extra lessons</span></nav><div><h1 tabindex="-1">Extra lessons</h1><p>${EXTRAS.length} more lessons, from turtle drawing to machine learning. They are optional. Choose the ones you like. The final test does not ask about them.</p><p>Each one opens when you finish the lesson it builds on. ${done?`You finished ${done} of ${EXTRAS.length}.`:''}</p></div></header>
+ <section class="band" id="extras"><div class="cards">${EXTRAS.map((l,k)=>{const i=END+1+k;return `<a class="pc" href="#/${i+1}"><h3>${esc(l.name)}</h3><p>${esc(l.intro.split('. ')[0].replace(/\.$/,''))}.</p><p class="st8">${isDone(i)?'Finished ✓':quizDone(i)||taskDone(i)?'Half finished':isOpen(i)?'Start':LOCK+`Opens after lesson ${l.need}, ${esc(ALL[l.need-1].name)}`}</p></a>`}).join('')}</div><p style="margin-top:28px"><a class="btn main" href="#/">Course map</a></p></section>`;
+ course.talk=()=>[{text:$('h1').textContent+'. '+[...document.querySelectorAll('.top>div>p')].map(p=>p.textContent).join(' '),el:()=>$('h1')},...EXTRAS.map((l,k)=>({text:`${l.name}. ${l.title}.`,el:()=>document.querySelectorAll('#extras .pc')[k]}))];course.talk.label='Tell me about these lessons';
+}
 // Shown when someone opens a lesson or project that is still locked.
-function locked(name,need){
+function locked(name,need,what='project'){
  const k=nextUp(),now=ALL[k]||ALL[need];
- app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Locked</span></nav><div><h1 tabindex="-1">${esc(name)} is still locked</h1><p>${need===undefined?'Lessons open one at a time.':`Finish lesson ${need+1}, ${esc(ALL[need].name)}, to open this project.`} Your next lesson is ${esc(now.name)}. Finish its quiz and coding challenge to move forward.</p><div class="row" style="margin-top:20px"><a class="btn main" href="#/${ALL.indexOf(now)+1}">Go to ${esc(now.name)}</a></div></div></header>`;
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Locked</span></nav><div><h1 tabindex="-1">${esc(name)} is still locked</h1><p>${need===undefined?'Lessons open one at a time.':`Finish lesson ${need+1}, ${esc(ALL[need].name)}, to open this ${what}.`} Your next lesson is ${esc(now.name)}. Finish its quiz and coding challenge to move forward.</p><div class="row" style="margin-top:20px"><a class="btn main" href="#/${ALL.indexOf(now)+1}">Go to ${esc(now.name)}</a></div></div></header>`;
  course.talk=()=>[{text:$('h1').textContent+'. '+$('.top p').textContent,el:()=>$('h1')}];course.talk.label='Tell me why';
 }
 function lesson(li){
- const l=ALL[li],last=li===ALL.length-1,prev=order()[order().indexOf(li+1)-1];
- app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>${last?'Finish':`Lesson ${li+1} of ${LESSONS.length}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p><p id="todo"></p></div></header>
+ const l=PAGES[li],last=li===END,prev=l.need||order()[order().indexOf(li+1)-1],learn=l.learn||LEARN[li];
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>${last?'Finish':l.need?esc(l.stage):`Lesson ${li+1} of ${LESSONS.length}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p><p id="todo"></p></div></header>
  ${l.steps?`<section class="band panel"><h2>Watch it run</h2>${playerBox(l)}</section>
  <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
- <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div>${LEARN[li]?`<div id="learn"><h3>Learn more</h3><p>Official documentation, in a new tab. It needs internet and goes deeper than this lesson, so you do not have to read all of it.</p><ul>${LEARN[li].map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}</section>`:''}
+ <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div>${learn?`<div id="learn"><h3>Learn more</h3><p>These pages open in a new tab and need internet. They go deeper than this lesson, so you do not have to read all of them.</p><ul>${learn.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}</section>`:''}
  <section class="band panel"><h2>${last?'Questions':'Check your understanding'}</h2><p>The questions, their order and many of the numbers change every time.</p><div id="tally"></div><div id="qs"></div><div class="row" style="margin-top:18px"><button class="main" id="newquiz">New random quiz</button></div></section>
  <section class="band"><h2>${last?'Project':'Write it yourself'}</h2><p>${esc(l.task.q)}</p>${EDITOR}
  ${l.project?projectBox(l.project):''}<div id="ready"></div><div class="row" style="margin-top:40px;justify-content:space-between">${prev?`<a class="btn" href="#/${prev}">Back: ${esc(ALL[prev-1].name)}</a>`:'<span></span>'}<span id="onward"></span></div></section>`;
@@ -406,11 +594,11 @@ function project(p,k){
   if(!k){L.push({text:p.open,el:()=>$('h1')});p.demo.steps.forEach((x,i)=>L.push({text:x.say,el:box,block:'start',act:()=>course.player.go(i)}))}
   L.push({text:`Step ${k+1}. ${st.t}. ${st.text}`,el:()=>$('#pstep')},{text:'Your task. '+st.do,el:()=>$('#pdo')},{text:'Write it in the code box, then press Run and check. If you get stuck, press Hint.',el:()=>$('#ed')});return L};
 }
-function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start',after=location.hash==='#/next';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=ALL.length?(isOpen(k-1)?lesson(k-1):locked(ALL[k-1].name)):iv?course_interview.page(app,ALL.map(l=>l.name)):after?(course_next.page(app,ALL.map(l=>l.name),tutorial),course.talk=course_next.talk):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=ALL.length||iv?(iv?'Welcome interview':ALL[k-1].name)+' - Python to data science':after?'What you can build next - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=ALL.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
+function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start',after=location.hash==='#/next',topics=location.hash==='#/topics',more=location.hash==='#/extras';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=PAGES.length?(isOpen(k-1)?lesson(k-1):PAGES[k-1].need?locked(PAGES[k-1].name,PAGES[k-1].need-1,'lesson'):locked(ALL[k-1].name)):more?extras():iv?course_interview.page(app,ALL.map(l=>l.name)):after?(course_next.page(app,ALL.map(l=>l.name),tutorial),course.talk=course_next.talk):topics?(course_topics.page(app,PAGES.map(l=>l.name)),course.talk=course_topics.talk):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=PAGES.length||iv||more||topics?(iv?'Welcome interview':more?'Extra lessons':topics?'All Python topics':PAGES[k-1].name)+' - Python to data science':after?'What you can build next - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=PAGES.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);route(true);
 }
 </script>
-<script src="narrator.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="narrator.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

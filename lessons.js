@@ -6,7 +6,7 @@ const s = (at, say, nodes, out = '', lines = []) => ({ at: [].concat(at), say, n
 
 const LESSONS = [];
 
-/* ---------- 1 PRINT ---------- */
+/* ---------- PRINT ---------- */
 {
   const base = [n('zf', 'Your file', 17, 50, 'zone', 28, 84), n('zp', 'Python', 50, 50, 'zone', 28, 84), n('zs', 'Screen', 83, 50, 'zone', 28, 84)];
   const a = (x, y, c) => n('a', x === 83 ? 'Hello' : 'print("Hello")', x, y, c);
@@ -38,7 +38,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 2 VARIABLES ---------- */
+/* ---------- VARIABLES ---------- */
 {
   const z = [n('zn', 'Names', 25, 50, 'zone', 40, 84), n('zv', 'Values in memory', 73, 50, 'zone', 46, 84)];
   LESSONS.push({
@@ -70,7 +70,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 3 STRINGS ---------- */
+/* ---------- STRINGS ---------- */
 {
   const W = [...'python'], X = i => 15 + i * 14;
   const row = (hot = []) => [n('w', 'word', 15, 14, 'lab'), ...W.map((c, i) => n('c' + i, c, X(i), 34, hot.includes(i) ? 'hot' : '', 11)), ...W.map((c, i) => n('i' + i, i, X(i), 51, 'lab'))];
@@ -89,7 +89,8 @@ const LESSONS = [];
     notes: [
       ['Put values inside text with an f-string', 'Write f before the quotes and put names inside curly brackets.', 'name = "Ana"\nscore = 91.456\nprint(f"{name} got {score:.1f}")'],
       ['Useful string tools', 'strip() removes spaces and line breaks at both ends, replace() swaps text, split() cuts text into a list.', 'raw = "  red,blue  "\nprint(raw.strip())\nprint(raw.strip().split(","))'],
-      ['len() counts characters', 'Spaces count too. The last index is always one less than the length.', 'print(len("hi you"))']
+      ['len() counts characters', 'Spaces count too. The last index is always one less than the length.', 'print(len("hi you"))'],
+      ['Join text with a plus sign', 'The plus sign puts two texts together, without a space between them. A number must become text first, with str().', 'first = "Ana"\nlast = "Cruz"\nprint(first + " " + last)\nprint("Age: " + str(20))']
     ],
     mistake: ['word = "python"\nprint(word[6])', 'There are 6 characters, but the indexes run from 0 to 5. Index 6 does not exist, so Python raises an IndexError.'],
     qs: [
@@ -102,7 +103,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 4 DECISIONS ---------- */
+/* ---------- DECISIONS ---------- */
 {
   const g = (a = '', b = '', c = '') => [n('g1', 'score >= 90 ?', 36, 34, a, 40), n('g2', 'score >= 75 ?', 36, 58, b, 40), n('g3', 'else', 36, 82, c, 40), n('r1', '"A"', 80, 34, 'dim', 24), n('r3', '"Retake"', 80, 82, 'dim', 24)];
   const r2 = c => n('r2', '"Pass"', 80, 58, c, 24);
@@ -120,20 +121,22 @@ const LESSONS = [];
     notes: [
       ['Six comparisons', 'Use == equal, != not equal, <, >, <= and >=. A single = stores a value; a double == asks a question.', 'print(5 == 5)\nprint(5 != 5)'],
       ['Indentation is part of the code', 'The four spaces show which lines belong to the if. Python uses them instead of brackets.', 'rain = False\nif rain:\n    print("Take an umbrella")\nprint("Go outside")'],
-      ['Combine questions', 'and needs both to be True. or needs at least one. not flips the answer.', 'age = 20\nhas_id = True\nprint(age >= 18 and has_id)']
+      ['Combine questions', 'and needs both to be True. or needs at least one. not flips the answer.', 'age = 20\nhas_id = True\nprint(age >= 18 and has_id)'],
+      ['match compares one value with many', 'When every question is about the same value, match is easier to read than a long row of elif. The bar sign means or, and the underscore fits everything else.', 'day = "Sun"\nmatch day:\n    case "Sat" | "Sun":\n        print("Weekend")\n    case "Mon":\n        print("Back to work")\n    case _:\n        print("Normal day")']
     ],
     mistake: ['if score = 90:\n    print("Exactly 90")', 'One equals sign stores a value. To compare, use two: if score == 90. Python stops with a SyntaxError.'],
     qs: [
       { t: 'out', q: 'What does this print?', code: 'temp = 30\nif temp > 35:\n    print("Hot")\nelif temp > 25:\n    print("Warm")\nelif temp > 15:\n    print("Mild")', a: 'Warm', why: '30 is also greater than 15, but Python stops at the first True question.' },
       { t: 'out', q: 'Watch the indentation. What does this print?', code: 'n = 3\nif n > 10:\n    print("Big")\nprint("Finished")', a: 'Finished', why: 'The last line is not indented, so it is outside the if and always runs.' },
       { t: 'mc', q: 'Which line checks that age is between 13 and 19, including both ends?', o: ['if age > 13 and age < 19:', 'if age >= 13 or age <= 19:', 'if age >= 13 and age <= 19:', 'if age = 13 to 19:'], a: 2, why: 'Both conditions must hold, so use and. The version with or is True for every age.' },
-      { t: 'order', q: 'Build a program that prints Even.', lines: ['n = 8', 'if n % 2 == 0:', '    print("Even")', 'else:', '    print("Odd")'], exp: 'Even', why: '% gives the remainder of a division. A remainder of 0 after dividing by 2 means the number is even.' }
+      { t: 'order', q: 'Build a program that prints Even.', lines: ['n = 8', 'if n % 2 == 0:', '    print("Even")', 'else:', '    print("Odd")'], exp: 'Even', why: '% gives the remainder of a division. A remainder of 0 after dividing by 2 means the number is even.' },
+      { t: 'out', q: 'What does this print?', code: 'color = "blue"\nmatch color:\n    case "red":\n        print("Stop")\n    case "green":\n        print("Go")\n    case _:\n        print("Unknown")', a: 'Unknown', why: 'No case has blue, so Python uses the underscore, which fits everything.' }
     ],
     task: { q: 'Entry is free for children under 5, costs 50 for ages 5 to 17, and 100 for everyone else. Set a variable named price based on age.', start: 'age = 12\n# decide the price here\n\nprint(price)', hint: 'Start with if age < 5: and set price = 0 inside it.', sol: 'age = 12\nif age < 5:\n    price = 0\nelif age <= 17:\n    price = 50\nelse:\n    price = 100\nprint(price)', check: 'import re, io, contextlib\nassert ns.get("price")==50, "For age 12 the price should be 50."\nfor a,p in [(4,0),(5,50),(17,50),(18,100)]:\n    d={}\n    with contextlib.redirect_stdout(io.StringIO()):\n        exec(re.sub(r"(?m)^age\\s*=.*$", "age = %d" % a, src, count=1), d)\n    assert d.get("price")==p, "I also tried age %d. The price should be %d, but it was %r." % (a,p,d.get("price"))' }
   });
 }
 
-/* ---------- 5 LOOPS ---------- */
+/* ---------- LOOPS ---------- */
 {
   const V = [4, 7, 2], steps = [], z = [n('t', 'total', 78, 34, 'lab'), n('nl', 'n', 40, 66, 'lab')];
   const tiles = (cur, where) => V.map((v, i) => n('v' + i, v, i === cur && where ? where[0] : 12 + i * 14, i === cur && where ? where[1] : 30, i === cur ? 'hot' : i < cur ? 'dim' : '', 11));
@@ -165,7 +168,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 6 LISTS ---------- */
+/* ---------- LISTS ---------- */
 {
   const row = (a, hot = [], gone) => [n('nm', 'nums', 12, 16, 'lab'), ...a.map((v, i) => n('v' + v, v, 14 + i * 18, 44, hot.includes(v) ? 'hot' : '', 13)), ...a.map((v, i) => n('i' + i, i, 14 + i * 18, 64, 'lab')), ...(gone ? [n('v' + gone[0], gone[0], gone[1], 86, 'bad', 13)] : [])];
   LESSONS.push({
@@ -196,7 +199,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 7 DICTIONARIES ---------- */
+/* ---------- DICTIONARIES ---------- */
 {
   const D = (o, hot = {}) => [n('k', 'key', 32, 12, 'lab'), n('v', 'value', 68, 12, 'lab'), ...Object.entries(o).flatMap(([k, v], i) => [n('k' + k, `"${k}"`, 32, 30 + i * 22, hot[k] ? hot[k][0] : '', 26), n('v' + k, v, 68, 30 + i * 22, hot[k] ? hot[k][1] : '', 16)])];
   const L = (o) => Object.keys(o).map((k, i) => ['l' + k, 46, 30 + i * 22, 59, 30 + i * 22]);
@@ -230,7 +233,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 8 FUNCTIONS ---------- */
+/* ---------- FUNCTIONS ---------- */
 {
   const M = n('zm', 'Main program', 24, 50, 'zone', 42, 84), F = n('zf', 'area()', 74, 50, 'zone', 46, 84), wh = (c = '') => [n('w', 'w = 3', 64, 34, c, 19), n('h', 'h = 4', 85, 34, c, 19)];
   LESSONS.push({
@@ -249,20 +252,24 @@ const LESSONS = [];
     notes: [
       ['return is not print', 'print shows a value to a person. return gives a value back to the program so it can use it.', 'def double(x):\n    return x * 2\n\nprint(double(5) + 1)'],
       ['Default values', 'A name in the brackets of def is called a parameter. It can have a default value, which is used when the call gives no argument for it.', 'def greet(name, word="Hello"):\n    return f"{word}, {name}"\n\nprint(greet("Ana"))\nprint(greet("Ben", "Hi"))'],
-      ['Borrow functions with import', 'Python ships with many ready-made functions in modules.', 'import math\nprint(math.sqrt(49))']
+      ['Borrow functions with import', 'Python ships with many ready-made functions in modules.', 'import math\nprint(math.sqrt(49))'],
+      ['Any number of arguments', 'A star in front of a parameter collects all the values of the call. Two stars collect values that have a name, in a dictionary. Most people call them args and kwargs.', 'def total(*args):\n    return sum(args)\n\ndef show(**kwargs):\n    print(kwargs)\n\nprint(total(1, 2, 3, 4))\nshow(name="Ana", age=20)'],
+      ['A tiny function with lambda', 'lambda makes a small function in one line, without a name. It is handy for telling sorted() what to sort by.', 'words = ["banana", "fig", "kiwi"]\nprint(sorted(words, key=lambda word: len(word)))']
     ],
     mistake: ['def add(a, b):\n    a + b\n\nprint(add(2, 3))', 'The sum is calculated and thrown away because return is missing. The function gives back None. Write return a + b.'],
     qs: [
       { t: 'out', q: 'What does this print?', code: 'def f(x):\n    return x + 10\n\nprint(f(5))', a: '15', why: 'x is 5 inside the function, and 5 + 10 comes back.' },
       { t: 'mc', q: 'What does this print?', code: 'def show(x):\n    x = x * 2\n\nx = 4\nshow(x)\nprint(x)', o: ['8', 'None', '4', 'An error'], a: 2, run: 1, why: 'The x inside the function is a separate name in its own workspace. The x outside stays 4.' },
       { t: 'order', q: 'Build a program that prints 9.', lines: ['def square(n):', '    return n * n', 'answer = square(3)', 'print(answer)'], exp: '9', why: 'Define first, call second, use the result last.' },
-      { t: 'fill', q: 'Fill the blank so this prints 7.', code: 'def add(a, b):\n    ___ a + b\n\nprint(add(3, 4))', a: ['return'], exp: '7', why: 'return hands the sum back to print().' }
+      { t: 'fill', q: 'Fill the blank so this prints 7.', code: 'def add(a, b):\n    ___ a + b\n\nprint(add(3, 4))', a: ['return'], exp: '7', why: 'return hands the sum back to print().' },
+      { t: 'out', q: 'What does this print?', code: 'def count(*args):\n    return len(args)\n\nprint(count(7, 7, 2))', a: '3', why: 'The star collects the three values together, and len() counts them.' },
+      { t: 'mc', q: 'What does this print?', code: 'pairs = [["Ana", 90], ["Ben", 70]]\npairs.sort(key=lambda p: p[1])\nprint(pairs[0][0])', o: ['Ana', 'Ben', '70', 'An error'], a: 1, run: 1, why: 'The lambda says: sort by the number at index 1. 70 is the smallest, so Ben comes first.' }
     ],
     task: { q: 'Write a function named average that takes a list of numbers and returns their average. For an empty list it should return 0.', start: 'def average(numbers):\n    # your code here\n    pass\n\nprint(average([80, 90, 100]))', hint: 'Check if len(numbers) == 0 first. Otherwise return sum(numbers) / len(numbers).', sol: 'def average(numbers):\n    if len(numbers) == 0:\n        return 0\n    return sum(numbers) / len(numbers)\n\nprint(average([80, 90, 100]))', check: 'f=ns.get("average")\nassert callable(f), "Define a function named average."\nassert f([80,90,100])==90, "average([80, 90, 100]) should return 90, but it returned %r." % (f([80,90,100]),)\nassert f([1,2])==1.5, "average([1, 2]) should return 1.5."\ntry:\n    e=f([])\nexcept ZeroDivisionError:\n    raise AssertionError("An empty list causes a division by zero. Handle that case first.")\nassert e==0, "average([]) should return 0."' }
   });
 }
 
-/* ---------- 9 ERRORS ---------- */
+/* ---------- ERRORS ---------- */
 {
   const V = ['"12"', '"abc"', '"5"'], q = (cur) => V.map((v, i) => i < cur ? null : n('v' + i, v, 13, 26 + (i - cur) * 24, '')).filter(Boolean);
   const z = (t, c = '') => [n('g', 'int( )', 45, 26, 'zone', 26, 32), n('tl', 'total', 82, 14, 'lab'), n('T', t, 82, 32, c, 16)];
@@ -295,7 +302,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 10 NUMPY ---------- */
+/* ---------- NUMPY ---------- */
 {
   const X = i => 38 + i * 21, A = (id, lab, v, y, c = []) => [n(id + 'l', lab, 13, y, 'lab'), ...v.map((x, i) => n(id + i, x, X(i), y, c[i] ?? '', 16))];
   LESSONS.push({
@@ -326,7 +333,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 11 PANDAS ---------- */
+/* ---------- PANDAS ---------- */
 {
   const R = [['Ana', 5, 80], ['Ben', 2, 65], ['Carla', 8, 95], ['Dan', 1, 50]], CX = [22, 48, 74], keep = [0, 2];
   const T = (cc = () => '', yy = i => 32 + i * 18, rows = [0, 1, 2, 3]) => [...['name', 'hours', 'score'].map((h, j) => n('h' + j, h, CX[j], 13, 'lab')), ...rows.flatMap(i => R[i].map((v, j) => n(`c${i}${j}`, v, CX[j], yy(i), cc(i, j), 23)))];
@@ -358,7 +365,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 12 CLEAN & GROUP ---------- */
+/* ---------- CLEAN & GROUP ---------- */
 {
   const R = [['Red', '10'], ['Blue', 'NaN'], ['Red', '30'], ['Blue', '20'], ['Blue', '5']];
   const T = (cf = () => '', pos = i => [16, 40, 28 + i * 15.5], rows = [0, 1, 2, 3, 4]) => rows.flatMap(i => { const [a, b, y] = pos(i); return [n('t' + i, R[i][0], a, y, cf(i), 21), n('p' + i, R[i][1], b, y, cf(i), 18)]; });
@@ -391,7 +398,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 13 CHARTS & STATS ---------- */
+/* ---------- CHARTS & STATS ---------- */
 {
   const Y = v => 84 - v * 0.4, X = i => 14 + i * 15;
   const B = (a, c = () => '') => a.flatMap((v, i) => [n('b' + i, '', X(i), 84, 'bar ' + c(i), 10, v * 0.4), n('t' + i, v, X(i), 91, 'lab')]);
@@ -424,7 +431,7 @@ const LESSONS = [];
   });
 }
 
-/* ---------- 14 MACHINE LEARNING ---------- */
+/* ---------- MACHINE LEARNING ---------- */
 {
   const P = [[1, 52], [2, 58], [3, 71], [4, 74], [5, 85]], X = h => 6 + h * 12.5, Y = v => 88 - (v - 40) * 1.35, f = h => 43.4 + 8.2 * h;
   const ax = [n('xl', 'hours studied', 50, 95, 'lab'), n('yl', 'score', 9, 6, 'lab')], axis = ['ax', 6, 88, 96, 88, 'thin'];

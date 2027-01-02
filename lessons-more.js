@@ -1,6 +1,6 @@
-// Stage "What Python can do": the lessons about what Python can do (17 to 21 on the map). Same format as lessons.js, plus teach (narration) and project (a file to run on a PC).
+// Stage "What Python can do": the lessons about what Python can do (22 to 26 on the map). Same format as lessons.js, plus teach (narration) and project (a file to run on a PC).
 
-/* ---------- 15 WEB ---------- */
+/* ---------- WEB ---------- */
 {
   const z = [n('zb', 'Browser', 19, 50, 'zone', 34, 88), n('za', 'Your Flask app', 70, 50, 'zone', 56, 88)];
   const app = (a = '', b = '', two = true) => [n('r1', '/', 58, 34, a, 28), n('f1', 'home()', 85, 34, a, 21), ...(two ? [n('r2', '/hello/...', 58, 66, b, 28), n('f2', 'hello()', 85, 66, b, 21)] : [])];
@@ -81,7 +81,7 @@ if __name__ == "__main__":
   });
 }
 
-/* ---------- 16 FINANCE ---------- */
+/* ---------- FINANCE ---------- */
 {
   const X = i => 17 + i * 22, H = v => v * 0.045, T = v => 84 - H(v), B = [1000, 1100, 1210, 1331], names = ['start', 'year 1', 'year 2', 'year 3'];
   const bars = (k, part) => B.slice(0, k + 1).flatMap((v, i) => { const old = i ? B[i - 1] : v; return [n('b' + i, '', X(i), 84, 'bar', 15, H(old)), ...(i ? [n('i' + i, '', X(i), T(old), 'bar ' + (i === k && part ? 'hot' : 'gain'), 15, Math.max(H(v - old), 1))] : []), n('n' + i, names[i], X(i), 91, 'lab'), n('v' + i, i === k && part ? `+${v - old}` : v, X(i), T(v) - 5, 'lab')] });
@@ -113,7 +113,7 @@ if __name__ == "__main__":
   });
 }
 
-/* ---------- 17 DESKTOP ---------- */
+/* ---------- DESKTOP ---------- */
 {
   const W = n('zw', 'My window', 32, 50, 'zone', 56, 84), lab = (v, c = '') => n('lb', v, 32, 40, c, 18), btn = (c = '') => n('bt', 'Add', 32, 70, c, 24);
   const cnt = (v, c = '') => [n('cl', 'count', 81, 16, 'lab'), n('cv', v, 81, 29, c, 16)], fn = (c = '') => n('fn', 'add()', 81, 54, c, 22), wait = (c = '') => n('wt', 'waiting', 81, 82, c, 28);
@@ -229,7 +229,7 @@ if __name__ == "__main__":
   });
 }
 
-/* ---------- 18 BUSINESS ---------- */
+/* ---------- BUSINESS ---------- */
 {
   const X = [14, 38, 62, 86], Y = [16, 38, 60], D = [['Item', 'Qty', 'Price', 'Total'], ['Pen', 10, 12, 120], ['Bag', 2, 450, 900]];
   const G = (rows, tot = 0, hot = () => '') => D.slice(0, rows).flatMap((r, i) => r.map((v, j) => i && j === 3 && i > tot ? null : n(`c${i}${j}`, v, X[j], Y[i], hot(i, j) || (i ? '' : 'dimhead'), 21)).filter(Boolean));
@@ -265,7 +265,7 @@ if __name__ == "__main__":
   });
 }
 
-/* ---------- 19 SCRIPTING ---------- */
+/* ---------- SCRIPTING ---------- */
 {
   const z = (j, t) => [n('zd', 'downloads', 22, 50, 'zone', 40, 88), ...(j ? [n('zj', 'jpg', 73, 29, 'zone', 46, 46)] : []), ...(t ? [n('zt', 'txt', 73, 77, 'zone', 46, 34)] : [])];
   const f = (a, b, c) => [n('f1', 'cat.jpg', ...a), n('f2', 'list.txt', ...b), n('f3', 'trip.jpg', ...c)], A = [22, 32], B = [22, 54], Cc = [22, 76], A2 = [73, 25], C2 = [73, 41], B2 = [73, 79];
@@ -308,11 +308,11 @@ const LEARN = [
   [['Python tutorial: an informal introduction', PYDOC + 'tutorial/introduction.html']],
   [['Python tutorial: numbers and text', PYDOC + 'tutorial/introduction.html#using-python-as-a-calculator'], ['Built-in functions: input, int, str and more', PYDOC + 'library/functions.html']],
   [['Python tutorial: text', PYDOC + 'tutorial/introduction.html#text'], ['All string methods', PYDOC + 'library/stdtypes.html#string-methods']],
-  [['Python tutorial: if statements', PYDOC + 'tutorial/controlflow.html#if-statements']],
+  [['Python tutorial: if statements', PYDOC + 'tutorial/controlflow.html#if-statements'], ['W3Schools: match', 'https://www.w3schools.com/python/python_match.asp']],
   [['Python tutorial: for loops', PYDOC + 'tutorial/controlflow.html#for-statements'], ['Python tutorial: range()', PYDOC + 'tutorial/controlflow.html#the-range-function']],
   [['Python tutorial: more on lists', PYDOC + 'tutorial/datastructures.html#more-on-lists']],
   [['Python tutorial: dictionaries', PYDOC + 'tutorial/datastructures.html#dictionaries']],
-  [['Python tutorial: defining functions', PYDOC + 'tutorial/controlflow.html#defining-functions']],
+  [['Python tutorial: defining functions', PYDOC + 'tutorial/controlflow.html#defining-functions'], ['W3Schools: *args and **kwargs', 'https://www.w3schools.com/python/python_args_kwargs.asp'], ['W3Schools: lambda', 'https://www.w3schools.com/python/python_lambda.asp']],
   [['Python tutorial: errors and exceptions', PYDOC + 'tutorial/errors.html'], ['Python tutorial: reading and writing files', PYDOC + 'tutorial/inputoutput.html#reading-and-writing-files']],
   [['NumPy: the absolute basics for beginners', 'https://numpy.org/doc/stable/user/absolute_beginners.html']],
   [['10 minutes to pandas', 'https://pandas.pydata.org/docs/user_guide/10min.html'], ['pandas: selecting data', 'https://pandas.pydata.org/docs/user_guide/indexing.html']],

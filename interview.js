@@ -1,12 +1,12 @@
 // The welcome interview (#/start). The answers choose a path through the lessons. They stay in this browser.
-// Lesson numbers in a path are the ones on the course map; 22 is the final test.
+// Lesson numbers in a path are the ones on the course map; 27 is the final test.
 var course_interview = (() => {
-const KEY = 'py2ds-about', BASICS = [1, 2, 3, 4, 5, 6, 7, 8, 9], ALL = Array.from({ length: 22 }, (_, i) => i + 1);
+const KEY = 'py2ds-about', BASICS = [1, 2, 3, 4, 5, 6, 7, 8, 9], ALL = Array.from({ length: 27 }, (_, i) => i + 1);
 const WHY = {
-  data: { t: 'To work with data', goal: 'work with data', path: [...BASICS, 10, 11, 12, 13, 14, 15, 16], say: 'Good choice. Python is one of the main languages for data work.', plan: 'You will learn the basics first, then tables, dates, charts and machine learning.' },
-  office: { t: 'To save time on boring tasks', goal: 'save time on boring tasks', path: [...BASICS, 21, 20, 11], say: 'I like that. Repeating the same job by hand is exactly what Python is for.', plan: 'After the basics you go straight to scripts that sort files, then Excel files, then tables with pandas.' },
-  apps: { t: 'To build websites or apps', goal: 'build websites and apps', path: [...BASICS, 17, 19], say: 'Lovely. It feels good to make something other people can use.', plan: 'After the basics you go straight to web apps and desktop apps. Both have a project for your own computer.' },
-  money: { t: 'To understand money and finance', goal: 'understand money with Python', path: [...BASICS, 18, 10, 11, 12, 13, 14, 15], say: 'Useful. Python is good at careful sums that repeat every month.', plan: 'After the basics you go to the finance lesson, then number tools, tables, cleaning data, dates and charts.' },
+  data: { t: 'To work with data', goal: 'work with data', path: [...BASICS, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21], say: 'Good choice. Python is one of the main languages for data work.', plan: 'You will learn the basics first, then files, tables, dates, databases, charts and machine learning.' },
+  office: { t: 'To save time on boring tasks', goal: 'save time on boring tasks', path: [...BASICS, 11, 12, 26, 25, 15], say: 'I like that. Repeating the same job by hand is exactly what Python is for.', plan: 'After the basics you learn about modules and files. Then come scripts that sort files, Excel files, and tables with pandas.' },
+  apps: { t: 'To build websites or apps', goal: 'build websites and apps', path: [...BASICS, 10, 12, 13, 19, 22, 24], say: 'Lovely. It feels good to make something other people can use.', plan: 'After the basics you learn about files, classes and databases, and then you build web apps and desktop apps. The last two have a project for your own computer.' },
+  money: { t: 'To understand money and finance', goal: 'understand money with Python', path: [...BASICS, 11, 23, 14, 15, 16, 17, 18, 20], say: 'Useful. Python is good at careful sums that repeat every month.', plan: 'After the basics you learn about modules and go to the finance lesson, then number tools, tables, cleaning data, dates and charts.' },
   career: { t: 'For school or a job', goal: 'use Python for school or a job', path: ALL, say: 'That is a strong reason. A wide base will help you there.', plan: 'You will take the whole course in order, and finish with the final test.' },
   curious: { t: 'I am just curious', goal: 'see what Python can do', path: ALL, say: 'Curiosity is a fine reason to start.', plan: 'You will take the whole course in order. Change your answers any time you find something you like.' }
 };
@@ -75,7 +75,7 @@ function done() {
 }
 function result(focus) {
   const p = plan(), box = $('#interview'), head = `${p.name ? p.name + ', here' : 'Here'} is your plan`, first = p.path[0];
-  const time = `Your path has ${p.path.length} ${p.path.includes(22) ? 'parts' : 'lessons'}. At that pace it takes about ${p.days} days. This is only a rough guide.`;
+  const time = `Your path has ${p.path.length} ${p.path.includes(27) ? 'parts' : 'lessons'}. At that pace it takes about ${p.days} days. This is only a rough guide.`;
   spoken = named => `Thank you. ${named ? head : 'Here is your plan'}. ${p.tips.join(' ')} ${time}`;
   box.innerHTML = `<div class="ivtop">${window.teacher?.face || ''}<p id="isay">Thank you. I have what I need.</p></div>
   <div class="card"><h2 id="iq" tabindex="-1">${esc(head)}</h2><p><b>Your goal:</b> ${esc(p.goal)}.</p>${p.dream ? `<p><b>Your dream project:</b> ${esc(p.dream)}</p>` : ''}

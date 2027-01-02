@@ -3,19 +3,19 @@ var course_next = (() => {
 // id: the tutorial in tutorials.js. uses: lesson numbers. more: programs to try without a tutorial.
 const IDEAS = [
   { id: 'expenses', name: 'Expense tracker', uses: [5, 6, 7, 8, 9], what: 'Add what you spend, save it to a file, and see the total for each category.', more: 'Number guessing game, password generator, unit converter' },
-  { id: 'attendance', name: 'Attendance report', uses: [11, 12, 13, 14, 15], what: 'Combine a class list with attendance dates, and find out who is often absent.', more: 'Sales report, survey results, weather trends' },
-  { id: 'prices', name: 'Price predictor', uses: [11, 12, 15, 16], what: 'Learn from past prices, such as houses or used phones, and estimate a new one.', more: 'Predict ice cream sales from the temperature, sort flowers by size' },
-  { id: 'news', name: 'Class announcements page', uses: [7, 8, 17], what: 'A small website that shows the latest news of your class or club.', more: 'Online quiz, simple personal site' },
-  { id: 'savings', name: 'Savings planner', uses: [5, 8, 18], what: 'Type a goal and a monthly amount, and see how many months it takes.', more: 'Loan calculator, monthly budget' },
-  { id: 'flashcards', name: 'Flashcards', uses: [6, 8, 19], what: 'A window that shows a question, and turns the card when you click.', more: 'Stock counter, tip calculator' },
-  { id: 'stocklist', name: 'Inventory list', uses: [7, 8, 20], what: 'Keep a list of items in Excel, and get a warning when something is running low.', more: 'Invoice maker, monthly Excel report' },
-  { id: 'photos', name: 'Photo organizer', uses: [5, 8, 21], what: 'Copy your photos into one folder for each month, with tidy names.', more: 'Tidy a downloads folder, back up a folder' }
+  { id: 'attendance', name: 'Attendance report', uses: [15, 16, 17, 18, 20], what: 'Combine a class list with attendance dates, and find out who is often absent.', more: 'Sales report, survey results, weather trends' },
+  { id: 'prices', name: 'Price predictor', uses: [15, 16, 20, 21], what: 'Learn from past prices, such as houses or used phones, and estimate a new one.', more: 'Predict ice cream sales from the temperature, sort flowers by size' },
+  { id: 'news', name: 'Class announcements page', uses: [7, 8, 22], what: 'A small website that shows the latest news of your class or club.', more: 'Online quiz, simple personal site' },
+  { id: 'savings', name: 'Savings planner', uses: [5, 8, 23], what: 'Type a goal and a monthly amount, and see how many months it takes.', more: 'Loan calculator, monthly budget' },
+  { id: 'flashcards', name: 'Flashcards', uses: [6, 8, 24], what: 'A window that shows a question, and turns the card when you click.', more: 'Stock counter, tip calculator' },
+  { id: 'stocklist', name: 'Inventory list', uses: [7, 8, 25], what: 'Keep a list of items in Excel, and get a warning when something is running low.', more: 'Invoice maker, monthly Excel report' },
+  { id: 'photos', name: 'Photo organizer', uses: [5, 8, 26], what: 'Copy your photos into one folder for each month, with tidy names.', more: 'Tidy a downloads folder, back up a folder' }
 ];
 const LATER = [
   { want: 'Websites with accounts and saved data', learn: 'HTML and CSS, databases (SQL), and login security', links: [['MDN: learn web development', 'https://developer.mozilla.org/en-US/docs/Learn_web_development'], ['Flask tutorial: build a blog', 'https://flask.palletsprojects.com/en/stable/tutorial/'], ['Python and SQLite', 'https://docs.python.org/3/library/sqlite3.html']] },
   { want: 'Phone apps', learn: 'Flutter, or Kotlin for Android and Swift for iPhone', links: [['Flutter documentation', 'https://docs.flutter.dev/'], ['Android courses', 'https://developer.android.com/courses']] },
   { want: 'Games', learn: 'Pygame for small games, or Godot for larger ones', links: [['Pygame documentation', 'https://www.pygame.org/docs/'], ['Godot introduction', 'https://docs.godotengine.org/en/stable/getting_started/introduction/']] },
-  { want: 'Data work', learn: 'SQL, more statistics and more machine learning. Then finish three to five projects that you can show', links: [['pandas user guide', 'https://pandas.pydata.org/docs/user_guide/index.html'], ['scikit-learn user guide', 'https://scikit-learn.org/stable/user_guide.html'], ['SQL as SQLite understands it', 'https://www.sqlite.org/lang.html']] }
+  { want: 'Data work', learn: 'More SQL, more statistics and more machine learning. Then finish three to five projects that you can show', links: [['pandas user guide', 'https://pandas.pydata.org/docs/user_guide/index.html'], ['scikit-learn user guide', 'https://scikit-learn.org/stable/user_guide.html'], ['SQL as SQLite understands it', 'https://www.sqlite.org/lang.html']] }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), $ = q => document.querySelector(q);
 

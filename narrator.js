@@ -50,6 +50,31 @@ const TEACH = [
 
 /* Turn code symbols into words that a voice can say. The subtitles keep the original text. */
 const SAY = {
+  'When you write, put \\n where a new line must start.': 'When you write, put a backslash and the letter N where a new line must start.',
+  'The sign & keeps what is in both sets.': 'The and sign keeps what is in both sets.',
+  'The sign | joins them.': 'The bar sign joins them.',
+  'For an empty set, write set(), because empty curly brackets make a dictionary.': 'For an empty set, write the word set with empty round brackets, because empty curly brackets make a dictionary.',
+  'The short names np and pd are used everywhere in data science.': 'The short names N P and P D are used everywhere in data science.',
+  'And every file you write is a module too: a file named tools.py can be used with import tools.': 'And every file you write is a module too. If you save a file with the name tools, other programs can use it with import tools.',
+  'Python finds your own random.py first and imports that, so randint is missing and you get an AttributeError.': 'Python finds your own file named random first and imports that, so rand int is missing and you get an attribute error.',
+  'Call it dice.py instead.': 'Call it dice instead.',
+  'randint(1, 6) picks a whole number from 1 to 6.': 'rand int picks a whole number from 1 to 6.',
+  'open() with "w" makes a new file for writing.': 'Open, with the letter W, makes a new file for writing.',
+  'json.load() reads the text and builds a real dictionary again.': 'Jason dot load reads the text and builds a real dictionary again.',
+  'json.dump() writes the dictionary into the file as text.': 'Jason dot dump writes the dictionary into the file as text.',
+  'Without a letter, or with "r", you read.': 'Without a letter, or with the letter R, you read.',
+  'With "w" you start a new empty file.': 'With the letter W you start a new empty file.',
+  'With "a" you add to the end and keep what is there.': 'With the letter A you add to the end and keep what is there.',
+  '"w" erases the old content at once.': 'The letter W erases the old content at once.',
+  'Use "a" when you want to add something.': 'Use the letter A when you want to add something.',
+  'ana.add(90) uses a function of the class, which is called a method.': 'Ana dot add uses a function of the class, which is called a method.',
+  'When you write text.upper() or nums.append(5), you call a method of an object.': 'When you turn a text into capitals with upper, or add to a list with append, you call a method of an object.',
+  'Without the special method __str__, print shows only the class name and a long code.': 'Without the special method named string, with two underscores on each side, print shows only the class name and a long code.',
+  'Write def speak(self):': 'Write the word self in the brackets.',
+  'Give a file name instead of :memory:, and call commit() after every change that you want to keep.': 'Give a file name instead of memory, and call commit after every change that you want to keep.',
+  'There is only one row in this answer, so fetchone() is enough.': 'There is only one row in this answer, so fetch one is enough.',
+  'fetchall() brings the answer back.': 'fetch all brings the answer back.',
+  'read_sql() turns the answer into a pandas table, so you can clean it and draw charts from it.': 'Read S Q L turns the answer into a pandas table, so you can clean it and draw charts from it.',
   'For each category, largest first, it prints a line such as Food: 200.00 (80%).': 'For each category, largest first, it prints a line with the name, the total, and its share in percent.',
   'pop(0) takes the first card out of the deck.': 'pop with a zero takes the first card out of the deck.',
   'Add the route /news/ followed by a whole number.': 'Add a route with the word news, followed by a whole number.',
@@ -84,7 +109,9 @@ const SAY = {
   'Use & for and, | for or.': 'Use the ampersand for and, and the vertical bar for or.',
   'shape tells you the size as (rows, columns).': 'Shape tells you the size: rows first, then columns.'
 };
-const speakable = t => SAY[t] || t.replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1, with $2 and $3').replace(/\b(show|save|load)\(\)/g, 'the function $1').replace('groupby("team")', 'group by team')
+const speakable = t => SAY[t] || t.replace(/\\([a-z])\b/g, (m, c) => 'backslash ' + c.toUpperCase()).replace(/\{(\d)\}/g, 'the $1 in curly brackets').replace(/__(?!init)(\w+?)__/g, 'double underscore $1').replace(/"--"/g, 'two dashes')
+  .replace(/\b(pen)(up|down)\b/g, '$1 $2').replace(/\bgoto\b/g, 'go to').replace(/\bpopleft\b/g, 'pop left').replace(/\bfindall\b/g, 'find all').replace(/\bfullmatch\b/g, 'full match').replace(/\bon(key|timer)\b/g, 'on $1').replace(/\bStandardScaler\b/g, 'standard scaler').replace(/\bGridSearchCV\b/g, 'grid search C V')
+  .replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1, with $2 and $3').replace(/\b(show|save|load)\(\)/g, 'the function $1').replace('groupby("team")', 'group by team')
   .replace(/(^|\s)\/(?! \d)(\w*)(?:\/(\w+))?/g, (m, a, b, c) => a + 'slash' + (b ? ' ' + b : '') + (c ? ' slash ' + c : '')).replace(/\bopenpyxl\b/g, 'open pie X L').replace(/\bpathlib\b/g, 'path lib').replace(/\bPyInstaller\b/g, 'pie installer').replace(/\bTkinter\b/g, 'T K inter').replace(/\bmkdir\b/g, 'make dir').replace(/\.?\bjpg\b/g, m => (m[0] === '.' ? ' dot ' : '') + 'jay peg').replace(/\biter_rows\b/g, 'iter rows').replace(/exist_ok=True/g, 'exist O K equals True')
   .replace(/([a-z])\.([a-z])/gi, '$1 dot $2').replace(/\b(\w+)\(([a-z]+)\)/gi, '$1 of $2').replace(/ZeroDivisionError/g, 'zero division error')
   .replace(/(\w)\("(\w+)"\)/g, '$1 of "$2"').replace(/\b([a-z_.]+)\((\d+), (\d+)\)/gi, '$1 $2, $3').replace(/\b(range|append|remove|insert)\((\d+)\)/g, '$1 $2').replace(/\b(str|int)\((\d+)\)/g, '$1 of $2')
@@ -94,7 +121,7 @@ const speakable = t => SAY[t] || t.replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1
   .replace(/(^|[\s,(])-(?=\d)/g, '$1minus ').replace(/["{}\[\]]/g, '').replace(/_/g, ' ').replace(/\bf-string\b/g, 'f string')
   .replace(/\bnp\b/g, 'N P').replace(/\bis_?na\b/gi, 'is N A').replace(/\bdropna\b/g, 'drop N A').replace(/\bfillna\b/g, 'fill N A').replace(/\bNaN\b/g, 'N, a, N').replace(/\bgroupby\b/g, 'group by')
   .replace(/\bNumPy\b/gi, 'num pie').replace(/\belif\b/g, 'else if').replace(/\blinspace\b/g, 'lin space').replace(/\barange\b/g, 'a range').replace(/\bCSV\b/g, 'C S V').replace(/scikit-learn/g, 'sy kit learn').replace(/\bdf\b/g, 'D F').replace(/\blen\b/g, 'length')
-  .replace(/([a-z])(Error)\b/g, '$1 $2').replace(/\bDataFrame\b/g, 'data frame').replace(/([a-z])_([a-z])/gi, '$1 $2').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim();
+  .replace(/\bFileNotFoundError\b/g, 'file not found error').replace(/([a-z])(Error)\b/g, '$1 $2').replace(/\bDataFrame\b/g, 'data frame').replace(/([a-z])_([a-z])/gi, '$1 $2').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim();
 const sentences = t => t.split(/(?<=[.?!])\s+(?=[A-Z0-9"])/);
 
 // The avatars. In each one the eyes (.lids, around 47,40) blink and the mouth (.mouth, around 47,60) moves while the voice speaks.
@@ -128,9 +155,11 @@ function speak(text, then, told) {
   let heard = false; const count = () => { const t0 = performance.now(); told?.(0); const beat = setInterval(() => { if (over || heard || my !== token) return clearInterval(beat); told?.(Math.min(1, (performance.now() - t0) / (t.length * 65 / rate))) }, 120) };
   if (!synth || !v) { count(); clock = setTimeout(end, ms); return }
   utter = new SpeechSynthesisUtterance(t); utter.voice = v; utter.lang = v.lang; utter.rate = rate; utter.pitch = 1.05;
-  utter.onstart = () => { if (my !== token) return; document.body.classList.add('talking'); count() };
+  let began = false; const asked = performance.now();
+  utter.onstart = () => { if (my !== token) return; began = true; document.body.classList.add('talking'); count() };
   utter.onboundary = e => { if (my !== token || e.name === 'sentence') return; heard = true; told?.(e.charIndex / t.length) };
-  utter.onend = end; utter.onerror = e => { if (over || my !== token) return; if (!v.localService && !offline && !/interrupted|cancel|not-allowed/.test(e.error) && synth.getVoices().some(x => x.localService && /^en/i.test(x.lang))) { over = true; clearTimeout(clock); offline = true; fill(); return speak(text, then, told) } if (!/interrupted|cancel/.test(e.error)) { clearTimeout(clock); clock = setTimeout(end, ms) } };
+  // A phone without a working voice may say "finished" at once. Then keep the sentence on the screen long enough to read it.
+  utter.onend = () => { const rest = ms - (performance.now() - asked); if (began || rest <= 0) return end(); if (over || my !== token) return; clearTimeout(clock); count(); clock = setTimeout(end, rest) }; utter.onerror = e => { if (over || my !== token) return; if (!v.localService && !offline && !/interrupted|cancel|not-allowed/.test(e.error) && synth.getVoices().some(x => x.localService && /^en/i.test(x.lang))) { over = true; clearTimeout(clock); offline = true; fill(); return speak(text, then, told) } if (!/interrupted|cancel/.test(e.error)) { clearTimeout(clock); clock = setTimeout(end, ms) } };
   clock = setTimeout(end, ms * 2.2 + 5000);
   synth.speak(utter);
 }
@@ -232,7 +261,7 @@ function finish() { close(); $('#teach')?.replaceChildren('Teach me again') }
 function start(p) { close(); if (!p.length) return; plan = p; at = line = 0; sound = true; bar.hidden = false; document.body.classList.add('taught'); play() }
 
 function lessonPlan(i) {
-  const l = [...course.LESSONS, course.FINAL][i], T = l.teach || (l === course.FINAL ? TEACH.at(-1) : TEACH[i > 13 ? i - 2 : i]) /* lessons 13 and 14 bring their own words */, h1 = () => $('h1'), out = [{ text: T.open, el: h1 }, { text: l.intro, el: h1 }];
+  const l = course.PAGES[i], T = l.teach || (l === course.FINAL ? TEACH.at(-1) : TEACH[course.LESSONS.filter(x => !x.teach).indexOf(l)]) /* newer lessons bring their own words */, h1 = () => $('h1'), out = [{ text: T.open, el: h1 }, { text: l.intro, el: h1 }];
   if (l.steps) {
     const player = () => $('.player');
     l.steps.forEach((st, k) => {

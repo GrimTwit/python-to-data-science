@@ -274,7 +274,7 @@ plt.show()
   const M = (c = []) => [n('h1', 'id', 10, 10, 'lab'), n('h2', 'absent', 30, 10, 'lab'), ...[[1, 0], [2, 1], [2, 1]].flatMap(([a, b], i) => [n('i' + i, a, 10, 26 + i * 17, c[i] || '', 12), n('a' + i, b, 30, 26 + i * 17, c[i] || '', 12)])];
   const N = (c = '') => [n('h3', 'name', 52, 10, 'lab'), ...['Ana', 'Ben', 'Ben'].map((t, i) => n('n' + i, t, 52, 26 + i * 17, c, 18))], K = [n('k1', '1 is Ana', 84, 26, '', 28), n('k2', '2 is Ben', 84, 43, '', 28)];
   PROJECTS.push({
-    id: 'attendance', name: 'Attendance report', after: 15, idea: true,
+    id: 'attendance', name: 'Attendance report', after: 20, idea: true,
     intro: 'Combine a class list with attendance marks, and find out who is often absent and whether it is getting worse. All the students are invented.',
     open: 'A teacher marks attendance every day. After a few months there are hundreds of marks, and nobody can see the pattern any more. In this tutorial you make Python find it.',
     demo: { code: 'import pandas as pd\nnames = pd.DataFrame({"id": [1, 2], "name": ["Ana", "Ben"]})\nmarks = pd.DataFrame({"id": [1, 2, 2], "absent": [0, 1, 1]})\nfull = marks.merge(names, on="id")\ncount = full.groupby("name")["absent"].sum()\nprint(count.to_dict())', steps: [
@@ -491,7 +491,7 @@ print(predict_price(20, 128))
   const s1 = im(PLT, PDI) + plot, s2 = im(PLT, PDI, LR, TT) + plot + fit, s3 = im(PLT, PDI, LR, ME, TT) + plot + fit + measure, s4 = s3 + ask;
   const px = a => 15 + a * 14, dots = (c = '') => [18, 16, 14, 12].map((p, i) => n('d' + i, '', px(i + 1), 90 - p * 4, 'dot ' + c)), ax = [n('ay', 'price', 12, 10, 'lab'), n('ax', 'age', 88, 90, 'lab')];
   PROJECTS.push({
-    id: 'prices', name: 'Price predictor', after: 16, idea: true,
+    id: 'prices', name: 'Price predictor', after: 21, idea: true,
     intro: 'Let Python learn from the prices of used phones, and estimate the price of another one. You also measure how wrong it usually is. All the prices are invented.',
     open: 'You want to sell your old phone. What is a fair price? You could look at what similar phones cost. That is exactly what we will teach the computer to do.',
     demo: { code: 'from sklearn.linear_model import LinearRegression\nage = [[1], [2], [3], [4]]\nprice = [18, 16, 14, 12]\nmodel = LinearRegression()\nmodel.fit(age, price)\nprint(round(model.predict([[5]])[0], 1))', steps: [
@@ -662,7 +662,7 @@ print(visitor.get("/").text)
 `;
   const Z = [n('zb', 'Browser', 17, 50, 'zone', 30, 88), n('za', 'Flask app', 67, 50, 'zone', 62, 88)];
   PROJECTS.push({
-    id: 'news', name: 'Class announcements page', after: 17, idea: true,
+    id: 'news', name: 'Class announcements page', after: 22, idea: true,
     intro: 'Build a small website that shows the latest news of a class or club. At the end you can add announcements with a form in your own browser.',
     open: 'Think of the notice board at school. Somebody pins a message on it, and everybody can read it. In this tutorial you build that board as a small website.',
     demo: { code: 'from flask import Flask\napp = Flask(__name__)\nnews = ["No class on Friday"]\n\n@app.route("/")\ndef home():\n    return "<h1>" + news[0] + "</h1>"\n\nprint(app.test_client().get("/").text)', steps: [
@@ -849,7 +849,7 @@ for monthly in [1000, 2000, 4000]:
 `;
   const bars = k => [n('g', 'goal 3000', 84, 24, 'lab'), ...[1, 2, 3].slice(0, k).flatMap(i => [n('b' + i, '', i * 20, 88, 'bar' + (i === k ? ' hot' : ''), 13, i * 21), n('t' + i, i * 1000, i * 20, 80 - i * 21, 'lab'), n('m' + i, 'month ' + i, i * 20, 95, 'lab')])], G = [['g', 4, 25, 72, 25, 'hotline']];
   PROJECTS.push({
-    id: 'savings', name: 'Savings planner', after: 18, idea: true,
+    id: 'savings', name: 'Savings planner', after: 23, idea: true,
     intro: 'Type a goal and a monthly amount, and find out how long it takes to get there. It teaches the calculation and does not tell you what to do with your money.',
     open: 'A new bicycle, a laptop, or a trip. Big goals feel far away until you know the number of months. In this tutorial you build a program that counts them for you.',
     demo: { code: 'goal = 3000\nsaved = 0\nmonths = 0\nwhile saved < goal:\n    saved += 1000\n    months += 1\nprint(months)', steps: [
@@ -1022,7 +1022,7 @@ while deck:
 `;
   const row = (L, c = []) => L.map((t, i) => n(t, t, 20 + i * 24, 40, c[i] || '', 20));
   PROJECTS.push({
-    id: 'flashcards', name: 'Flashcards', after: 19, idea: true,
+    id: 'flashcards', name: 'Flashcards', after: 24, idea: true,
     intro: 'Study words with cards that turn. Cards you do not know come back later. At the end you get a real window with buttons.',
     open: 'You learn words faster when the difficult ones come back more often. That is the secret of flashcards. First we build the thinking part, which we can test here. The finished program then puts it in a window.',
     demo: { code: 'deck = ["dog", "cat", "sun"]\ncard = deck.pop(0)\ndeck.append(card)\nprint(deck)\ncard = deck.pop(0)\nprint(deck)', steps: [
@@ -1229,7 +1229,7 @@ print("Report saved")
 `;
   const it = (c = []) => ['Pen: 4', 'Bag: 25', 'Glue: 7'].map((t, i) => n('i' + i, t, 24, 26 + i * 22, c[i] || '', 32)), low = L => [n('h', 'low', 74, 10, 'lab'), ...L.map((t, i) => n('w' + i, t, 74, 26 + i * 22, 'good', 28))];
   PROJECTS.push({
-    id: 'stocklist', name: 'Inventory list', after: 20, idea: true,
+    id: 'stocklist', name: 'Inventory list', after: 25, idea: true,
     intro: 'Keep a list of items in Excel, add and remove stock, and get a report of everything that is running low.',
     open: 'A shop, a classroom or a kitchen has the same problem. You notice that something is finished only when you need it. In this tutorial, Python counts for you and warns you in time.',
     demo: { code: 'stock = {"Pen": 4, "Bag": 25, "Glue": 7}\nlow = []\nfor item, quantity in stock.items():\n    if quantity < 10:\n        low.append(item)\nprint(low)', steps: [
@@ -1477,7 +1477,7 @@ print("Copied the second time:", copy_all(plan))
 `;
   const F = (c = []) => [n('ho', 'your files', 24, 14, 'lab'), n('f1', 'beach.jpg', 24, 36, c[0] || '', 34), n('f2', 'cat.png', 24, 62, c[1] || '', 34)], T = (k, c = '') => [n('hn', 'new names', 74, 14, 'lab'), ...(k ? [n('t1', 'photo_001.jpg', 74, 36, k === 1 ? c : '', 40)] : []), ...(k > 1 ? [n('t2', 'photo_002.png', 74, 62, c, 40)] : [])];
   PROJECTS.push({
-    id: 'photos', name: 'Photo organizer', after: 21, idea: true,
+    id: 'photos', name: 'Photo organizer', after: 26, idea: true,
     intro: 'Sort a messy folder of photos into one folder for each month, with tidy names. The program only makes copies, so your own photos stay safe.',
     open: 'Hundreds of photos in one folder, with names that mean nothing. You could sort them by hand for a whole evening. In this tutorial we let Python do it, and we do it carefully, because photos cannot be replaced.',
     demo: { code: 'files = ["beach.jpg", "cat.png"]\nfor i, name in enumerate(files, start=1):\n    ending = name.split(".")[-1]\n    print(name, "to", f"photo_{i:03}.{ending}")', steps: [
