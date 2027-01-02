@@ -109,12 +109,7 @@ const SAY = {
   'Use & for and, | for or.': 'Use the ampersand for and, and the vertical bar for or.',
   'shape tells you the size as (rows, columns).': 'Shape tells you the size: rows first, then columns.'
 };
-// The database lessons need other words: a star or a slash means something else in SQL.
-const sqlWords = t => t.replace(/127\.0\.0\.1/g, '127 dot 0 dot 0 dot 1').replace(/\{\{.*?\}\}/g, 'the curly brackets').replace(/@(\w+)/g, '$1').replace(/\$(\w+)/g, '$1').replace(/->/g, ' arrow ').replace(/::/g, ' ')
-  .replace(/(^|\s)\/(?=\w)/g, '$1slash ').replace(/(\w)\/(?=\w)/g, '$1 slash ').replace(/(^|\s)\.env\b/g, '$1dot env').replace(/\.blade\.php\b/g, ' dot blade dot P H P').replace(/(\w)\.php\b/g, '$1 dot P H P')
-  .replace(/\bphp-practice\b/g, 'P H P practice').replace(/\bPHP\b/gi, 'P H P').replace(/\bHTML\b/g, 'H T M L').replace(/\bSQLite\b/g, 'S Q Lite').replace(/\bMySQL\b/g, 'my S Q L').replace(/\b(SQL|DDL|DML|DCL|TCL|DQL)\b/g, m => m.split('').join(' ')).replace(/\bid\b/g, 'I D').replace(/\bINT\b/g, 'integer').replace(/\bVARCHAR\b/g, 'var char').replace(/\bLgal\b/g, 'the wrong name').replace(/\bphpMyAdmin\b/g, 'P H P my admin').replace(/\bcsrf\b/gi, 'C S R F').replace(/\bXAMPP\b/g, 'zamp')
-  .replace(/(\w)\(\)/g, '$1').replace(/["{}\[\]]/g, '').replace(/_/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim();
-const speakable = t => course.sql ? sqlWords(t) : SAY[t] || t.replace(/\\([a-z])\b/g, (m, c) => 'backslash ' + c.toUpperCase()).replace(/\{(\d)\}/g, 'the $1 in curly brackets').replace(/__(?!init)(\w+?)__/g, 'double underscore $1').replace(/"--"/g, 'two dashes')
+const speakable = t => SAY[t] || t.replace(/\\([a-z])\b/g, (m, c) => 'backslash ' + c.toUpperCase()).replace(/\{(\d)\}/g, 'the $1 in curly brackets').replace(/__(?!init)(\w+?)__/g, 'double underscore $1').replace(/"--"/g, 'two dashes')
   .replace(/\b(pen)(up|down)\b/g, '$1 $2').replace(/\bgoto\b/g, 'go to').replace(/\bpopleft\b/g, 'pop left').replace(/\bfindall\b/g, 'find all').replace(/\bfullmatch\b/g, 'full match').replace(/\bon(key|timer)\b/g, 'on $1').replace(/\bStandardScaler\b/g, 'standard scaler').replace(/\bGridSearchCV\b/g, 'grid search C V')
   .replace(/\b(\w+)\(([a-z]+), ([a-z]+)\)/g, '$1, with $2 and $3').replace(/\b(show|save|load)\(\)/g, 'the function $1').replace('groupby("team")', 'group by team')
   .replace(/(^|\s)\/(?! \d)(\w*)(?:\/(\w+))?/g, (m, a, b, c) => a + 'slash' + (b ? ' ' + b : '') + (c ? ' slash ' + c : '')).replace(/\bopenpyxl\b/g, 'open pie X L').replace(/\bpathlib\b/g, 'path lib').replace(/\bPyInstaller\b/g, 'pie installer').replace(/\bTkinter\b/g, 'T K inter').replace(/\bmkdir\b/g, 'make dir').replace(/\.?\bjpg\b/g, m => (m[0] === '.' ? ' dot ' : '') + 'jay peg').replace(/\biter_rows\b/g, 'iter rows').replace(/exist_ok=True/g, 'exist O K equals True')
@@ -276,8 +271,7 @@ function lessonPlan(i) {
     l.notes.forEach(([h, p], k) => out.push({ text: `${k ? '' : 'Here are some things that are good to know. '}${h}${/[?!.]$/.test(h) ? '' : '.'} ${p}`, el: () => document.querySelectorAll('.three>div')[k] }));
     out.push({ text: 'Now watch out for this common mistake. ' + l.mistake[1], el: () => $('.err') });
   }
-  out.push({ text: T.close }, l.db ? { text: 'Now it is your turn. Follow the steps on your computer, answer the questions, and finish the challenge. I will read the feedback to you.', el: () => $('#pc') || $('#tally') }
-    : { text: 'Now it is your turn. Answer the questions, then write your own program. I will read the feedback to you.', el: () => $('#tally') });
+  out.push({ text: T.close }, { text: 'Now it is your turn. Answer the questions, then write your own program. I will read the feedback to you.', el: () => $('#tally') });
   return out;
 }
 
@@ -321,7 +315,7 @@ new MutationObserver(ms => {
   document.querySelectorAll('.q').forEach(addListen);
   if (!sound || running) return;
   for (const m of ms) { const f = (m.target.closest ? m.target : m.target.parentElement)?.closest('.fb') || [...m.addedNodes].find(x => x.matches?.('.fb.yes,.fb.no'));
-    if (f?.matches('.yes,.no') || (f && f.closest('.q') && f.textContent)) { let t = f.textContent; if (/^Python stopped/.test(t) && !pick()?.localService) t = 'Python stopped. Read the message on the screen.'; if (course.sql && /^Not yet/.test(t) && !pick()?.localService) t = 'Not yet. Read the message on the screen.'; /* an error can quote the learner's own words, and online voices are made elsewhere */ if (t && t !== last) { last = t; hush(); read(sentences(t)); setTimeout(() => last = '', 300) } return } }
+    if (f?.matches('.yes,.no') || (f && f.closest('.q') && f.textContent)) { let t = f.textContent; if (/^Python stopped/.test(t) && !pick()?.localService) t = 'Python stopped. Read the message on the screen.'; /* an error can quote the learner's own words, and online voices are made elsewhere */ if (t && t !== last) { last = t; hush(); read(sentences(t)); setTimeout(() => last = '', 300) } return } }
 }).observe($('#app'), { childList: true, subtree: true });
 synth?.addEventListener?.('voiceschanged', fill);
 addEventListener('course:page', mount); addEventListener('pagehide', hush);
