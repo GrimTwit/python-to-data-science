@@ -108,32 +108,39 @@ label{font-weight:600;font-size:15px}select{width:auto;min-height:44px;font-fami
 @media(orientation:landscape) and (max-height:480px){#teacher .prof{display:none}#teacher{padding-top:6px;padding-bottom:6px}#sub{font-size:16px;margin:0 0 4px}#teacher button{padding:4px 12px;min-height:36px}
  .taught .player{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.taught .code{max-height:calc(100vh - 130px);overflow-y:auto}.taught .stage{aspect-ratio:auto!important;height:calc(100vh - 130px)}}
 @media(max-width:340px){.nd{padding:.4em .15em;font-size:12px}}
+/* show -> and <> exactly as they are typed */
+code,pre,textarea,input,.mono,.nd,.tile,.screen{font-variant-ligatures:none}
+/* database lessons: steps on the learner's computer */
+.todo{list-style:none;padding:0;margin:20px 0 0;max-width:900px;counter-reset:t}.todo>li{counter-increment:t;position:relative;padding:0 0 26px 52px;margin:0}.todo>li:before{content:counter(t);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}.todo p{margin:.2em 0 10px;max-width:none}
+.cb{border-radius:12px;overflow:hidden;background:var(--panel);margin-top:10px}.panel .cb{background:var(--card)}.cb>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 0 14px;font-size:14px;font-weight:600;color:var(--soft);overflow-wrap:anywhere}.cb button{flex:none;min-height:38px;padding:6px 14px;font-size:14px;border-color:var(--rule)}.cb pre{padding:8px 14px 14px;max-height:420px;overflow:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <noscript>This course needs JavaScript to run.</noscript>
-<script src="lessons.js?v=8"></script>
-<script src="lessons-more.js?v=8"></script>
-<script src="lessons-data.js?v=8"></script>
-<script src="lessons-core.js?v=8"></script>
-<script src="extras.js?v=8"></script>
-<script src="extras-more.js?v=8"></script>
-<script src="projects.js?v=8"></script>
-<script src="tutorials.js?v=8"></script>
-<script src="questions.js?v=8"></script>
-<script src="interview.js?v=8"></script>
-<script src="next.js?v=8"></script>
-<script src="topics.js?v=8"></script>
+<script src="lessons.js?v=9"></script>
+<script src="lessons-more.js?v=9"></script>
+<script src="lessons-data.js?v=9"></script>
+<script src="lessons-core.js?v=9"></script>
+<script src="extras.js?v=9"></script>
+<script src="extras-more.js?v=9"></script>
+<script src="projects.js?v=9"></script>
+<script src="tutorials.js?v=9"></script>
+<script src="questions.js?v=9"></script>
+<script src="interview.js?v=9"></script>
+<script src="next.js?v=9"></script>
+<script src="topics.js?v=9"></script>
+<script src="database.js?v=9"></script>
 <script>
 {
 // On a slow connection a file can fail to load. Stop here then, before saved progress is touched.
-if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==26||typeof EXTRAS==='undefined'||EXTRAS.length!==14||typeof PROJECTS==='undefined'||PROJECTS.length!==14||typeof course_quiz==='undefined'||course_quiz.GEN.length!==26||course_quiz.GENX?.length!==14||typeof course_interview==='undefined'||typeof course_next==='undefined'||typeof course_topics==='undefined'){
+if(typeof LESSONS==='undefined'||typeof LEARN==='undefined'||LESSONS.length!==26||typeof EXTRAS==='undefined'||EXTRAS.length!==14||typeof PROJECTS==='undefined'||PROJECTS.length!==14||typeof course_quiz==='undefined'||course_quiz.GEN.length!==26||course_quiz.GENX?.length!==14||typeof course_interview==='undefined'||typeof course_next==='undefined'||typeof course_topics==='undefined'||typeof course_database==='undefined'||course_database.LESSONS.length!==12){
  document.getElementById('app').innerHTML='<section class="band"><h1>The course did not load completely</h1><p>Your progress is safe. Check your internet connection, then try again.</p><p><button class="main" onclick="location.reload()">Try again</button></p></section>';
  throw new Error('Some course files did not load')}
 // ALL is the main path, with a fixed order. PAGES adds the extra lessons, which are optional and come after the final test.
-const ALL=[...LESSONS,FINAL],PAGES=[...ALL,...EXTRAS],END=ALL.length-1,app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
+const ALL=[...LESSONS,FINAL],PAGES=[...ALL,...EXTRAS],LAST=PAGES.length,DB0=100,DBS=[...course_database.LESSONS,course_database.FINAL],END=ALL.length-1,app=document.getElementById('app'),$=(q,e=document)=>e.querySelector(q);
+DBS.forEach((l,k)=>{l.db=true;PAGES[DB0+k]=l}); // see "database lessons" below
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='py2ds-progress';let P={},grown=false;try{P=JSON.parse(localStorage.getItem(KEY))||{};
  // Lessons were added over time, so saved progress and code must move to the new numbers.
@@ -157,16 +164,20 @@ function merge(from){for(const [k,o] of Object.entries(from||{})){
 const save=clear=>{try{if(clear!==true)merge(JSON.parse(localStorage.getItem(KEY)));localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 addEventListener('storage',e=>{if(e.key&&e.key!==KEY&&e.key!=='py2ds-about')return;
  if(e.key!=='py2ds-about')try{P=JSON.parse(e.newValue)||{}}catch{P={}}
- if($('#map')||$('#extras'))route(true);else if(course.page>0&&$('#tally'))tally(course.page-1)});
-const quizDone=i=>!!P[i]&&(!!P[i].done||PAGES[i].qs.every((q,k)=>P[i][k])),taskDone=i=>!!P[i]?.task,isDone=i=>quizDone(i)&&taskDone(i);
+ if($('#map')||$('#extras')||$('#dblist'))route(true);else if(course.page>0&&$('#tally'))tally(course.page-1)});
+const quizDone=i=>!!P[i]&&(!!P[i].done||!PAGES[i].db&&PAGES[i].qs.every((q,k)=>P[i][k])),taskDone=i=>!!P[i]?.task,isDone=i=>quizDone(i)&&taskDone(i);
 // Lessons open one at a time: the learner's own path first, then the rest in number order. A lesson with a finished quiz or challenge stays open.
 const order=()=>{const way=course_interview.plan()?.path||[];return [...way,...ALL.map((_,i)=>i+1).filter(k=>!way.includes(k))]};
 const nextUp=()=>(order().find(k=>!isDone(k-1))||0)-1; // -1 when everything is finished
-const isOpen=i=>quizDone(i)||taskDone(i)||!!P[i]?.open||(PAGES[i].need?isDone(PAGES[i].need-1):i===nextUp());
+const isOpen=i=>quizDone(i)||taskDone(i)||!!P[i]?.open||(PAGES[i].db?i===DB0||isDone(i-1):PAGES[i].need?isDone(PAGES[i].need-1):i===nextUp());
 // The lesson a learner had reached before the five new ones came stays open.
 if(grown){const k=order().find(k=>![10,11,12,13,19].includes(k)&&!isDone(k-1));if(k){(P[k-1]??={}).open=1;save()}}
 const LOCK='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="flex:none;margin-right:6px"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg>';
-const hl=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
+const hl=t=>course.sql?hlSql(t):hlPy(t);
+const hlSql=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c))
+ .replace(/((?:^|(?<=\s))-- [^\n]*|\ue03c!--[^\n]*)|(\ue022[^\ue022\n]*\ue022|\ue027[^\ue027\n]*\ue027)|(\$\w+|@\w+)|\b(select|from|where|order|group|by|limit|insert|into|values|update|set|delete|create|alter|modify|add|change|drop|truncate|table|view|database|databases|tables|user|grant|grants|revoke|to|on|as|join|left|commit|rollback|savepoint|start|transaction|identified|show|describe|use|primary|foreign|key|references|unique|default|not|null|is|and|or|like|privileges|all|auto_increment|int|varchar|decimal|date|text|count|sum|avg|min|max|exit|for)\b(?![-\/.])|\b(\d+)\b/gi,(m,c,s,v,k)=>`<span class="${c?'c':s?'s':v?'d':k?'k':'d'}">${m}</span>`)
+ .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
+const hlPy=t=>esc(t).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(57344+ +c)) // keep escaped characters single while matching
  .replace(/(#[^\n]*)|([fF]?\ue022[^\ue022\n]*\ue022)|\b(def|return|lambda|break|continue|finally|raise|is|match(?= \w+:)|case(?= .+:)|if|elif|else|for|while|in|import|from|as|try|except|with|and|or|not|pass|global|class|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,d)=>`<span class="${c?'c':s?'s':k?'k':'d'}">${m}</span>`)
  .replace(/[\ue000-\ue0ff]/g,c=>'&#'+(c.charCodeAt()-57344)+';');
 const snip=c=>`<pre class="snip" tabindex="0">${hl(c)}</pre>`;
@@ -182,7 +193,7 @@ function home(){
  <div class="row" style="margin-top:20px">${fresh?'<a class="btn main" href="#/start">Start with a short interview</a>':''}<a class="btn ${fresh?'':'main'}" href="#/${(next<0?0:next)+1}">${done||P[0]||next>0?(next<0?'Review the course':'Continue: '+esc(ALL[next].name)):fresh?'Go straight to lesson 1':'Start lesson 1'}</a>${me||fresh?'':'<a class="btn" href="#/start">Take the short interview</a>'}</div>
  <p>${done?`${done} of ${ALL.length} parts finished.`:'Your progress is saved in this browser.'}</p>${ALL.some((_,i)=>quizDone(i)&&!taskDone(i))?'<p><b>Some lessons are half finished.</b> Their quiz is done, but the coding challenge is not. Open each one and press Run and check to get its tick.</p>':''}</div>
  <svg id="map" role="group" aria-label="Course map"></svg></div></section>
- <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.filter(p=>!p.idea).map(projectCard).join('')}</div><h3 style="margin-top:36px">More projects</h3><p>Eight more programs with step-by-step tutorials, and what to learn after the course.</p><p><a class="btn" href="#/next">What you can build next</a></p><h3 style="margin-top:36px">Extra lessons</h3><p>${EXTRAS.length} optional lessons, such as turtle drawing, text patterns, sorting, more charts and more machine learning.</p><p><a class="btn" href="#/extras">See the extra lessons</a></p><h3 style="margin-top:36px">Looking for one topic?</h3><p>See every Python topic from W3Schools, and the lesson that teaches it here.</p><p><a class="btn" href="#/topics">All Python topics</a></p></section>
+ <section class="band"><h2>Build a project</h2><p>Each project is one program that grows step by step. Your code is checked at every step, and at the end you can download a full version for your computer.</p><div class="cards">${PROJECTS.filter(p=>!p.idea).map(projectCard).join('')}</div><h3 style="margin-top:36px">More projects</h3><p>Eight more programs with step-by-step tutorials, and what to learn after the course.</p><p><a class="btn" href="#/next">What you can build next</a></p><h3 style="margin-top:36px">Extra lessons</h3><p>${EXTRAS.length} optional lessons, such as turtle drawing, text patterns, sorting, more charts and more machine learning.</p><p><a class="btn" href="#/extras">See the extra lessons</a></p><h3 style="margin-top:36px">Database languages</h3><p>${dbDone()?`You finished ${dbDone()} of ${DBS.length} parts.`:'Twelve more lessons and a test about DDL, DML, DCL and TCL. You practice in a real MySQL database on your computer.'}</p><p><a class="btn" href="#/database">See the database lessons</a></p><h3 style="margin-top:36px">Looking for one topic?</h3><p>See every Python topic from W3Schools, and the lesson that teaches it here.</p><p><a class="btn" href="#/topics">All Python topics</a></p></section>
  <section class="band panel"><div class="two"><div><h2>How to study each lesson</h2><ol>
  <li><b>Watch.</b> Press Play, or use Next to go one step at a time. The highlighted line is the one Python is running.</li>
  <li><b>Predict.</b> Before you press Next, say what you think will happen.</li>
@@ -196,7 +207,7 @@ function home(){
  <li>Save your code in a file such as <code>hello.py</code>, then run <code>python hello.py</code> from the same folder.</li></ol></div></div>
  ${Object.keys(P).length?'<p style="margin-top:28px"><button id="reset">Clear my progress</button></p>':''}</section>`;
  const svg=$('#map');mapRO?.disconnect();mapRO=new ResizeObserver(()=>drawMap(svg,next));mapRO.observe(svg);
- $('#reset')?.addEventListener('click',()=>{if(confirm('Clear all your saved answers? The lessons will lock again, and this cannot be undone.')){P={};save(true);route(true)}});
+ $('#reset')?.addEventListener('click',()=>{if(confirm('Clear all your saved answers, also those of the database lessons? The lessons will lock again, and this cannot be undone.')){P={};save(true);route(true)}});
 }
 function drawMap(svg,next){
  const w=svg.clientWidth;if(!w)return;const cols=w<520?3:5,rows=Math.ceil(ALL.length/cols),rh=cols===3?112:132,pad=72,st=(w-2*pad)/(cols-1),y=r=>40+r*rh,h=y(rows-1)+66;
@@ -255,7 +266,7 @@ function question(q,li,k,box){
  const wrong=msg=>{fb.className='fb no';fb.textContent=msg;const s=$('.show',body);if(s&&tries>1)s.hidden=false};
  const reveal=(ans)=>`<div class="row"><button class="main check">Check</button><button class="show" hidden>Show the answer</button></div>`;
  if(q.t==='mc'){
-  const codey=q.o.some(o=>/[\[\]()="]/.test(o));
+  const codey=q.o.some(o=>(course.sql?/[\[\]()="@]/:/[\[\]()="]/).test(o));
   body.innerHTML=mix(q.o.map((o,i)=>i)).map(i=>`<button class="opt ${codey||q.code?'mono':''}" data-i="${i}">${esc(q.o[i])}</button>`).join('');
   body.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;tries++;if(+b.dataset.i===q.a){b.classList.add('yes');finish(true)}else{b.classList.add('no');b.disabled=true;wrong('Not quite. Read the code again, one line at a time, and pick another answer.'.replace(q.code?'':'Read the code again, one line at a time, and','Think about it again and'))}};
  }else if(q.t==='order'){
@@ -268,17 +279,17 @@ function question(q,li,k,box){
   $('.check',body).onclick=()=>{if(pick.length<L.length)return wrong('Use every line first.');tries++;const bad=pick.findIndex((v,i)=>v!==i);bad<0?finish(true):wrong(`Not yet. The first ${bad===0?'line is':bad===1?'line is right, but line 2 is':bad+' lines are right, but line '+(bad+1)+' is'} in the wrong place.`)};
   $('.show',body).onclick=()=>{pick=q.lines.map((_,i)=>i);show();finish(false)};
  }else{
-  const multi=q.t==='out',ok=v=>multi?[q.a,...(q.alt||[])].some(a=>norm(a)===norm(v)):q.a.includes(v.trim());
+  const multi=q.t==='out',ok=v=>multi?[q.a,...(q.alt||[])].some(a=>norm(a)===norm(v)):course.sql?q.a.some(a=>norm(a).toLowerCase()===norm(v).toLowerCase()):q.a.includes(v.trim()); // SQL words work in small and capital letters
   body.innerHTML=`<label for="${id}">${multi?'Your answer':'What goes in the blank?'}</label>${multi?`<textarea class="ans" id="${id}" rows="3" spellcheck="false"></textarea>`:`<input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false">`}`+reveal();
   const f=$('#'+id,body),chk=()=>{if(!f.value.trim())return wrong('Type an answer first.');tries++;ok(f.value)?finish(true):wrong(multi&&norm(f.value).toLowerCase()===norm(q.a).toLowerCase()?'Very close. Check your capital letters.':'Not quite. Follow the code line by line and try again.')};
   $('.check',body).onclick=chk;f.onkeydown=e=>{if(e.key==='Enter'&&!multi)chk()};
   $('.show',body).onclick=()=>{f.value=multi?q.a:q.a[0];finish(false)};
  }
 }
-function newQuiz(li){quiz=course_quiz(li);marks=[];$('#qs').replaceChildren(...quiz.map((q,k)=>{const b=document.createElement('div');b.className='q';question(q,li,k,b);return b}));tally(li)}
+function newQuiz(li){quiz=PAGES[li].db?dbQuiz(li-DB0):course_quiz(li);marks=[];$('#qs').replaceChildren(...quiz.map((q,k)=>{const b=document.createElement('div');b.className='q';question(q,li,k,b);return b}));tally(li)}
 function tally(li){
  const l={qs:quiz},a=quiz.filter((_,k)=>marks[k]).length,first=marks.filter(m=>m===1).length,best=P[li]?.best;
- $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(li===END?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):(isDone(li)?' This lesson is finished.':' The quiz is done. Now pass the coding challenge below to finish this lesson.')+' Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;onward(li);
+ $('#tally').innerHTML=`<div class="bar0"><b style="width:${a/l.qs.length*100}%"></b></div><p>${a?`${a} of ${l.qs.length} answered, ${first} right on the first try.`:'No answers yet.'}${a===l.qs.length?(PAGES[li].db&&!PAGES[li].steps?(first>=8?' You know the four database languages.':' Review the lessons behind the questions you missed, then try again.'):li===END?(first>=8?' You are ready for real projects. Pick a small CSV file you care about and explore it.':' Review the lessons behind the questions you missed, then try again.'):(isDone(li)?' This lesson is finished.':` The quiz is done. Now pass the ${PAGES[li].db?'':'coding '}challenge below to finish this lesson.`)+' Start a new quiz any time for different questions.'):''}${best!=null?` Your best: ${best} of ${P[li].of} on the first try.`:''}</p>`;onward(li);
 }
 
 /* ---------- real Python in a background worker (Pyodide) ---------- */
@@ -532,7 +543,7 @@ const EDITOR=`<div class="two" style="margin-top:18px"><div><label for="ed">Your
 /* ---------- lesson page ---------- */
 // The way forward. It is drawn again as soon as the quiz is finished.
 function onward(li){
- if(PAGES[li].need)return extraOnward(li);
+ if(PAGES[li].db)return dbOnward(li);if(PAGES[li].need)return extraOnward(li);
  const box=$('#onward');if(!box)return;const way=course_interview.plan()?.path||[],seq=order(),up=nextUp(),pathDone=way.at(-1)===li+1&&way.every(k=>isDone(k-1)),nx=li===ALL.length-1||pathDone||up<0?0:seq[seq.indexOf(li+1)+1]||up+1,to=nx&&isOpen(nx-1)?nx:up+1,then=seq.find(k=>k!==li+1&&!isDone(k-1)),opens=nx&&!isOpen(nx-1)&&nx!==then?then:nx,mine=PROJECTS.filter(p=>p.after===li+1);
  box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the coding challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the coding challenge'} to ${opens?'open '+esc(ALL[opens-1].name):'finish this part'}</span>`:nx?`<a class="btn main" href="#/${to}">Next: ${esc(ALL[to-1].name)}</a>`:`<a class="btn main" href="#/">${pathDone&&li<ALL.length-1?'Path finished. ':''}Course map</a>`;
  $('#todo').innerHTML=`<b>To finish this ${li===ALL.length-1?'part':'lesson'}:</b> ${quizDone(li)?'✓ quiz done':'answer the quiz'}, ${taskDone(li)?'✓ challenge done':'pass the coding challenge'}.`;
@@ -569,6 +580,67 @@ function lesson(li){
  newQuiz(li);$('#newquiz').onclick=()=>{newQuiz(li);$('#tally').scrollIntoView({block:'center'});const f=$('#qs button');f?.focus({preventScroll:true})};workshop(l,li,()=>{(P[li]??={}).task=1;save();tally(li);const go=$('#onward .btn'),d=document.createElement('div');d.style.marginTop='14px';if(go)d.append(go.cloneNode(true));else d.innerHTML='<p class="fb">Challenge done. Now answer every quiz question to finish this lesson.</p>';$('#res').append(d)});if(l.project)projectButtons(l.project);
 }
 
+/* ---------- database lessons (#/database) ---------- */
+// They practice in a real MySQL database on the learner's computer. In PAGES and in the saved progress they start at number 100, so new Python lessons never move them.
+const dbDone=()=>DBS.filter((_,k)=>isDone(DB0+k)).length,dbNext=()=>DBS.findIndex((_,k)=>!isDone(DB0+k)); // -1 when everything is finished
+const dbUrl=k=>`#/database/${k+1}`;
+// check.php answers only when the course was opened with "Start course.cmd" and XAMPP is installed. On the web page the learner confirms the work themselves.
+const LOCAL=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+let PC=false;const askPC=async()=>{if(!PC&&LOCAL)try{PC=!!(await (await fetch('check.php',{cache:'no-store',signal:AbortSignal.timeout(5000)})).json()).ready}catch{}return PC};
+const codeBox=(name,code)=>`<div class="cb"><div><span>${esc(name)}</span><button class="copy">Copy</button></div><pre tabindex="0">${hl(code)}</pre></div>`;
+const part=p=>p.cmd?codeBox('PowerShell',p.cmd):p.sql?codeBox(p.as?'MySQL window of the '+p.as:'MySQL window',p.sql):'';
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.closest('.cb').querySelector('pre');
+ try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(pre);b.textContent='Press Ctrl + C'}setTimeout(()=>b.textContent='Copy',1800)});
+// Four of the five questions, in a new order each time. The final test takes ten from all the lessons.
+const dbQuiz=k=>DBS[k].steps?mix(DBS[k].qs).slice(0,4):mix(course_database.LESSONS.map(l=>mix(l.qs)[0])).slice(0,10);
+const NOCHECK='The course cannot check your database now. Close the small window named "Python course", if there is one, and open the course again with "Start course.cmd". You also need XAMPP with PHP 8.1 or newer.';
+function database(){
+ const done=dbDone(),next=dbNext();
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/">Course map</a><span>Database languages</span></nav><div><h1 tabindex="-1">The four database languages</h1><p>Twelve lessons about DDL, DML, DCL and TCL, and a final test. Watch how each part works, then try it in a real MySQL database on your computer.</p><p>You do not need the Python lessons first. ${done?`You finished ${done} of ${DBS.length} parts.`:'Each lesson opens when you finish the one before it.'}</p><div class="row" style="margin-top:20px"><a class="btn main" href="${dbUrl(Math.max(next,0))}">${next<0?'Review the lessons':done||P[DB0]?'Continue: '+esc(DBS[next].name):'Start database lesson 1'}</a></div></div></header>
+ <section class="band" id="dblist"><div class="cards">${DBS.map((l,k)=>{const i=DB0+k;return `<a class="pc" href="${dbUrl(k)}"><h3>${l.steps?k+1+'. ':''}${esc(l.name)}</h3><p>${esc(l.title)}</p><p class="st8">${isDone(i)?'Finished ✓':quizDone(i)||taskDone(i)?'Half finished':isOpen(i)?'Start':LOCK+'Opens after '+esc(DBS[k-1].name)}</p></a>`}).join('')}</div></section>
+ <section class="band panel"><div class="two"><div><h2>What you need</h2><ul><li><b>A Windows computer.</b> You can read the lessons on a phone, but the practice needs a computer.</li><li><b>XAMPP.</b> It contains MySQL, the database server. Newer versions use MariaDB, which works the same way in these lessons. Get it from <a href="https://www.apachefriends.org/" target="_blank" rel="noopener">apachefriends.org</a>.</li><li><b>PowerShell.</b> Windows already has it.</li></ul>
+ <p>To check XAMPP, open PowerShell and run this command. It should show a version number.</p>${codeBox('PowerShell','C:\\xampp\\mysql\\bin\\mysql.exe --version')}</div>
+ <div><h2>What you will build</h2><p>A practice database with departments, employees and tasks, and users who may do only some things in it. It has its own name, sql_practice, so your other databases stay as they are.</p><p id="link" role="status"></p>${DBS.some((_,k)=>P[DB0+k])?'<p style="margin-top:28px"><button id="dbreset">Clear my database progress</button></p>':''}</div></div></section>`;
+ $('#dbreset')?.addEventListener('click',()=>{if(confirm('Clear your progress in the database lessons? They will lock again, and this cannot be undone. Your Python progress and your database are not touched.')){save();DBS.forEach((_,k)=>delete P[DB0+k]);save(true);route(true)}});
+ askPC().then(()=>{const l=$('#link');if(l)l.textContent=PC?'The course can check your practice database on this computer.':LOCAL?NOCHECK:'Here you mark each challenge as finished yourself. To have your database checked for you, download the course from github.com/GrimTwit/python-to-data-science to a computer with XAMPP, and open "Start course.cmd".'});
+ course.talk=()=>[{text:$('h1').textContent+'. '+[...document.querySelectorAll('.top>div>p')].map(p=>p.textContent).join(' '),el:()=>$('h1')},...DBS.map((l,k)=>({text:`${l.name}. ${l.title}.`,el:()=>document.querySelectorAll('#dblist .pc')[k]}))];course.talk.label='Tell me about these lessons';
+}
+function dbLocked(k){
+ const now=dbNext();
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/database">Database lessons</a><span>Locked</span></nav><div><h1 tabindex="-1">${esc(DBS[k].name)} is still locked</h1><p>Database lessons open one at a time. Your next one is ${esc(DBS[now].name)}. Finish its quiz and challenge to move forward.</p><div class="row" style="margin-top:20px"><a class="btn main" href="${dbUrl(now)}">Go to ${esc(DBS[now].name)}</a></div></div></header>`;
+ course.talk=()=>[{text:$('h1').textContent+'. '+$('.top p').textContent,el:()=>$('h1')}];course.talk.label='Tell me why';
+}
+function dbOnward(li){
+ const box=$('#onward');if(!box)return;const k=li-DB0,nx=DBS[k+1];
+ box.innerHTML=!isDone(li)?`<span class="locked">${LOCK}${quizDone(li)?'Quiz done ✓ Now pass the challenge':taskDone(li)?'Challenge done ✓ Now answer every quiz question':'Finish the quiz and the challenge'} to ${nx?'open '+esc(nx.name):'finish the database lessons'}</span>`:`<a class="btn main" href="${nx?dbUrl(k+1):'#/database'}">${nx?'Next: '+esc(nx.name):'All database lessons'}</a>`;
+ $('#todo').innerHTML=`<b>To finish this ${nx?'lesson':'part'}:</b> ${quizDone(li)?'✓ quiz done':'answer the quiz'}, ${taskDone(li)?'✓ challenge done':'pass the challenge'}.`;
+ $('#ready').innerHTML=!nx&&isDone(li)?`<div style="margin-top:48px"><h2>You finished the database lessons</h2><p>You can now build a database, work with its data, control who may use it, and keep it correct. Good next topics are indexes and backups. In Python lesson 19 you use a database from a program.</p><p><a href="https://mariadb.com/kb/en/getting-started-with-indexes/" target="_blank" rel="noopener">Indexes</a> · <a href="https://mariadb.com/kb/en/backup-and-restore-overview/" target="_blank" rel="noopener">Backups</a> · <a href="#/19">Python lesson 19, ${esc(ALL[18].name)}</a>${isOpen(18)?'':' (it opens when you reach it in the Python lessons)'}</p><h3 style="margin-top:28px">Clean up, if you want to</h3><p>This removes the practice users and the practice database. You cannot undo it, so read the name twice. Your other databases stay. Do the same if you want to start these lessons again from the beginning, and then press "Clear my database progress" on the page with all database lessons.</p>${codeBox('MySQL window',"DROP USER 'helper'@'localhost';\nDROP USER 'reporter'@'localhost';\nDROP DATABASE sql_practice;")}</div>`:'';
+}
+function dbLesson(k){
+ const l=DBS[k],li=DB0+k,last=!l.steps,t=l.task;
+ app.innerHTML=`<header class="band top"><nav aria-label="Course"><a href="#/database">Database lessons</a><span>${last?'Finish':`Database lesson ${k+1} of ${DBS.length-1}, ${esc(l.stage)}`}</span></nav><div><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.intro)}</p><p id="todo"></p></div></header>
+ ${last?'':`<section class="band panel"><h2>Watch how it works</h2>${playerBox(l)}</section>
+ <section class="band"><h2>Good to know</h2><div class="three">${l.notes.map(([h,p,c])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${snip(c)}</div>`).join('')}</div>
+ <div class="err"><div><h3>Common mistake</h3>${snip(l.mistake[0])}</div><p>${esc(l.mistake[1])}</p></div><div id="learn"><h3>Learn more</h3><p>Official documentation, in a new tab. It goes deeper than this lesson, so you do not have to read all of it.</p><ul>${l.learn.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div></section>
+ <section class="band panel" id="pc"><h2>Do it on your computer</h2><ol class="todo">${l.pc.map(p=>`<li><p>${esc(p.t)}</p>${part(p)}</li>`).join('')}</ol></section>`}
+ <section class="band ${last?'panel':''}"><h2>${last?'Questions':'Check your understanding'}</h2><div id="tally"></div><div id="qs"></div><div class="row" style="margin-top:18px"><button class="main" id="newquiz">New quiz</button></div></section>
+ <section class="band ${last?'':'panel'}"><h2>Your challenge</h2><p>${esc(t.q)}</p><div class="row" style="margin-top:18px"><button class="main" id="check">Check my database</button><button id="hint">Hint</button><button id="answer">Solution</button></div><div id="res"></div><div id="sol"></div>
+ <div id="ready"></div><div class="row" style="margin-top:40px;justify-content:space-between">${k?`<a class="btn" href="${dbUrl(k-1)}">Back: ${esc(DBS[k-1].name)}</a>`:'<span></span>'}<span id="onward"></span></div></section>`;
+ if(!last)player(l);
+ newQuiz(li);$('#newquiz').onclick=()=>{newQuiz(li);$('#tally').scrollIntoView({block:'center'});$('#qs button')?.focus({preventScroll:true})};
+ const res=$('#res'),b=$('#check');
+ const good=m=>{(P[li]??={}).task=1;save();tally(li);const go=$('#onward .btn');res.innerHTML=`<p class="fb yes" role="status">Well done. ${esc(m)}</p><div style="margin-top:14px">${go?go.outerHTML:'<p>Now answer every quiz question to finish this lesson.</p>'}</div>`};
+ const mine=()=>good('You marked this challenge as finished.');
+ if(!LOCAL){b.textContent='I finished the challenge';b.onclick=mine}
+ else b.onclick=async()=>{b.disabled=true;await askPC();if(!res.isConnected)return;
+  if(!PC){b.disabled=false;res.innerHTML=`<p class="fb no" role="status">${NOCHECK}</p><p>Or compare your work with the solution, and mark it yourself.</p><button id="mine">I finished the challenge</button>`;$('#mine').onclick=mine;return}
+  res.innerHTML='<p class="fb" role="status">Checking your database...</p>';let j;
+  try{j=await (await fetch('check.php?lesson='+(k+1),{cache:'no-store'})).json()}catch{j={ok:false,msg:'The course server did not answer. Open the course again with "Start course.cmd".'}}
+  if(!res.isConnected)return;b.disabled=false;if(j.ok)good(j.msg);else res.innerHTML=`<p class="fb no" role="status">Not yet. ${esc(j.msg)}</p>`};
+ $('#hint').onclick=()=>{$('#sol').innerHTML=`<p><b>Hint.</b> ${esc(t.hint)}</p>`};
+ $('#answer').onclick=()=>{$('#sol').innerHTML=`<p><b>One possible solution</b></p>${t.sol.map(part).join('')}`};
+}
+
 /* ---------- guided projects ---------- */
 // P.projects[id] lists the finished steps. The code box keeps one growing program for the whole project.
 const stepsDone=p=>(P.projects?.[p.id]||[]).length;
@@ -594,11 +666,14 @@ function project(p,k){
   if(!k){L.push({text:p.open,el:()=>$('h1')});p.demo.steps.forEach((x,i)=>L.push({text:x.say,el:box,block:'start',act:()=>course.player.go(i)}))}
   L.push({text:`Step ${k+1}. ${st.t}. ${st.text}`,el:()=>$('#pstep')},{text:'Your task. '+st.do,el:()=>$('#pdo')},{text:'Write it in the code box, then press Run and check. If you get stuck, press Hint.',el:()=>$('#ed')});return L};
 }
-function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start',after=location.hash==='#/next',topics=location.hash==='#/topics',more=location.hash==='#/extras';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=PAGES.length?(isOpen(k-1)?lesson(k-1):PAGES[k-1].need?locked(PAGES[k-1].name,PAGES[k-1].need-1,'lesson'):locked(ALL[k-1].name)):more?extras():iv?course_interview.page(app,ALL.map(l=>l.name)):after?(course_next.page(app,ALL.map(l=>l.name),tutorial),course.talk=course_next.talk):topics?(course_topics.page(app,PAGES.map(l=>l.name)),course.talk=course_topics.talk):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=PAGES.length||iv||more||topics?(iv?'Welcome interview':more?'Extra lessons':topics?'All Python topics':PAGES[k-1].name)+' - Python to data science':after?'What you can build next - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=PAGES.length?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
+function route(first){stopPlay();course.player=course.talk=null;mapRO?.disconnect();if(pending.size)kill();
+ const db=location.hash.match(/^#\/database(?:\/(\d+))?$/);course.sql=!!db; // SQL has its own colors and its own words for the teacher
+ if(db){const k=+(db[1]||0),ok=k>=1&&k<=DBS.length;ok?(isOpen(DB0+k-1)?dbLesson(k-1):dbLocked(k-1)):database();document.title=(ok?DBS[k-1].name+' - Database languages':'Database languages')+' - Python to data science';course.page=course.talk?-1:DB0+k;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}return}
+ const k=+(location.hash.match(/^#\/(\d+)$/)?.[1]||0);const iv=location.hash==='#/start',after=location.hash==='#/next',topics=location.hash==='#/topics',more=location.hash==='#/extras';const m=location.hash.match(/^#\/project\/(\w+)(?:\/(\d))?$/),pr=m&&PROJECTS.find(p=>p.id===m[1]),ps=pr?Math.min(Math.max(+(m[2]||1),1),pr.steps.length)-1:0,far=pr?firstStep(pr):0;pr?(projectOpen(pr)?project(pr,far<0||(P.projects?.[pr.id]||[]).includes(ps+1)?ps:(history.replaceState(null,'',`#/project/${pr.id}/${far+1}`),far)):locked(pr.name,pr.after-1)):k>=1&&k<=LAST?(isOpen(k-1)?lesson(k-1):PAGES[k-1].need?locked(PAGES[k-1].name,PAGES[k-1].need-1,'lesson'):locked(ALL[k-1].name)):more?extras():iv?course_interview.page(app,ALL.map(l=>l.name)):after?(course_next.page(app,ALL.map(l=>l.name),tutorial),course.talk=course_next.talk):topics?(course_topics.page(app,PAGES.map(l=>l.name)),course.talk=course_topics.talk):home();document.title=pr?pr.name+' - Python to data science':k>=1&&k<=LAST||iv||more||topics?(iv?'Welcome interview':more?'Extra lessons':topics?'All Python topics':PAGES[k-1].name)+' - Python to data science':after?'What you can build next - Python to data science':'Python to data science';course.page=pr||course.talk?-1:k>=1&&k<=LAST?k:0;dispatchEvent(new Event('course:page'));if(first!==true){scrollTo(0,0);$('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);route(true);
 }
 </script>
-<script src="narrator.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="narrator.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
